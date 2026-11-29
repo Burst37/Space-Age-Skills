@@ -116,7 +116,7 @@ function scaleFor(p) {
 }
 
 /* ---------- render ---------- */
-const copy = Object.assign({ jumbo: null, headline: 'Care that feels like home.', h2: 'What does respite care include?', body: 'Respite care gives family caregivers a planned break while a trained caregiver keeps the routines your loved one already knows: meals, companionship, reminders and a calm afternoon at home.', button: 'Talk with our office', eyebrow: inputs.client || 'Specimen' }, inputs.copy || {});
+const copy = Object.assign({ jumbo: null, headline: 'Care that feels like home.', h2: 'What does respite care include?', body: 'Respite care gives family caregivers a planned break while a trained caregiver keeps the routines your loved one already knows: meals, companionship, reminders and a calm afternoon at home.', button: 'Talk with our office' }, inputs.copy || {});
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const jumboWord = String(copy.jumbo || copy.headline.split(/\s+/).sort((a, b) => b.length - a.length)[0]).replace(/[^\p{L}\p{N}'-]/gu, '');
 function cardHtml(r) {
@@ -129,7 +129,6 @@ ${href ? `<link rel="stylesheet" href="${href}">` : ''}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"${p.text.family}",${SERIF.has(p.text.family) ? 'Georgia,serif' : 'Arial,sans-serif'};font-size:var(--t-body);line-height:var(--lh-body)}
 main{padding:clamp(24px,5vw,72px);max-width:1440px;margin:auto}
 .meta{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;font:500 .8rem/1.3 ui-monospace,monospace;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:1rem;margin-bottom:clamp(24px,5vw,64px)}
-.eyebrow{font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:var(--t-small);color:var(--muted);margin:0 0 1rem}
 h1,h2{font-family:"${p.display.family}",${SERIF.has(p.display.family) ? 'Georgia,serif' : 'Arial,sans-serif'};font-weight:${p.display.weights[0]};letter-spacing:var(--track-display);line-height:var(--lh-display);text-wrap:balance;margin:0}
 h1{font-size:var(--t-hero);max-width:14ch}.jbox{container-type:inline-size;margin:0 0 clamp(24px,4vw,56px)}.jumbo{font-family:"${p.display.family}",${SERIF.has(p.display.family) ? 'Georgia,serif' : 'Arial,sans-serif'};font-weight:${p.display.weights.at(-1)};letter-spacing:var(--track-jumbo);line-height:var(--lh-jumbo);white-space:nowrap;margin:0;font-size:min(var(--t-jumbo),calc(96cqi / (var(--jchars) * var(--jumbo-advance))))}h2{font-size:var(--t-h2);max-width:22ch;margin-top:clamp(40px,6vw,96px)}
 p.body{max-width:var(--measure);margin:1.25rem 0 2rem;color:#2b2f36}
@@ -138,7 +137,6 @@ p.body{max-width:var(--measure);margin:1.25rem 0 2rem;color:#2b2f36}
 </style></head><body><main>
 <div class="meta"><span><b>${esc(p.id)}</b></span><span>Display: ${esc(p.display.family)} ${p.display.weights.join('/')}</span><span>Text: ${esc(p.text.family)} ${p.text.weights.join('/')}</span>${p.mono ? `<span>Mono: ${esc(p.mono.family)}</span>` : ''}<span>${esc(p.provider)} · ${esc(p.licence)}</span><span>score ${r.s}</span></div>
 <div class="jbox"><p class="jumbo" style="--jchars:${jumboWord.length}">${esc(jumboWord)}</p></div>
-<p class="eyebrow">${esc(copy.eyebrow)}</p>
 <h1>${esc(copy.headline)}</h1>
 <h2>${esc(copy.h2)}</h2>
 <p class="body">${esc(copy.body)}</p>

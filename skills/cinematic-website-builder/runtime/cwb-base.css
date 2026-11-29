@@ -111,7 +111,8 @@ button { font: inherit; color: inherit; }
 .jumbo-box > .t-jumbo--bleed { --jumbo-fitcalc: calc(96cqi / (var(--jumbo-chars, 6) * var(--jumbo-advance, 0.62))); font-size: var(--jumbo-cqi, var(--jumbo-fitcalc)); }
 .t-jumbo em, .t-jumbo i { font-style: italic; font-weight: 300; }
 .t-jumbo--outline { color: transparent; -webkit-text-stroke: max(1px, 0.012em) var(--c-fg); paint-order: stroke fill; } /* decorative echo rows only — the readable line stays solid */
-.eyebrow { font: 500 var(--t-small)/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--c-fg-muted); }
+/* Hallmark Floor 9: a small label is the body face, one step smaller, sentence case, untracked; never above a heading. */
+.eyebrow { font: 500 var(--t-small)/1.3 var(--f-body); color: var(--c-fg-muted); }
 .btn {
   display: inline-flex; align-items: center; gap: .6em; padding: 1em 1.6em;
   border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; font-weight: 600;

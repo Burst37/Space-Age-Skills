@@ -24,6 +24,8 @@ and which are the original author's work.
 |-------|-----------|
 | [`cinematic-website-builder`](./cinematic-website-builder/CINEMATIC_WEBSITE_BUILDER.md) | v3.4.0 (restored from single-file export; supersedes v3.2): v3 forensic rebuild — runtime kernel + 36 isolated modules, asset pipeline, `assemble.mjs` single-file builder and `verify.mjs` 5-pass Playwright QA gate. Stage 3–4 of the SA site pipeline. |
 | [`motionsites-web-builder`](./motionsites-web-builder/SKILL.md) | v2.0.0 (vendored from Motionsites-AI/claude-skill, MIT parts; `scripts/fetch-library.sh` pulls the © examples/media locally): build from one proven MotionSites design + 58 technique recipes + media shelf, screenshot-and-fix. Plugged into `cinematic-website-builder` v3.6 via `references/motionsites-bridge.md`. |
+| [`seo-aeo-optimizer`](./seo-aeo-optimizer/SKILL.md) | SEO + AEO/GEO as equal pillars: top-3 competitor teardown (`scripts/teardown.py --aeo`), blueprint, schema, AI-crawler access, `scripts/aeo-check.py` 60-pt audit. Owner of `cinematic-website-builder` G1; its `verify.mjs` runs `aeo-check.py`. |
+| [`hallmark`](./hallmark/SKILL.md) | v2.0.0 (vendored from Nutlope/hallmark, MIT): pages that look designed, not generated — the 16-rule Floor and `scripts/sloplint.mjs`. Used by `cinematic-website-builder` v3.7 as a gate (`references/one-take.md`). |
 
 ## Pipeline skills
 

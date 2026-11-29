@@ -1,7 +1,7 @@
 # SEO + AEO Gate — required on every CWB build
 
-Owner skill: [`seo-aeo-optimizer`](/home/box/agent-data/workflows/seo-aeo-optimizer/SKILL.md)
-(also shipped next to this skill in a skills repo as `../seo-aeo-optimizer/`).
+Owner skill: [`seo-aeo-optimizer`](../../seo-aeo-optimizer/SKILL.md) (`skills/seo-aeo-optimizer/` in Space-Age-Skills;
+older boxes: `/home/box/agent-data/workflows/seo-aeo-optimizer/`).
 **Do not copy that skill into this folder.** Load it. This file is only the gates,
 build-time rules and checklists the cinematic pipeline must enforce.
 

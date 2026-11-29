@@ -190,7 +190,7 @@ export function initJob(lead, outDir, { tier = 'factory' } = {}) {
   const vars = { ...lead, loc, tier, skill: SKILL, job: resolve(job), cta: lead.cta, category: lead.category || 'Local business',
     phone: lead.phone, address: known(lead.address, 'address'), hours: known(lead.hours, 'hours'),
     reviews_line: lead.reviews != null && lead.rating != null ? `${lead.rating} stars from ${lead.reviews} Google reviews (${lead.maps_url || 'source: Google Business Profile'})` : 'UNKNOWN: do not show a rating or review count',
-    name_q: JSON.stringify(lead.name), loc_q: JSON.stringify(loc), category_q: JSON.stringify(lead.category || 'Local business'), cta_q: JSON.stringify(`${lead.cta} · ${lead.phone}`),
+    name_q: JSON.stringify(lead.name), loc_q: JSON.stringify(loc), category_q: JSON.stringify(lead.category || 'Local business'), cta_q: JSON.stringify(`${lead.cta}: ${lead.phone}`),
     jumbo: (String(lead.category || lead.name).match(/[A-Za-z]{3,9}/) || ['Local'])[0].replace(/^./, (c) => c.toUpperCase()),
     dials: lead.profile === 'gentle' ? '{ warmth: 0.8, classic: 0.6, loud: 0.2 }' : '{ warmth: 0.5, classic: 0.35, loud: 0.6 }',
     section_y: lead.profile === 'gentle' ? 'gentle' : 'cinematic', custom_type: 'behind-subject',

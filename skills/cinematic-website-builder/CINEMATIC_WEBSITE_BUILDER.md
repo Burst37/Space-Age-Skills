@@ -110,8 +110,10 @@ Route each concern to the skill that owns it. Pull on demand; never restate thei
 | Rebuilding an effect seen on another site | `replica-skill-sa` (observed behaviour) + `reanimate` frame compare — `references/clean-room.md`; `rea-sa` only for software Chuma owns | G3/G6 |
 | Wireframes, page text, numbered build prompts | Fadel workflow (adapted here: `build-chain.md`, `handoff-folder.md`) | G4–G7 |
 | Anti-slop taste, banned fonts, 3 dials | `design-taste-frontend` / `taste-pro` / `frontend-design` | every build (direction check) |
+| Looks designed, not generated: the Floor + `sloplint` | **`hallmark`** (`skills/hallmark/`), as a gate only; this builder keeps direction — `references/one-take.md` | G5 rules, G7 stamp, G8 sweep (0 FAIL) |
 | Motion *why* (hierarchy, vocabulary) | `design-motion-principles` | writing the motion score |
-| Motion *how* beyond the modules | `gsap-supercharged`, `gsap-core`, `gsap-scrolltrigger`, `gsap-timeline` | custom choreography |
+| Motion *how* beyond the modules | `gsap-scrolltrigger`, `gsap-timeline`, `gsap-plugins`, `gsap-core`, `gsap-supercharged` | custom choreography (transform/opacity only, reduced-motion path) |
+| Smooth scroll feel | `lenis-smooth-scroll` (soft Lenis, desktop fine pointer only) | G7 |
 | Naming an effect the client described | `animation-vocabulary` | vague motion requests |
 | Polish details (shadows, radii, optical alignment) | `make-interfaces-feel-better` | refinement pass |
 | WebGL planes / full-canvas scrollytelling | `sa-scroll-cinematics` | Tier T4 / module X1 |
@@ -123,7 +125,7 @@ Route each concern to the skill that owns it. Pull on demand; never restate thei
 | Video prompt format | JSON shot spec — `references/video-json-prompting.md`, `scripts/shot-lint.mjs` | asset phase |
 | Image/video generation | **Live roster, by role** — `references/model-roster.md` (Higgsfield MCP `models_explore` first). No model name is fixed in this skill; client mode asks when the pick changed | asset phase |
 | Copy that doesn't read as AI | `stop-slop-pro` | every build |
-| Local SEO + GEO schema | `seo-aeo-optimizer` (plan + templates) and `sa-local-seo-geo` (implementation helper) | every public site; plan is done in P0c |
+| SEO + AEO (equal pillars): teardown, blueprint, schema, AI-crawler access, audit | **`seo-aeo-optimizer`** (`skills/seo-aeo-optimizer/`; `verify.mjs` runs its `aeo-check.py`) and `sa-local-seo-geo` (implementation helper) | G1 + G8, every public site |
 | Design critique loop | `design-review-pro`, `design-loop` | QA pass 3 / Flagship |
 | Fresh-eyes doc review (elephant/goldfish) | **goldfish review** (`references/goldfish-review.md`, `scripts/goldfish.mjs`); upstream EGM plugin in Space-Age-Skills `skills/egm-elephant-goldfish/` | GR1 after G1, GR2 after G5, GR3 after G8 |
 | Factory, platforms (Wix/Framer/Webflow/Shopify/WP), voice agent, evidence package | `cinematic-website-director` | multi-site, non-code platform, or director-level gate |

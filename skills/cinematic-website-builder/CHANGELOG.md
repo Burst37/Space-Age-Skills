@@ -1,5 +1,19 @@
 # Changelog
 
+## 3.7.0 — 2026-11-29
+Goal: one take. Chuma reviews a finished site once or twice, not 10–15 fix rounds.
+- **`references/one-take.md`**: four owners (SEO/AEO, Hallmark Floor, stop-slop-pro, GSAP/Lenis), the Floor written as
+  G5 writing rules and G7 build rules, cinematic motion as a recorded Reflex waiver (the Floor is never waived), and a G8
+  self-fix loop (verify → sloplint → stop-slop → screenshot look, ≤ 2 rounds) before hand-off.
+- **`seo-aeo-optimizer`** committed to `skills/` from Drive (SKILL.md, references, `teardown.py`, `aeo-check.py`);
+  `verify.mjs` now finds it and runs the full aeo-check instead of the built-in fallback. Stand-in retired.
+- **`hallmark`** (Nutlope/hallmark v2.0.0, MIT) vendored to `skills/hallmark/`; used as a gate, not a director.
+- **AI tells removed at the source:** the starter hero and the lead wireframe/type-input templates no longer ship a
+  tracked-caps eyebrow with a `Category · City` dot string; lead CTAs are `Free estimate: <phone>` not dot-joined;
+  type specimens drop the eyebrow; `.eyebrow`, the cursor label and the expand module's labels are body face,
+  sentence case, untracked.
+- Routing: `lenis-smooth-scroll` and `gsap-plugins` added; `hallmark` and `seo-aeo-optimizer` rows rewritten.
+
 ## 3.6.0 — 2026-11-29
 - **MotionSites integration** (`references/motionsites-bridge.md`): the vendored `skills/motionsites-web-builder`
   (Motionsites-AI/claude-skill v2.0.0, pinned) feeds four gates without changing them: G2 one proven reference design

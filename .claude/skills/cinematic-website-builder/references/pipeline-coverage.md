@@ -34,7 +34,7 @@ says so in the report:
 
 | Missing owner | Stand-in |
 |---|---|
-| `seo-aeo-optimizer` | `sa-local-seo-geo` / `local-business-seo` for the plan; `verify.mjs` built-in AEO blocking checks |
+| `seo-aeo-optimizer` | **resolved 2026-11-29**: committed to `skills/seo-aeo-optimizer/` (with `teardown.py`, `aeo-check.py`); no stand-in |
 | Muse + `design-reference-moodboard` | `ui-ux-designer` + `ui-ux-pro-max` moodboard, `mobbin-operator` references |
 | `site-reverse-engineer`, `reanimate` | `replica-skill-sa`, `reverse-engineer-anything` (observed behaviour only) |
 | `type-as-brand` | the type picker's `brand_fonts` input |
