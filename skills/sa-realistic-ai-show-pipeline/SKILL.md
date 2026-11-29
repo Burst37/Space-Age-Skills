@@ -9,8 +9,9 @@ description: >
   wording. Use when someone wants a realistic AI show, a cinematic AI short,
   AI actors that look dead or teleprompted, consistent character voices,
   lip-synced dialogue, Nexus-style filmmaking, anamorphic plates, a shot-by-shot
-  camera sheet, PJ Ace / Dreamina Seedance workflow, MAGI-2 / Magi 2 prompting,
-  or a cheaper Seedance alternative.
+  camera sheet, a plain-English camera sheet, a visual move picker, PJ Ace /
+  Dreamina Seedance workflow, MAGI-2 / Magi 2 prompting, or a cheaper Seedance
+  alternative.
 ---
 
 # Realistic AI show pipeline
@@ -61,7 +62,7 @@ Dead-looking actors were not fixed by a new model. The Nexus team claimed they s
 | Bot | Job |
 |---|---|
 | SCRIBE | Script, scene breakdown into ~30s sequences, dialogue that can actually be performed |
-| Spike Lee | Runs `space-age-cinematic-director` (Mode D Multi-shot; full `reference.md`) to own the shot-by-shot camera sheet — movement and shot design. Words body, lens, light, and color with `cinematography-meta-tokens-2`. Then Seedance and/or MAGI-2 generations, prompt assembly, take variants. Optional: `cinema-director-v3` 16-slot spine *after* the sheet is locked, never to invent camera moves. Kling / MiniMax only as fallback. |
+| Spike Lee | Runs `space-age-cinematic-director` (Mode D Multi-shot; full `reference.md`) to own the shot-by-shot camera sheet — movement and shot design. Writes the plain-English lead lines (no jargon without a meaning). When Chuma wants a say, runs the visual move picker (A/B/C clips, then maps the pick back to the director-skill name and meta tokens). Words body, lens, light, and color with `cinematography-meta-tokens-2`. Then Seedance and/or MAGI-2 generations, prompt assembly, take variants. Optional: `cinema-director-v3` 16-slot spine *after* the sheet is locked, never to invent camera moves. Kling / MiniMax only as fallback. |
 | Picasso | Character sheets, expression bank, location plates, lighting plates, start/end frames. Uses `cinematography-meta-tokens-2` and the approved camera sheet so plates bake the same capture package (lens + light). |
 | Ears | Human or processed voice-reference clips; optional ElevenLabs donor (see rules) |
 | Red | QA on the camera sheet (guardrails + model-risk suggestions, not a veto of the director) and on every take and the cut: identity, voice, light, lip-sync, tics, licenses |
@@ -78,18 +79,63 @@ SCRIBE + `story-bible-builder`. Lock who wants what in each scene. Write lines p
 
 ### 0.5 Shot-by-shot camera sheet (required, before plates or video)
 
-Spike Lee runs **`space-age-cinematic-director`** and reads `reference.md` first. Use Mode D (Multi-shot / commercial). The director owns every camera choice: shot size and angle (shot grammar, §3), a physically possible move with support and inertia (camera movement as physics, §4), and the full Melies movement library (§4A) — including, as that skill names them, slow/crash zooms, dolly/truck, pan/tilt, pedestal, crane/jib, 360 orbit/arc, tracking/follow, Steadicam, handheld, gimbal, FPV, aerial push/pull, dolly zoom, Dutch/camera roll, double dolly, SnorriCam, locked-on, walk-and-talk, hyperlapse, slider, Bolt/robot-arm, parallax, pass-through, car chase/grip, road rush, flying-camera transition, through-object moves, super-dolly variants, head tracking, hero cam, 3D rotation, crane-over-head, and Earth zoom, plus the §4 classical set (dolly in/out, truck/track, arc/orbit, pan/tilt, pedestal, crane/jib/Technocrane, Steadicam, gimbal, handheld, whip pan, dolly zoom, rack focus, locked-off, FPV, parallax reveal).
+Spike Lee runs **`space-age-cinematic-director`** and reads `reference.md` first. Use Mode D (Multi-shot / commercial). The director owns every camera choice: shot size and angle (shot grammar, §3), a physically possible move with support and inertia (camera movement as physics, §4), and the full Melies movement library (§4A).
 
 Word camera body, lens, lighting, and color from **`cinematography-meta-tokens-2`**: one token from each relevant category (Cinema Camera Systems, Lens Systems, Lighting Grammar Tokens, Color Grading and Color Science, and others as needed). Assemble with the Master Combination Formula (database §12). Do not invent a body or glass that is not in `references/database.txt`.
 
 Write the movement cell with the director's **movement prompt formula** (§4): `support + starting position + direction/path + speed + target behavior + ending composition + parallax/focus consequence`. Compile a move only if it advances the communication objective (technique compiler rule, §4A).
 
-This show skill **overlays** PJ realism guardrails. It does not pick the move and must not silently override the director.
+#### Plain-English layer (always first for Chuma)
+
+Chuma is self-taught, not a film pro. Every camera sheet shown to him **leads with one plain-English line per shot**: what we see + what the camera does. No jargon, no focal numbers, no token names in that line.
+
+Rule: **never show Chuma a move name without its plain-English meaning.** If you need to say "orbit," write "orbit — the camera circles around the person" in the same breath. Technical columns stay in the sheet for the bots, **collapsed or below** the plain-English list.
+
+Pattern:
+
+```
+Shot 3: the camera slowly moves in closer to her face as she says she took the job in Denver.
+```
+
+#### Plain-English glossary (common moves)
+
+Use the director skill's actual names (§4 and §4A). Aliases in parentheses are only to help reading — the sheet's technical column uses the bold name.
+
+- **Dolly in** (push-in): the camera physically moves closer to the person.
+- **Dolly out** (pull-out): the camera physically moves farther away from the person.
+- **Pan**: the camera stays put and turns left or right.
+- **Tilt**: the camera stays put and looks up or down.
+- **Truck / track**: the camera slides sideways, left or right, without turning.
+- **Crane / jib / Technocrane**: the camera rides a boom up, down, or over something.
+- **Arc / orbit**: the camera circles around the person.
+- **Whip pan**: the camera snaps quickly to one side, with a smear of motion.
+- **Dolly zoom**: the camera moves in or out while the lens zooms the other way — the person stays about the same size, the background changes shape.
+- **Handheld**: someone is holding the camera, so it has a little human shake.
+- **FPV** / **aerial push/pull** (drone): a flying camera moves through the space, with speed and bank.
+- **Locked-off** (static): the camera does not move.
+
+Other library names (pedestal, Steadicam, gimbal, rack focus, parallax reveal, and the rest of §4 / §4A) follow the same rule: say what the camera *does* in plain words next to the name. When a move is uncommon, add a one-line meaning on the spot.
+
+#### Visual move picker (optional, when Chuma wants a say)
+
+When Chuma wants to choose the camera move, do not ask him to pick from a list of names. Spike Lee proposes **2–3 options (A/B/C) per key shot** and shows each as a short example clip or GIF.
+
+Source those examples in this order:
+
+1. **Existing reference clips in `/workspace`.** First check for a camera-move library or reels from prior work, and Muse references. As of this writing there is **no dedicated camera-move clip library**. Useful starting points if a clip clearly shows the one move: `/workspace/storyboard-pack/` (labeled examples, e.g. `ex09-kling-perfume-orbit.mp4` for an orbit, `ex07-kling-dave-truck-multi.mp4` for handheld), `/workspace/reels/`, `/workspace/video-templates/`. `/workspace/muse-refs/` is website moodboard stills, not camera-move reels — only use a file from there if it actually shows the move.
+2. **Public example clips.** Link to a timestamp (`&t=` on YouTube, or the equivalent) on a clip that clearly shows that one move. Do not invent links. Do not send a whole movie and hope he finds the moment.
+3. **A cheap low-res test gen** of the actual shot, only with Chuma's OK on credits. Ask before spending. One short take per option, one primary move each.
+
+He picks A, B, or C. The skill then maps the pick back to the director-skill technique name and the `cinematography-meta-tokens-2` wording, and writes both into the technical sheet. Keep **one primary move per shot**. If he likes two moves, they become two shots, not a stack.
+
+#### PJ guardrails (overlay only)
+
+This show skill **overlays** PJ realism guardrails. It does not pick the move and must not silently override the director (or Chuma's A/B/C pick).
 
 - **One primary move per shot.** No stacked moves (dolly + orbit + zoom in one take). Matches the director's own one-primary-move rule (§4: one primary camera move and at most one secondary optical/focus event, e.g. a rack focus). If the sheet stacks verbs, send it back to the director to choose the primary.
 - **Faces on 50mm or 85mm, never 24mm** (PJ / LENS, claimed). Wides may use wider glass when the director chooses it for environment, not for a face. If a close-up lands on 24mm, flag it and ask the director to revise — do not swap the lens yourself.
 - **Bake the approved lens + light into Picasso plates** (next step). Seedance copies what it sees.
-- **Model-risk column:** flag moves that tend to fail on the target model, and *suggest* a safer alternative. Do not change the director's choice unless Chuma accepts the suggestion.
+- **Model-risk column:** flag moves that tend to fail on the target model, and *suggest* a safer alternative. Do not change the director's (or Chuma's) choice unless Chuma accepts the suggestion.
 
 Model-risk guidance (suggest only):
 
@@ -100,30 +146,66 @@ Model-risk guidance (suggest only):
 | Dolly zoom, or a dolly that may read as a zoom | SACD §20: "Dolly looks like zoom" — state physical translation with parallax and "no optical zoom" | Same path, add "no optical zoom" and a named parallax cue; or locked-off if the test still pumps |
 | Fast action + long move on MAGI-2 | Official Sand weak spot | Shorter take, slower path, or keep the shot on Seedance 2.5 |
 
-Extend the director's multi-shot table (§19.C: Time \| Shot \| Purpose \| Framing \| Camera/Lens \| Movement \| Action \| Transition) into this **camera sheet**. One row per shot. Chuma approves the sheet before plates.
+#### Sample — diner (plain English + technical)
+
+**Sample only**, not a client brief. Five shots. Show Chuma the plain-English list first; keep the table below for the bots.
+
+Plain English:
+
+```
+Shot 1: the camera starts up at the diner's neon sign and slowly comes down
+until we're looking in through the window.
+Shot 2: we hold still on both of them at the table while she fidgets with her cup.
+Shot 3: the camera slowly moves in closer to her face as she says she took
+the job in Denver.
+Shot 4: we hold still on his face as he takes that in.
+Shot 5: over his shoulder, the camera slowly curves around them as he asks
+when she was going to tell him.
+```
+
+Technical sheet (bots; collapsed / below). Extends the director's multi-shot table (§19.C: Time | Shot | Purpose | Framing | Camera/Lens | Movement | Action | Transition) with the columns below. One row per shot. Chuma approves the sheet before plates.
 
 | Shot # | Duration | Shot size | Angle | Camera body | Lens / focal | Camera movement | Light | Focus point | Subject / action | Dialogue ref | Model-risk |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 3 | 4.0s | MCU | Eye level, three-quarter | ARRI ALEXA LF (token from `cinematography-meta-tokens-2`; large-format skin) | Cooke / anamorphic 50mm T2.0 — face guardrail: 50mm or 85mm, never 24mm | **Dolly in** (SACD §4). Fisher dolly, waist-height MCU, 0.8 m slow push-in over 4 s, lens axis on her eyes, foreground lamp drifts outward faster than the rear wall, ending CU; no optical zoom | Shadow-side hard key from camera-right (warm tungsten practical), cool window rim; Lighting Grammar Tokens, not "moody" | Her near eye | She leans in, then delivers the line | Line 2, ANA: "She's too fast." | Low risk at this speed on Seedance and MAGI-2. If the director later wants a **whip pan** into this MCU, flag MAGI-2 (Sand fast-motion caveat). Suggest only: hard-cut from a locked-off wide, or a short slow pan — do not swap the whip yourself. |
-| — | — | (SACD §3: EWS / Wide / Full / Cowboy / Medium / MCU / CU / Choker / ECU / Insert / OTS / POV) | (SACD §3: eye level, low, high, ground / worm's-eye, bird's-eye, Dutch, profile / three-quarter, reverse, fourth-wall) | One body per shot, token from the database | Series + mm + T-stop from the database; faces 50/85 | One primary move from SACD §4 / §4A, written with the movement prompt formula | Source, direction, color, contrast — tokens + PJ shadow-side when the scene calls for it | Named plane, visual consequence (SACD §5 aperture / focus) | One main action | Speaker, line #, exact words, or "none" | Flag / suggest / leave blank if clear |
+| 1 | 4.0s | EWS into Wide | High, descending to eye level at the window | ARRI ALEXA 35 (token from `cinematography-meta-tokens-2`) | Anamorphic 35mm T2.8 — environment, not a face | **Crane / jib / Technocrane** (SACD §4). Crane down from the neon sign to the window, slow, over 4 s, ending as a view through the glass; no second move | Night neon and warm window practicals, street key from above | The neon, then the window as we arrive | Empty sidewalk, then the couple visible inside | none | Low if the crane stays slow. Flag MAGI-2 if it becomes a fast drop (Sand fast-motion caveat). Suggest only: slower crane, or a locked-off sign shot then a hard cut to the window. |
+| 2 | 4.0s | Medium two-shot | Eye level | ARRI ALEXA LF | 50mm T2.0 — face guardrail: 50mm or 85mm, never 24mm | **Locked-off** (static). Camera does not move. | Warm diner practicals, shadow-side on her, soft fill on him | The cup between them | She fiddles with her cup; he sits across from her | none | Low risk. |
+| 3 | 5.0s | MCU | Eye level, three-quarter | ARRI ALEXA LF | 50mm anamorphic T2.0 — faces 50/85, never 24mm | **Dolly in** (push-in). Fisher dolly, waist-height MCU, slow push-in over 5 s, lens axis on her eyes, ending tighter MCU; no optical zoom | Shadow-side hard key from camera-right, warm practical, cool window rim; Lighting Grammar Tokens, not "moody" | Her near eye | She stills, then delivers the line | Line 1, HER: "I took the job in Denver." | Low risk at this speed on Seedance and MAGI-2. |
+| 4 | 3.0s | MCU | Eye level | ARRI ALEXA LF | 50mm or 85mm T2.0 — faces 50/85, never 24mm | **Locked-off** (static). Camera does not move. | Same diner package as Shot 2–3 | His near eye | He takes the news in; no line | none | Low risk. |
+| 5 | 6.0s | OTS | Eye level, over his shoulder onto her | ARRI ALEXA LF | 50mm T2.0 — faces 50/85, never 24mm | **Arc / orbit** (slow). Short, slow arc over his shoulder, a few degrees over 6 s, her face stays the target; no whip, no full 360 | Same package, her face readable in the OTS | Her face, past his shoulder | He asks the question | Line 2, HIM: "When were you gonna tell me?" | Keep the arc short and slow. Flag a wide or fast 360 on MAGI-2 (Sand + SACD §20 aggressive orbit). Suggest only: shorter arc, or a locked-off OTS — do not swap it yourself. |
 
-Copy the blank second-row pattern for every shot in the ~30s sequence. Keep a master look bible above the table (director §16 / §18: one camera family, one grade, screen direction).
+#### Camera-sheet template (every real scene)
+
+Show Chuma this shape every time. Fill the plain-English lines first, then the technical row. Copy a new row per shot.
+
+```
+PLAIN ENGLISH (show this first)
+Shot 1: [what we see + what the camera does, no jargon, no focal numbers]
+Shot 2: [...]
+
+TECHNICAL (bots; collapsed / below)
+```
+
+| Shot # | Duration | Shot size | Angle | Camera body | Lens / focal | Camera movement | Light | Focus point | Subject / action | Dialogue ref | Model-risk |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| — | — | (SACD §3: EWS / Wide / Full / Cowboy / Medium / MCU / CU / Choker / ECU / Insert / OTS / POV) | (SACD §3: eye level, low, high, ground / worm's-eye, bird's-eye, Dutch, profile / three-quarter, reverse, fourth-wall) | One body per shot, token from the database | Series + mm + T-stop from the database; faces 50/85 | One primary move from SACD §4 / §4A, written with the movement prompt formula; include the plain-English meaning next to the name | Source, direction, color, contrast — tokens + PJ shadow-side when the scene calls for it | Named plane, visual consequence (SACD §5 aperture / focus) | One main action | Speaker, line #, exact words, or "none" | Flag / suggest / leave blank if clear |
+
+Keep a master look bible above the table (director §16 / §18: one camera family, one grade, screen direction). Chuma approves the plain-English list (and any A/B/C picks) before plates.
 
 #### Map the sheet into the prompts
 
-Do not rewrite the director's move in the prompt. Compress the wording, especially for MAGI-2 (15,000 Unicode code points). Use compact meta tokens, not the full technique-compiler chain, in every shot line.
+Do not rewrite the director's move in the prompt. Compress the wording, especially for MAGI-2 (15,000 Unicode code points). Use compact meta tokens, not the full technique-compiler chain, in every shot line. Example below uses diner Shot 3 from the sample.
 
 **Seedance (header + shot lines).** Header fields come from the sheet's shared package; per-shot lines come from that row:
 
 ```
-[SHOW - SCENE / BEAT - ALEXA LF - INT. HANGAR - 30s - 4 shots - 50mm ana, Shot 3 Fisher dolly 0.8m / 4s push-in - 24fps look - v1]
+[SHOW - DINER / DENVER NEWS - ALEXA LF - INT. DINER - 22s - 5 shots - 50mm ana, Shot 3 Fisher dolly slow push-in / 5s - 24fps look - v1]
 ```
 
 ```
-SHOT 3 (00.00–04.00) — MCU, eye-level three-quarter, ALEXA LF, 50mm ana T2.0,
-Fisher dolly 0.8 m slow push-in, axis on her eyes, end CU, no optical zoom.
+SHOT 3 (08.00–13.00) — MCU, eye-level three-quarter, ALEXA LF, 50mm ana T2.0,
+Fisher dolly slow push-in, axis on her eyes, end tighter MCU, no optical zoom.
 Focus: her near eye. Light: shadow-side key cam-right, cool window rim.
-ANA leans in, then Line 2: "She's too fast."
+She stills, then Line 1: "I took the job in Denver."
 ```
 
 Then the rest of the Seedance assembly in §4 (dialogue first, voice lock, scoped image tags, lens + lighting locks baked from this sheet, performance, sound, exclusions).
@@ -131,19 +213,19 @@ Then the rest of the Seedance assembly in §4 (dialogue first, voice lock, scope
 **MAGI-2 (timed shot list, compact tokens).** Same row, official shot-block shape or a one-line timestamp. Stay under 15,000 code points.
 
 ```
-0.0-4.0s: Shot 3 — MCU eye-level 3/4, ALEXA LF 50mm T2.0, Fisher dolly 0.8m
-slow push-in, axis on her eyes, end CU, no optical zoom, no second move.
-Focus her near eye. Shadow-side key cam-right, cool rim. ANA leans in, then
-says in English, in frame: "She's too fast."
+8.0-13.0s: Shot 3 — MCU eye-level 3/4, ALEXA LF 50mm T2.0, Fisher dolly slow
+push-in, axis on her eyes, end tighter MCU, no optical zoom, no second move.
+Focus her near eye. Shadow-side key cam-right, cool rim. She stills, then
+says in English, in frame: "I took the job in Denver."
 ```
 
 Or, in the MAGI-2 template later in this skill:
 
 ```
-Shot 03 | 00.00–04.00 | MCU eye-level 3/4
-Character and action: ANA leans in. From 02.00 to 03.60 she says in English, in frame:
-"She's too fast."
-Camera: ALEXA LF, 50mm ana T2.0, Fisher dolly 0.8 m slow push-in, axis on her eyes, end CU. No optical zoom.
+Shot 03 | 08.00–13.00 | MCU eye-level 3/4
+Character and action: She stills. From 09.50 to 12.50 she says in English, in frame:
+"I took the job in Denver."
+Camera: ALEXA LF, 50mm ana T2.0, Fisher dolly slow push-in, axis on her eyes, end tighter MCU. No optical zoom.
 Sound: her voice from @Audio 1. No music, no subtitles.
 ```
 
@@ -522,6 +604,8 @@ Keep a model if its total is at least as good on face + lip-sync + voice, and ch
 ## QA checklist (Red, every take and the cut)
 
 - [ ] Shot-by-shot camera sheet approved before plates or video; movement and shot design from `space-age-cinematic-director`; body/lens/light/color wording from `cinematography-meta-tokens-2`
+- [ ] Chuma saw a plain-English line per shot first; no move name was shown without its meaning; technical columns were below / collapsed
+- [ ] If he used the visual move picker: 2–3 clip options per key shot, one primary move, pick mapped back to the director-skill name
 - [ ] One primary move per shot; faces on 50/85mm, never 24mm; model-risk suggestions recorded, director not silently overridden
 - [ ] Right faces and costumes for the whole clip; no clone / extra person
 - [ ] Voice matches the locked ref; accent holds; no wrong-language ad-libs
