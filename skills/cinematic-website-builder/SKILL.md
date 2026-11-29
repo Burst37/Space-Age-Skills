@@ -1,6 +1,6 @@
 ---
 name: cinematic-website-builder
-version: 3.5.0
+version: 3.6.0
 description: >-
   Use this to build cinematic, production-grade websites (one self-contained HTML file, or multi-page
   Astro/Next.js) and to run the Google Maps lead → spec site → pitch pipeline across several agent harnesses at
@@ -10,10 +10,11 @@ description: >-
   role (asks when the pick changed), JSON shot specs for video directed by space-age-cinematic-director v4.1, a
   built-in SEO/AEO gate that runs on any harness, and the voice and outreach steps restored. Triggers: landing
   page, hero, portfolio, product page, local business site, redesign, 'make it cinematic', 'Awwwards-level',
-  'build sites for these leads', 'businesses without websites', 'like Astonishing Touch'.
+  'build sites for these leads', 'businesses without websites', 'like Astonishing Touch'. v3.6: MotionSites
+  references, technique recipes and media shelf plug into G2/G3/G6/G7 (references/motionsites-bridge.md).
 source: "Burst37/Space-Age-Skills:skills/cinematic-website-builder"
 ---
-# Cinematic Website Builder v3.5.0
+# Cinematic Website Builder v3.6.0
 
 Always on: `ponytail` (smallest complete change) and `caveman` (terse chat; never compress deliverables, copy or warnings).
 
@@ -36,6 +37,7 @@ Load a reference when its gate starts, not before:
 |---|---|---|
 | G0 | `references/direction-intake.md` · lead: `templates/lead/brief.md` is prefilled | — |
 | G1 | `references/seo-aeo-gate.md` | — |
+| G2 | `references/motionsites-bridge.md` (reference design = moodboard anchor; also G3 recipes, G6 shelf, G7 port) | `motionsites-web-builder/scripts/fetch-library.sh` once |
 | G3 | `references/motion-picker.md`, `references/type-picker.md` | `motion-pick.mjs`, `type-specimens.mjs` |
 | G4 | `references/handoff-folder.md`, `references/spacing-system.md` | `greybox.mjs` |
 | G5 | `templates/handoff/design-spec.md`; regulated sector: `references/subtle-cinematic.md` | `goldfish.mjs` (GR2) |

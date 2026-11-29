@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.6.0 — 2026-11-29
+- **MotionSites integration** (`references/motionsites-bridge.md`): the vendored `skills/motionsites-web-builder`
+  (Motionsites-AI/claude-skill v2.0.0, pinned) feeds four gates without changing them: G2 one proven reference design
+  as moodboard anchor (local library or the MotionSites MCP), G3 58 technique recipes for effects the motion catalog
+  lacks, G6 the media shelf as third source after client and generated media (exact URLs, encoded + self-hosted),
+  G7 keep the reference's structure, replace everything brand-specific. `shoot.py` is an optional pre-check;
+  `verify.mjs` stays the done gate. Examples/media are © MotionSites and git-ignored; `fetch-library.sh` pulls them.
+
 ## 3.5.0 — 2026-11-16
 Goal: go from a Google Maps lead list to several verified cinematic spec sites a day across multiple harnesses, with
 current image/video models and exact video prompts, without dropping steps the earlier skills had.

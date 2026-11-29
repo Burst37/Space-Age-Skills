@@ -176,7 +176,8 @@ Missing client facts become **ask** items, never inventions. `references/goldfis
 **G2 — Muse moodboard (hard stop).** Design references **and** motion references (screen recordings or
 URLs; name each effect with `animation-vocabulary`; for live sites the motion inventory comes from
 `site-reverse-engineer`, observed behaviour only). Write the Design Read (taste-pro §0). Tag any custom-type
-styles Chuma points at in `references/type-refs/INDEX.png`. *Exit: `moodboard_approved: true`.*
+styles Chuma points at in `references/type-refs/INDEX.png`. v3.6: anchor it on one proven MotionSites reference
+design (`references/motionsites-bridge.md`). *Exit: `moodboard_approved: true`.*
 
 **G3 — Pickers.**
 `node scripts/motion-pick.mjs handoff/wireframe.yaml --moodboard handoff/moodboard.yaml --taste taste-profile.yaml`
