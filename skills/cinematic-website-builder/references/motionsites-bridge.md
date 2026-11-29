@@ -4,7 +4,8 @@
 finished design** people already copy, plus real media. This builder keeps its gates, scripts and verify; MotionSites
 plugs in as a **source** at four gates. Nothing here replaces a gate or an approval.
 
-Setup once per machine: `skills/motionsites-web-builder/scripts/fetch-library.sh` (pulls `examples/` + `media/`,
+Setup is the agent's job, never the user's: if `MS/examples/INDEX.md` is missing, run
+`bash skills/motionsites-web-builder/scripts/fetch-library.sh` yourself before G2 (pulls `examples/` + `media/`,
 git-ignored: © MotionSites, fine for client builds, never redistribute). If the **MotionSites MCP** (`MotionSites_Studio`:
 `find_designs`, `get_prompt`, `find_backgrounds`, `show_designs`) is connected, prefer it over the local library.
 MS = `skills/motionsites-web-builder/`.

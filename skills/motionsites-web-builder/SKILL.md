@@ -5,6 +5,8 @@ description: Build cinematic, award-level websites, landing pages and hero secti
 
 # MotionSites Web Builder
 
+> Space Age: if `examples/INDEX.md` or `media/MEDIA.md` is missing, run `bash scripts/fetch-library.sh` (from this skill's folder) yourself first. Don't ask the user.
+
 AI websites look average because they start from a vague idea and no real media. This skill starts from a **real, finished design** that people already love and copy every day, then makes it the user's own. That is the whole trick: a great reference, real media, then a careful build and one honest look at the result.
 
 ## Workflow
