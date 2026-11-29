@@ -2,11 +2,12 @@
 name: sa-realistic-ai-show-pipeline
 description: >
   Build a photoreal AI show or episode in which actors look and sound alive —
-  Seedream 5.5 character and location plates, voice locks, and directed Seedance
-  performances on Dreamina (not Grok video). Use when someone wants a realistic
-  AI show, a cinematic AI short, AI actors that look dead or teleprompted,
-  consistent character voices, lip-synced dialogue scenes, Nexus-style
-  filmmaking, anamorphic plates, or PJ Ace / Dreamina Seedance show workflow.
+  Seedream 5.5 plates, voice locks, and directed performances on Seedance 2.5
+  (Dreamina) or MAGI-2 (Sand AI / Higgsfield), never Grok video. Use when someone
+  wants a realistic AI show, a cinematic AI short, AI actors that look dead or
+  teleprompted, consistent character voices, lip-synced dialogue, Nexus-style
+  filmmaking, anamorphic plates, PJ Ace / Dreamina Seedance workflow, MAGI-2 /
+  Magi 2 prompting, or a cheaper Seedance alternative.
 ---
 
 # Realistic AI show pipeline
@@ -33,13 +34,13 @@ PJ's stack is already close to Chuma's. Prefer the in-stack tool. Never use Grok
 | Step | PJ used (claimed) | Use in this stack |
 |---|---|---|
 | Stills, character sheets, plates | Seedream 5.5 on Dreamina | Dreamina Seedream 5.5 first (subscription). Higgsfield / OpenArt if Dreamina is down. Picasso owns the stills. |
-| Video + in-model speech + lip-sync | Seedance 2.5 on Dreamina. Long prompts; PJ claimed the Dreamina context window is "super long" and their prompts can be 50k characters. | Seedance 2.5 in Dreamina first. Seedance 2.0 in Dreamina for raw emotional line-reads if 2.5 looks prettier but acts flatter (community claim in the Part 3 thread, not PJ's). Kling 4.0 or MiniMax H3 only if Seedance cannot do the shot — expect weaker audio-reference lock and shorter prompts. Spike Lee owns video. |
+| Video + in-model speech + lip-sync | Seedance 2.5 on Dreamina. Long prompts; PJ claimed the Dreamina context window is "super long" and their prompts can be 50k characters. | Two routes, both kept: **Seedance 2.5 on Dreamina** (default for hero dialogue until the MAGI-2 qualification test passes) and **MAGI-2** on Higgsfield or the Sand AI API. Seedance 2.0 in Dreamina for raw emotional line-reads if 2.5 looks prettier but acts flatter (community claim in the Part 3 thread, not PJ's). Kling 4.0 or MiniMax H3 only if neither can do the shot. Never Grok video. Spike Lee owns video. See **MAGI-2 route** below. |
 | Prompt writing + take review | Claude (Nexus custom skills) | This skill, plus SCRIBE for script. The model that can *watch* a take updates the prompt. |
-| Human voice reference / processing | Phone recording; pitch/EQ/mask in an audio editor | Ears records or processes the 10–15s reference. ElevenLabs only to generate a *non-identifiable* donor if no human is available — never clone a real, famous, or unauthorized voice. The locked file still gets attached as Seedance audio, not as a post-hoc dub, unless the model cannot speak. |
+| Human voice reference / processing | Phone recording; pitch/EQ/mask in an audio editor | Ears records or processes the 10–15s reference. ElevenLabs only to generate a *non-identifiable* donor if no human is available — never clone a real, famous, or unauthorized voice. Attach the locked file as an audio reference on Seedance or MAGI-2 (native speech + lip-sync). Do not post-hoc dub unless the model cannot speak. |
 | Edit | Human editor (Tyler Messervey on Nexus). Splice takes after a generation cap. | Edit the selects. Start/end frame stills for cut continuity. |
 | Production board | One shared Dreamina Canvas for sheets, plates, voice files, tests | One Canvas (or equivalent board) per episode. No 3D workflow — PJ claimed they used none. |
 
-Subscriptions before paid APIs. Ask before any paid route.
+Subscriptions before paid APIs. Ask before any paid route Chuma does not already subscribe to (a new Sand AI API tab, VidMuse, or extra Higgsfield spend). If MAGI-2 is already on his Higgsfield plan, confirm the credit burn before a batch, then use those credits rather than opening a second bill.
 
 ## The insight (claimed)
 
@@ -54,14 +55,14 @@ Dead-looking actors were not fixed by a new model. The Nexus team claimed they s
 | SCRIBE | Script, scene breakdown into ~30s sequences, dialogue that can actually be performed |
 | Picasso | Character sheets, expression bank, location plates, lighting plates, start/end frames |
 | Ears | Human or processed voice-reference clips; optional ElevenLabs donor (see rules) |
-| Spike Lee | Seedance / Kling / MiniMax generations, prompt assembly, take variants |
+| Spike Lee | Seedance and/or MAGI-2 generations, prompt assembly, take variants. Kling / MiniMax only as fallback. |
 | Red | QA on every take and on the cut: identity, voice, light, lip-sync, tics, licenses |
 
 Chuma approves selects, watches takes, and acts out beats before a note is written.
 
 ## Pipeline
 
-Work in this order. Do not generate a 30s dialogue scene until plates and voice locks exist.
+Work in this order. Do not generate a 30s dialogue scene until plates and voice locks exist. Before moving hero dialogue off Seedance 2.5, run the **MAGI-2 qualification test**.
 
 ### 0. Script and bible
 
@@ -76,7 +77,7 @@ SCRIBE + `story-bible-builder`. Lock who wants what in each scene. Write lines p
 - Likeness first. Do not prompt "handsome man." Blend several real photos you have **rights** to into a new face (a likeness seed).
 - One or two generations max per sheet. Chained edits soften the image; that mush carries into the film. For a costume change, regenerate the same pose and mask the change in by hand.
 - Nail the face close-up once. Light sheets evenly; drama comes from lighting plates later.
-- Before approving, run 1–2 short Seedance motion tests. About half of stills that look fine fall apart in motion.
+- Before approving, run 1–2 short motion tests on the video model you will use (Seedance, or MAGI-2 at 4–6 s). About half of stills that look fine fall apart in motion (Nexus claim, for Seedance).
 
 Use the Space Age Reference Sheet Meta-Prompt as the identity-lock engine, then dress and turn the character with `character-builder`. Keep an **expression bank**: amused, angry, mid-speech, mouth open, low and high angles. Attach the expression the scene needs.
 
@@ -160,6 +161,8 @@ Natural breaths before lines.
 Name the accent and the one to avoid, every time. "General American, NOT British."
 
 ### 4. Split the script and write the Seedance prompt
+
+For MAGI-2, use the **MAGI-2 prompt template** later in this skill (15,000 code-point cap, timed shot list, 21:9). The Seedance assembly below stays the Dreamina path.
 
 **Claimed (Part 1):** Once ingredients + location plates exist, have Claude split the script into scenes, then into ~30-second sequences/prompts. Animators sometimes seed Claude with "hit this angle / this component, now write the prompt"; Claude writes the bulk. PJ claimed they outline the big points and let Claude write most of the prompt.
 
@@ -272,6 +275,167 @@ Update the prompt with only these changes. Don't touch anything else.
 | Teleprompter delivery | Body punctuation, pauses, split the gen in two |
 | Listener frozen | Give them business; direct the reaction |
 
+## MAGI-2 route
+
+Sand AI's flagship **MAGI-2** (released 24 Nov 2026; not the Aug 2026 open **MAGI-2 Preview**). 480B total / ~28B active, native audio-video in one backbone. Official: [announcement](https://sand.ai/blog/magi-2/), [API](https://platform.sand.ai/docs/create-generation/), [pricing](https://platform.sand.ai/docs/model-pricing/). Web/API also on [Higgsfield](https://higgsfield.ai/blog/higgsfield-magi-2). VidMuse is Sand's official browser partner. Do not use Grok video.
+
+Keep the Seedance route. Add MAGI-2 only where it earns the shot. Ask before any paid path he does not already subscribe to.
+
+### Verified specs (official unless tagged)
+
+| Item | MAGI-2 | Notes |
+|---|---|---|
+| Length | Up to 30 s, 1080p, 25 fps | Higgsfield documents **4–30 s**. Sand's API requires a positive whole-second `duration` (examples use 5 s). API minimum **unknown** beyond that. No 720p draft; no 4K output. |
+| Aspect | Six ratios | Higgsfield lists **16:9, 21:9, 4:3, 1:1, 3:4, 9:16**. Sand's blog says "six aspect ratios" but does not list them. Use **21:9** for the anamorphic show frame (closest official ratio to 2.39:1). Whether the API accepts `2.39:1` as a string is **unknown**. |
+| Prompt length | **15,000 Unicode code points** max, one text part | Official API. PJ's 50k-character Seedance prompts will not fit — compress. |
+| References | Up to 10 images, 5 videos (2–30 s each, ≤30 s combined), 5 audio (≤30 s combined) | Official. Higgsfield/Runware: call them `Image 1`, `Video 1`, `Audio 1` in upload order. Official Sand example prompts also write `@Image 1`. |
+| First / last frame | Yes, via Higgsfield Frames or Sand's Ark-compatible API | Official: general image/video/audio refs **cannot** be mixed into a first/last-frame request. |
+| Native speech | Dialogue with lip-sync, foley, ambience, music | Official. `generateAudio` defaults true. Audio refs still accepted if audio is off. |
+| Prompt enhancer | `enhancePrompt` true/false | Official field; **default if omitted is undocumented**. If you wrote the full timeline yourself, turn it **off** so it is not rewritten (community practice, including Matt Shumer; not a Sand default). |
+| Timeline | Timed shots and cuts in the prompt | Official launch post: "Timing control down to 50ms." Higgsfield: "In Sand.ai's timing test, all 16 planned cuts landed where they were set" (**claimed** by Higgsfield). |
+| Official weak spots | Fast motion can break trajectories; mid/wide 2D animation can look too smooth; complex soundscapes lack layering; after post-training the model "fills in less of the story," so prompts must spell more out | [Sand launch post](https://sand.ai/blog/magi-2/) |
+
+### Cost vs Seedance 2.5 — the "~1/6" claim
+
+**List prices, 1080p, tagged:**
+
+- MAGI-2 Sand API: **$0.08/s** ($2.40 / 30 s). Official. The same pricing page still says **"Top-up is not supported for the time being"** — so this rate may not be billable on Sand's own API until they open top-ups. Watch [SandAI_HQ](https://x.com/SandAI_HQ).
+- MAGI-2 Higgsfield API: **$0.08/s** ($2.40 / 30 s). Higgsfield official.
+- MAGI-2 Higgsfield web: **2.5 credits/s** (25 cr / 10 s, 75 cr / 30 s). Official. On Plus, Higgsfield quotes that as about **$1.23 / 10 s** or **$3.69 / 30 s** — dearer than the API.
+- Seedance 2.5 on Higgsfield web: **16 credits/s** at 1080p (third-party reads of Higgsfield's pricing, Nov 2026, e.g. [Aliteq](https://aliteq.com/dreamina-vs-higgsfield-seedance)). 2.5 / 16 ≈ **1/6.4**. This is the cleanest "about 1/6" comparison, same platform, same resolution.
+- Seedance 2.5 API list rates circulating at about **$0.54–$0.57/s** at 1080p (third-party, citing BytePlus / Artificial Analysis). $0.08 / $0.54 ≈ **1/6.7**. Holds only at 1080p, not at Seedance 480p/720p.
+
+**Effective cost on Chuma's Dreamina subscription is not 1/6.** He already pays for Dreamina credits (and possibly unlimited windows, depending on plan). A leftover Seedance second can be cheaper than a *new* MAGI-2 bill. Price MAGI-2 as incremental spend. Recheck credit rates in the signed-in app before a batch — they change.
+
+Matt Shumer's "7x cheaper / Seedance-level for $2.70" thread is a **paid Higgsfield partnership** (25 Nov 2026). Treat as marketing, not a measurement.
+
+### MAGI-2 prompting
+
+Sand has not published a standalone "prompt guide" for the flagship. The method below is compiled from: the official API, Sand's own long example prompts posted by [@magiai_hq](https://x.com/magiai_hq) (25–26 Nov 2026), Higgsfield's official [prompt guide](https://higgsfield.ai/blog/magi-2-prompt-guide-10-prompts-and-settings-that-work) and [product page](https://higgsfield.ai/blog/higgsfield-magi-2), and community notes (Shumer, Runware's MAGI-2 guides). Tagged throughout.
+
+**Structure.** Write general → specific. Official Sand examples and Shumer agree on this order:
+
+1. **Reference material notes** — each `@Image N` / `@Video N` / `@Audio N` gets one job and a "does not set" line.
+2. **Core concept** — length, look, who does what where, the exact spoken line, how it ends.
+3. **Timing and editing rules** — aspect, "strictly N seconds," shot count, cut times, screen direction, normal speed unless you want otherwise.
+4. **Character / wardrobe / prop lock** — one fixed name per person and object; reuse that name only (official race-car prompt: no synonym substitution).
+5. **Strict timeline** — one block per shot.
+6. **Locks and sound** — look, physics, who speaks, music or "no music."
+7. **Restrictions** — a compact block at the end.
+
+Higgsfield's shorter six-part order for a single shot: **subject, scene, action, light, camera, sound**. Fixed details first, movement second. A simple shot can be 60–120 words; dialogue with timing often needs several hundred, still under 15,000 code points.
+
+**Shot block** (shape used in official Sand 15-shot / 30 s example and Higgsfield's timed lists):
+
+```
+Shot 01 | 00.00–08.00 | [framing]: [purpose]
+Character and action: [one main action, timed]. From [t1] to [t2], [NAME] says in [language], in frame:
+"[exact line]"
+Camera: [one size, one move, height / lens feel].
+Sound: [voices, named effects tied to visible contact, ambience]. No subtitles.
+Hard-cut continuity: [what motion carries into the next shot].
+```
+
+Higgsfield length budget (**claimed**, official partner guide):
+
+| Length | Actions | Spoken words | Camera |
+|---|---|---|---|
+| 4–10 s | One movement | Up to ~10 | Static, or one gentle move |
+| 10–15 s | 1–2 linked actions | About 8–16 | One steady move, or a few timed cuts |
+| 15–30 s | 3–4 actions | About 15–40 | One long track, or timed cuts |
+
+Main shots need ~3 s or more. A ~1 s insert can hold one small movement. Higgsfield: for clips **over 15 s**, write a timed shot list (or one continuous take). Time to tenths of a second is enough in practice; official marketing says 50 ms.
+
+**References.** Matching set, similar light, one outfit. Cover angles (front, three-quarter, full body). Give each file a job: "Image 1 locks face, hair, and body only; clothing, scene, and lighting come from the prompt" — this is how Sand's official snowboard-chase prompt uses `@Image 1`. Mixed outfits or mixed lighting confuse the model (Higgsfield). Shumer (**claimed**): upload images, then video, then audio; a short *video* of the character moving and talking beats a still for natural acting. Do not attach first/last frames in the same request as general refs.
+
+**Dialogue and voice.** Quote the line word for word. Name the speaker, the language, the time range, and that they are in frame. Official Sand example:
+
+```
+From 26.40 to 27.40 he says clearly in English, in frame:
+"She's too fast."
+```
+
+Describe delivery (pace, tone, who they look at) next to the line. One speaker at a time; each voice distinct. Write the line in the language it should be heard in — Sand (via Higgsfield FAQ) says post-training made on-the-fly translation less reliable. Budget time: do not pack a paragraph into 8 s. For a locked voice, attach `@Audio 1` as "VOICE ONLY, never a shot / never its picture," quote the same words, and set `duration` long enough for the clip (Runware's official-partner-style MAGI-2 docs; same pattern as the Nexus voice lock). Off-screen VO: say the lips do not move. If you want silence, **turn audio off in settings** — "no music" in the prompt is not the same as a silent file (Higgsfield).
+
+**Camera / light.** One framing and one move per shot. Name the source, direction, and color of the light — not "moody" or "epic." Prefer "static camera" or "locked tripod" over "no camera shake." Official Sand example still asked for "premium action-film cinematography" and "motion blur matches a 24fps look" even though the file is 1080p / 25 fps — you can ask for a film *look*. Keep the 21:9 / anamorphic language (vertical oval bokeh, one restrained flare, shadow-side key) in the lock, but do not paste the whole Seedance 50k prompt.
+
+**Negatives.** The Sand API has **no separate negative-prompt field**. Shumer: write what you want, not what you don't. Official Sand example prompts *still* end with a `Negative prompt:` block (no injuries, no face drift, no extra limbs, no text, no logos, no subtitles, no watermarks, no slow motion, etc.). Do both: phrase camera and action in the positive, and keep a short restrictions block at the end for identity, logos, subtitles, and "no music / no other dialogue."
+
+**Multi-shot / continuation.** Set place, characters, and music once at the top so they don't reset at each cut (Higgsfield). Keep each character on the same side of the frame and say so. Cut on action. After a cut, motion continues — no replay, no skipped contact (official Sand "Hard cuts must carry the action across"). For a single take with a change, hide it behind something crossing the lens. First/last-frame mode is the official continuation tool when you are *not* using general refs: describe what is already in the start image and the move that connects to the end frame; if something leaves, give it a way out (walk out of frame), or it may just fade (Higgsfield).
+
+**Enhancer and language.** Official API examples and official Sand sample prompts are in **English**. Matt Shumer claims Chinese is followed more closely and his skill auto-translates — that is a **community claim**, in a paid-partnership thread, not Sand policy. Do not default to Chinese. If you want to test it, A/B the same shot in the qualification test and keep the winner.
+
+**Known failure modes (official + Higgsfield "mistakes" table).** Too many unrelated events in one clip; describing dialogue instead of quoting it; combining several camera moves; mood words for light; no sound line (the model invents a score); mixed reference outfits/lighting; very fast action; busy sound beds; mid/wide 2D animation that looks too smooth. Fix: one action + one move per shot; quote lines; name the lamp; write or disable sound; keep the clip short and the camera simple on fast action.
+
+#### MAGI-2 prompt template (dialogue, 21:9, with locks)
+
+Fill braces. Stay under 15,000 Unicode code points. Turn `enhancePrompt` off if you wrote this timeline yourself. Settings: MAGI-2, 1080p, 21:9, duration N, audio on.
+
+```
+Reference material
+@Image 1 — [NAME] identity only: exact face, hair, body. Not clothing, scene, light, or a shot.
+@Image 2 — [NAME 2] identity only, same rules.
+@Image 3 — location plate: set design and anamorphic lens character only; framing is free.
+@Image 4 — lighting plate: key direction, colour and contrast only; do not copy its composition.
+@Audio 1 — [NAME]'S VOICE ONLY from this clip: timbre, pitch, [accent]. Never its picture. Never a shot.
+@Audio 2 — [NAME 2]'S VOICE ONLY, same rules.
+
+Core concept
+A strictly [N]-second photoreal live-action scene, 21:9. [Who does what where]. [NAME] says in [language]: "[line 1]". [NAME 2] says: "[line 2]". Ends on [final image].
+
+Timing and editing rules
+21:9, 1080p, total duration strictly [N] seconds. [K] shots, hard cuts at [t1], [t2]. Normal speed, no slow motion. [Screen direction, e.g. NAME stays frame left].
+
+Character and wardrobe lock
+[NAME]: [age, hair, exact clothes]. Face locked to @Image 1.
+[NAME 2]: [same]. Face locked to @Image 2.
+Use only these names. Faces, clothes and props stay identical in every shot.
+
+Environment and light
+[Place, time of day]. Key from [direction, colour], [rim], deep shadow on the [side] that still holds texture, faces readable, never crushed. Anamorphic character: shallow focus on [point], elongated vertical oval bokeh on [surface], one restrained horizontal flare off [source], soft edge fall-off, organic grain.
+
+Shot 01 | 00.00–[t1] | [framing]
+Character and action: [one action]. From [a] to [b], [NAME] says in [language], in frame:
+"[line]"
+Delivery: [pace, tone, who they look at]. Lips still outside the line.
+Camera: [size, height, one move].
+Sound: their voice from @Audio 1, [named effects], [ambience]. No music, no subtitles.
+Hard-cut continuity: [what carries].
+
+Shot 02 | [t1]–[N].00 | ...
+Only one person speaks at a time. Each has a distinct voice.
+
+Restrictions
+No face or wardrobe drift, no cloned people, no extra limbs, no on-screen text, logos, subtitles or watermarks, no other dialogue, no narration, no score, no slow motion.
+```
+
+### What transfers vs what changes
+
+Transfers as-is: plates and likeness seeds (Picasso + Seedream + reference-sheet meta-prompt); voice-brief + human/donor audio lock (Ears); acting notes (body not emotion, "as if to say," one or two fixes per round, generation cap, splice at 7); start/end-frame thinking; QA and license rules.
+
+Change for MAGI-2: **compress the prompt** (15k code points, not 50k characters); at most **10 stills** (prioritize two faces, one location, one lighting plate — not a full expression bank); video character sheets can ride as `@Video` refs (max 5); write a **timed shot list** instead of a Seedance-length header; use **21:9** not `2.39:1` unless a test proves the API string works; output is **25 fps / 1080p only** (ask for a 24 fps look if you want it); first/last-frame continuity is a **separate mode**, not mixed with omni-refs; do not lean on a prompt enhancer to invent the timeline.
+
+ElevenLabs remains a *donor* if no human voice is available. MAGI-2 already speaks and lip-syncs, so you do not default to a separate dub-and-lipsync pass.
+
+### Recommended hybrid (until the test says otherwise)
+
+Use MAGI-2 for establishing shots, b-roll, inserts, and cheaper 15–30 s coverage — 21:9, timed cuts, lower 1080p list price. Keep **Seedance 2.5 on Dreamina** for hero two-hander close-ups and any line that must match an already-locked Seedance voice, until the qualification test on *this* show's faces passes. Revisit after the test. Fast action: prefer shorter MAGI-2 takes or Seedance, given Sand's official motion caveat.
+
+### MAGI-2 qualification test
+
+Run **before** moving a show's dialogue off Seedance. Same 30 s two-character scene, same plates, same locked audio refs, same lines, same 21:9 framing (letterbox Seedance if needed). One Seedance 2.5 take on Dreamina, one MAGI-2 take on the approved platform. Do not spend a new tab without asking.
+
+Score 1–5 each, both models, same reviewer (Red + Chuma):
+
+- Face consistency across the 30 s and across the two bodies
+- Lip-sync on the speaker only
+- Voice match to the locked refs / accent hold
+- Acting (listener alive, pauses, no teleprompter, no tics)
+- Look (light direction, contrast, lens character, 21:9)
+- Cost per usable second (credits or $ actually burned, including retries, at the signed-in rates)
+
+Keep a model if its total is at least as good on face + lip-sync + voice, and cheaper per usable second. If MAGI-2 wins coverage but loses close-up acting, keep the hybrid. Optionally A/B an English vs Chinese MAGI-2 prompt on a short 6 s line — only as a test, not as policy.
+
 ## QA checklist (Red, every take and the cut)
 
 - [ ] Right faces and costumes for the whole clip; no clone / extra person
@@ -293,7 +457,8 @@ Update the prompt with only these changes. Don't touch anything else.
 - **Voices.** Never recreate a real, identifiable person's voice. If a reference clip is used, change at least two qualities and build an original. No ElevenLabs celebrity clones.
 - **IP.** Nexus Episode 8 was claimed as an homage to *Nausicaä of the Valley of the Wind*. Homage is not a license. Do not copy Studio Ghibli characters, creatures, or production design. Same rule for any film you "reference."
 - **Music and brands.** Do not prompt trademarked names or copyrighted score. Describe the sound or look.
-- **Credit the sources** when you publish a behind-the-scenes of this method: PJ Ace / Nexus team, Dreamina (Seedream 5.5, Seedance 2.5), and Monique (@second_bassoon) for the dialogue-direction tips. Their paid Skool / Decima Vault material is not in this skill.
+- **Credit the sources** when you publish a behind-the-scenes of this method: PJ Ace / Nexus team, Dreamina (Seedream 5.5, Seedance 2.5), Monique (@second_bassoon) for the dialogue-direction tips, and Sand AI / MAGI-2 when that route is used. Their paid Skool / Decima Vault material is not in this skill.
+- **MAGI-2 outputs.** Commercial use depends on the *product* you generate through. VidMuse's default Terms are personal/non-commercial unless the plan grants a commercial authorization ([VidMuse TOS](https://vidmuse.ai/en/terms-of-service), [commercial agreement](https://vidmuse.ai/blog/commercial-licensing-agreement)). Sand.ai's site TOS uses the same "personal, unless your plan allows commercial use" pattern ([sand.ai/terms-of-service](https://sand.ai/terms-of-service/)). Higgsfield has its own terms — read the plan you are on before delivering client work. The open **MAGI-2 Preview** weights are a different product (Apache 2.0 on the code/weights), not a license for hosted flagship outputs.
 
 ## Sources
 
@@ -308,3 +473,16 @@ All public, Nov 2026:
 The Part 3 video is the episode, not a tutorial: 4:23, 1920×1080 letterboxed ~2.39, dialogue performances, anamorphic flare, Dreamina AI watermark at the end (**seen**). Workflow lives in the thread and the three Google Docs.
 
 Extended cut was claimed for the following Monday on YouTube (`youtube.com/pjacefilms`). Verify if you need the longer cut.
+
+MAGI-2 (flagship, 24 Nov 2026) — not the Aug 2026 Preview:
+
+- https://sand.ai/blog/magi-2/
+- https://platform.sand.ai/docs/create-generation/ — 15,000 code-point prompt cap, refs, `enhancePrompt`, `generateAudio`
+- https://platform.sand.ai/docs/model-pricing/ — $0.08/s, top-up caveat
+- https://platform.sand.ai/docs/ark-generations/ — first/last frame; no mixing with general refs
+- https://higgsfield.ai/blog/higgsfield-magi-2 — 4–30 s, six aspect ratios including 21:9, 2.5 credits/s web
+- https://higgsfield.ai/blog/magi-2-prompt-guide-10-prompts-and-settings-that-work — official partner prompt structure
+- Official example prompts: https://x.com/magiai_hq/status/2125811625198522612 (identity lock + 15-shot / 30 s timeline + negative block)
+- Timing claim: https://x.com/magiai_hq/status/2125441373381984324 ("down to 50ms")
+- Community (tag as such): Matt Shumer, 25 Nov 2026, paid partnership, https://x.com/mattshumer_/status/2125718798603079866
+
