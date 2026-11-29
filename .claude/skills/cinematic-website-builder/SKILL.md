@@ -1,6 +1,6 @@
 ---
 name: cinematic-website-builder
-version: 3.6.0
+version: 3.7.0
 description: >-
   Use this to build cinematic, production-grade websites (one self-contained HTML file, or multi-page
   Astro/Next.js) and to run the Google Maps lead → spec site → pitch pipeline across several agent harnesses at
@@ -11,10 +11,12 @@ description: >-
   built-in SEO/AEO gate that runs on any harness, and the voice and outreach steps restored. Triggers: landing
   page, hero, portfolio, product page, local business site, redesign, 'make it cinematic', 'Awwwards-level',
   'build sites for these leads', 'businesses without websites', 'like Astonishing Touch'. v3.6: MotionSites
-  references, technique recipes and media shelf plug into G2/G3/G6/G7 (references/motionsites-bridge.md).
+  references, technique recipes and media shelf plug into G2/G3/G6/G7 (references/motionsites-bridge.md). v3.7: one
+  take — seo-aeo-optimizer, Hallmark Floor + sloplint, stop-slop-pro and GSAP/Lenis rules run and self-fix before
+  hand-off (references/one-take.md).
 source: "Burst37/Space-Age-Skills:skills/cinematic-website-builder"
 ---
-# Cinematic Website Builder v3.6.0
+# Cinematic Website Builder v3.7.0
 
 Always on: `ponytail` (smallest complete change) and `caveman` (terse chat; never compress deliverables, copy or warnings).
 
@@ -36,21 +38,22 @@ Load a reference when its gate starts, not before:
 | Gate | Load | Script (must exit 0) |
 |---|---|---|
 | G0 | `references/direction-intake.md` · lead: `templates/lead/brief.md` is prefilled | — |
-| G1 | `references/seo-aeo-gate.md` | — |
+| G1 | `references/seo-aeo-gate.md` → `seo-aeo-optimizer` | `seo-aeo-optimizer/scripts/teardown.py --aeo` |
 | G2 | `references/motionsites-bridge.md` (reference design = moodboard anchor; also G3 recipes, G6 shelf, G7 port) | `motionsites-web-builder/scripts/fetch-library.sh` once |
 | G3 | `references/motion-picker.md`, `references/type-picker.md` | `motion-pick.mjs`, `type-specimens.mjs` |
 | G4 | `references/handoff-folder.md`, `references/spacing-system.md` | `greybox.mjs` |
-| G5 | `templates/handoff/design-spec.md`; regulated sector: `references/subtle-cinematic.md` | `goldfish.mjs` (GR2) |
+| G5 | `templates/handoff/design-spec.md`, `references/one-take.md` §G5; regulated sector: `references/subtle-cinematic.md` | `goldfish.mjs` (GR2) |
 | G6 | `references/model-roster.md` → `space-age-cinematic-director` → `references/video-json-prompting.md` → `references/asset-pipeline.md` | `shot-lint.mjs`, `letter-check.mjs` |
-| G7 | `references/build-chain.md`, `references/modules.md` | `assemble.mjs` |
-| G8 | `references/qa-gate.md` | `verify.mjs` |
+| G7 | `references/build-chain.md`, `references/modules.md`, `references/one-take.md` §G7 | `assemble.mjs`, `hallmark/scripts/theme.mjs scaffold --custom` |
+| G8 | `references/qa-gate.md`, `references/one-take.md` §G8 (self-fix loop, ≤ 2 rounds) | `verify.mjs` (runs `aeo-check.py`), `hallmark/scripts/sloplint.mjs --render` (0 FAIL) |
 | G9 | `references/launch-gate.md` | `launch-check.mjs` |
 
-## 3. Four rules that are easy to break
+## 3. Five rules that are easy to break
 
 1. **Models are read live, never remembered.** At G6 read the roster, pick per role, record it; client mode asks when the pick changed.
 2. **Video is a JSON shot spec first**, with camera, lens, light and movement from `space-age-cinematic-director`; one primary move per shot; hero video is image-to-video from an approved still.
 3. **No invented facts.** Unknown stays off the page. Lead-mode demos are `noindex` with a visible preview notice.
-4. **Done means `verify.mjs` exit 0** with the report next to the site. If an owner skill is missing, use the stand-in in `references/pipeline-coverage.md` and say so.
+4. **One take.** Chuma sees a site only after `verify.mjs` exit 0, `sloplint` 0 FAIL and a `stop-slop-pro` pass, fixed by you in ≤ 2 rounds (`references/one-take.md`).
+5. **Done means `verify.mjs` exit 0** with the report next to the site. If an owner skill is missing, use the stand-in in `references/pipeline-coverage.md` and say so.
 
 Laws, routing, precedence, tiers and budgets: `CINEMATIC_WEBSITE_BUILDER.md`. Regression before any release: `tests/run-all.sh`. History: `CHANGELOG.md`.

@@ -88,7 +88,7 @@
 .cwb-cursor__ring.is-hover::before { transform: scale(1.6); background: color-mix(in oklch, var(--c-accent) 18%, transparent); border-color: var(--c-accent); }
 .cwb-cursor__ring.has-label::before { transform: scale(2.4); background: var(--c-accent); }
 .cwb-cursor__ring.is-down::before { transform: scale(.8); }
-.cwb-cursor__label { position: relative; font: 600 10px/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--c-on-accent); }
+.cwb-cursor__label { position: relative; font: 600 var(--t-small, 0.8125rem)/1 var(--f-body, sans-serif); color: var(--c-on-accent); }
 .cwb-cursor--out .cwb-cursor__dot, .cwb-cursor--out .cwb-cursor__ring { opacity: 0; }
 /* @end cursor */
 
@@ -498,8 +498,6 @@
 .expand__kicker {
   display: block;
   font: 500 var(--t-small, 0.8125rem)/1.2 var(--f-body, sans-serif);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
   color: var(--c-fg-muted);
   margin-bottom: 0.4rem;
 }
@@ -575,8 +573,7 @@
 .expand__tag {
   position: absolute; left: 0.25rem; right: 0.25rem; bottom: 0.55rem; z-index: 2;
   text-align: center; pointer-events: none;
-  font: 600 0.62rem/1.2 var(--f-display, sans-serif);
-  letter-spacing: 0.08em; text-transform: uppercase;
+  font: 600 var(--t-small, 0.8125rem)/1.2 var(--f-body, sans-serif);
   color: var(--c-fg); text-shadow: 0 1px 8px color-mix(in oklch, var(--c-bg) 80%, transparent);
 }
 .expand[data-view="explore"] .expand__titles { visibility: hidden; pointer-events: none; }
@@ -654,8 +651,6 @@
   border: 0;
   color: var(--c-fg);
   font: 500 var(--t-small, 0.8125rem)/1.2 var(--f-body, sans-serif);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   cursor: pointer;
   padding: 0.5rem;
 }

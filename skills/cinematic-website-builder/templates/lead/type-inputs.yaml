@@ -7,7 +7,6 @@ brand_fonts: {}
 reference_fonts: []
 custom_type_refs: []
 copy:
-  eyebrow: {{category_q}}
   jumbo: {{jumbo}}
   headline: "Outcome headline for {{loc}}"
   h2: "What should I know before I call?"

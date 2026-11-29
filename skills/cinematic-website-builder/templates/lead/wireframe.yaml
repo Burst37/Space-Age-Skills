@@ -27,7 +27,6 @@ pages:
     sections:
       - id: hero
         kind: hero
-        eyebrow: {{category_q}}
         h1: "Outcome headline for {{loc}} (write it; not the business name)"
         lede: One sentence. What they do, where, for whom.
         cta: {{cta_q}}
