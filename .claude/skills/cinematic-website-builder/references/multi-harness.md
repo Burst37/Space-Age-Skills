@@ -36,6 +36,43 @@ Start a worker with one line, whatever the harness:
 
 A bulk-lane draft never ships unreviewed: the frontier worker owns the job and its report.
 
+## Hermes as the switchboard (VPS, v3.7)
+
+Hermes Agent (VPS `146.190.78.120`, browser access via `hermes-webui`) runs the queue around the clock. It is a
+**switchboard, not a designer**: it moves jobs, runs scripts, reads exit codes and wakes the right party. Every
+decision that changes how the site looks or reads belongs to the frontier lane (Claude) or to Chuma.
+
+### The loop (one iteration per free worker slot)
+
+1. `node scripts/lead-jobs.mjs claim jobs --by hermes-<n>` → job dir (exit 3 = queue empty: sleep, then step 1).
+2. Bulk steps → **bulk lane** through the DeepSeek harness `dsh` (never the DeepSeek API directly) or Kimi K2 / GLM:
+   listing read-out, first-draft `page-text.md`, alt text, FAQ candidates. Output lands in the job's `handoff/` as drafts.
+3. Hand the job to the **frontier lane**: `claude -p "Read <abs>/jobs/<slug>/JOB.md and follow it."` (one session
+   per job). Claude makes the G2/G3/G5 calls, builds, and runs the one-take G8 loop (`references/one-take.md`).
+4. Hermes re-runs the gates itself, trusting exit codes, not reports:
+   `node scripts/verify.mjs jobs/<slug>/site --out jobs/<slug>/site/qa` (exit 0) and
+   `node ../hallmark/scripts/sloplint.mjs <site files> --render` (0 FAIL).
+5. Both pass → `lead-jobs.mjs done jobs/<slug> --preview <url>`. Either fails → send the failing report back to the
+   same Claude job **once**; still failing → `lead-jobs.mjs fail jobs/<slug> --reason "<first failing check>"`.
+6. Log one line per job (slug, lane per step, gate results, cost) and move on.
+
+### Wake rules
+
+| Event | Wake |
+|---|---|
+| A G2/G3/G5 decision, a check that fails after the one retry, a bulk draft that contradicts `lead.json` facts | Claude (frontier lane) |
+| A client-mode hard stop (moodboard, wireframe), a paid generation or credit spend, a needed fact that is UNKNOWN | Chuma |
+| Queue drained | Chuma: the batch review below, with `lead-jobs.mjs status` output and the screenshot contact sheet |
+| Everything else | nobody |
+
+### Hermes never
+
+- Picks a reference, theme, motion, type or copy; judges whether a fix is "good enough"; edits a site to pass a check.
+- Waives a Hallmark gate, or retries a check more than once.
+- Calls DeepSeek outside `dsh`, spends credits, publishes, deploys to production or sends outreach without Chuma.
+
+If Hermes runs on a cheap model, this list is what keeps it a switchboard: scripts in, exit codes out.
+
 ## Keeping parallel runs clean
 
 - Workers do not write to the skill folder. `taste-profile.yaml` is only updated from approved client builds

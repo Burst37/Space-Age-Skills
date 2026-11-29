@@ -13,6 +13,8 @@ Goal: one take. Chuma reviews a finished site once or twice, not 10–15 fix rou
   type specimens drop the eyebrow; `.eyebrow`, the cursor label and the expand module's labels are body face,
   sentence case, untracked.
 - Routing: `lenis-smooth-scroll` and `gsap-plugins` added; `hallmark` and `seo-aeo-optimizer` rows rewritten.
+- **Hermes switchboard** (`references/multi-harness.md`): Hermes on the VPS runs claim → bulk lane (`dsh`, Kimi K2,
+  GLM) → frontier lane (Claude) → re-runs verify + sloplint itself → done/fail, with wake rules and a never-list.
 
 ## 3.6.0 — 2026-11-29
 - **MotionSites integration** (`references/motionsites-bridge.md`): the vendored `skills/motionsites-web-builder`
