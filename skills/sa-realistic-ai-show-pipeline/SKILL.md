@@ -3,11 +3,14 @@ name: sa-realistic-ai-show-pipeline
 description: >
   Build a photoreal AI show or episode in which actors look and sound alive —
   Seedream 5.5 plates, voice locks, and directed performances on Seedance 2.5
-  (Dreamina) or MAGI-2 (Sand AI / Higgsfield), never Grok video. Use when someone
-  wants a realistic AI show, a cinematic AI short, AI actors that look dead or
-  teleprompted, consistent character voices, lip-synced dialogue, Nexus-style
-  filmmaking, anamorphic plates, PJ Ace / Dreamina Seedance workflow, MAGI-2 /
-  Magi 2 prompting, or a cheaper Seedance alternative.
+  (Dreamina) or MAGI-2 (Sand AI / Higgsfield), never Grok video. Required: a
+  shot-by-shot camera sheet from space-age-cinematic-director (the cinematic
+  director skill) plus cinematography-meta-tokens-2 for camera/lens/light/color
+  wording. Use when someone wants a realistic AI show, a cinematic AI short,
+  AI actors that look dead or teleprompted, consistent character voices,
+  lip-synced dialogue, Nexus-style filmmaking, anamorphic plates, a shot-by-shot
+  camera sheet, PJ Ace / Dreamina Seedance workflow, MAGI-2 / Magi 2 prompting,
+  or a cheaper Seedance alternative.
 ---
 
 # Realistic AI show pipeline
@@ -18,12 +21,16 @@ Tag every fact: **seen** (in their video/images), **claimed** (they said it), **
 
 ## When to use this vs existing skills
 
-This skill is the show-level path for *live-action-looking* dialogue and performance. Use the others for the pieces they already cover:
+This skill is the show-level path for *live-action-looking* dialogue and performance. It does **not** pick camera moves. Use the others for the pieces they already cover:
 
+- `space-age-cinematic-director` (Space Age Cinematic Director v4.1 — "the cinematic director skill") — **required. Owns camera movement and shot design.** Spike Lee runs it (read `reference.md` first; Mode D Multi-shot / commercial) to build the shot-by-shot camera sheet from shot grammar (§3), camera movement as physics (§4), and the Melies movement library (§4A). This show skill only overlays PJ realism guardrails; it does not replace a move the director chose.
+- `cinematography-meta-tokens-2` (Ultimate Cinematography Meta Token Database v2.0) — **required for camera / lens / lighting / color wording.** Pick one token from each relevant category; assemble with the Master Combination Formula (database §12). Do not invent names missing from `references/database.txt`. Picasso uses it on plates. Spike Lee uses it to word the sheet's body, lens, light, and grade.
 - `story-bible-builder` — canon, voice, world rules
 - `character-builder` + Space Age Reference Sheet Meta-Prompt (`/workspace/video-templates/reference-sheet-meta-prompt.txt`) — identity lock on stills
-- `cinematography-meta-tokens-2` + `video-prompt-stack` + `seedance-2-5-prompting` — lens language and Seedance syntax
-- `storyboard-image-director` — boards
+- `storyboard-image-director` — boards, if you need them. The camera sheet comes *after* script and boards, *before* plates or video.
+- `seedance-2-5-prompting` — Seedance syntax only, after the camera sheet is locked
+- `cinema-director-v3` — optional, after the camera sheet is locked, to compile a paste-ready Seedance / Higgsfield 16-slot spine. It does **not** own camera choices and must not invent moves.
+- `multi-platform-cinematography-prompt-director` — do **not** run as a second director on the same scene (it also makes DP decisions). The cinematic director skill owns the camera.
 - `ai-animated-show-pipeline` — recurring series ops (bible, registry, gates). Pair it here when the show is episodic. Its default is a locked *animated* look; this skill is the photoreal performance + plate method.
 - `space-age-openmontage-director` — editorial montage, not dialogue coverage
 
@@ -33,7 +40,8 @@ PJ's stack is already close to Chuma's. Prefer the in-stack tool. Never use Grok
 
 | Step | PJ used (claimed) | Use in this stack |
 |---|---|---|
-| Stills, character sheets, plates | Seedream 5.5 on Dreamina | Dreamina Seedream 5.5 first (subscription). Higgsfield / OpenArt if Dreamina is down. Picasso owns the stills. |
+| Shot-by-shot camera sheet | Animators sometimes seeded Claude with "hit this angle" (claimed) | **Required, before plates or video.** Spike Lee runs `space-age-cinematic-director` for movement and shot design; wording from `cinematography-meta-tokens-2`. This skill only adds PJ guardrails + a model-risk column. |
+| Stills, character sheets, plates | Seedream 5.5 on Dreamina | Dreamina Seedream 5.5 first (subscription). Higgsfield / OpenArt if Dreamina is down. Picasso owns the stills and bakes the sheet's lens + light into plates using `cinematography-meta-tokens-2`. |
 | Video + in-model speech + lip-sync | Seedance 2.5 on Dreamina. Long prompts; PJ claimed the Dreamina context window is "super long" and their prompts can be 50k characters. | Two routes, both kept: **Seedance 2.5 on Dreamina** (default for hero dialogue until the MAGI-2 qualification test passes) and **MAGI-2** on Higgsfield or the Sand AI API. Seedance 2.0 in Dreamina for raw emotional line-reads if 2.5 looks prettier but acts flatter (community claim in the Part 3 thread, not PJ's). Kling 4.0 or MiniMax H3 only if neither can do the shot. Never Grok video. Spike Lee owns video. See **MAGI-2 route** below. |
 | Prompt writing + take review | Claude (Nexus custom skills) | This skill, plus SCRIBE for script. The model that can *watch* a take updates the prompt. |
 | Human voice reference / processing | Phone recording; pitch/EQ/mask in an audio editor | Ears records or processes the 10–15s reference. ElevenLabs only to generate a *non-identifiable* donor if no human is available — never clone a real, famous, or unauthorized voice. Attach the locked file as an audio reference on Seedance or MAGI-2 (native speech + lip-sync). Do not post-hoc dub unless the model cannot speak. |
@@ -53,20 +61,91 @@ Dead-looking actors were not fixed by a new model. The Nexus team claimed they s
 | Bot | Job |
 |---|---|
 | SCRIBE | Script, scene breakdown into ~30s sequences, dialogue that can actually be performed |
-| Picasso | Character sheets, expression bank, location plates, lighting plates, start/end frames |
+| Spike Lee | Runs `space-age-cinematic-director` (Mode D Multi-shot; full `reference.md`) to own the shot-by-shot camera sheet — movement and shot design. Words body, lens, light, and color with `cinematography-meta-tokens-2`. Then Seedance and/or MAGI-2 generations, prompt assembly, take variants. Optional: `cinema-director-v3` 16-slot spine *after* the sheet is locked, never to invent camera moves. Kling / MiniMax only as fallback. |
+| Picasso | Character sheets, expression bank, location plates, lighting plates, start/end frames. Uses `cinematography-meta-tokens-2` and the approved camera sheet so plates bake the same capture package (lens + light). |
 | Ears | Human or processed voice-reference clips; optional ElevenLabs donor (see rules) |
-| Spike Lee | Seedance and/or MAGI-2 generations, prompt assembly, take variants. Kling / MiniMax only as fallback. |
-| Red | QA on every take and on the cut: identity, voice, light, lip-sync, tics, licenses |
+| Red | QA on the camera sheet (guardrails + model-risk suggestions, not a veto of the director) and on every take and the cut: identity, voice, light, lip-sync, tics, licenses |
 
 Chuma approves selects, watches takes, and acts out beats before a note is written.
 
 ## Pipeline
 
-Work in this order. Do not generate a 30s dialogue scene until plates and voice locks exist. Before moving hero dialogue off Seedance 2.5, run the **MAGI-2 qualification test**.
+Work in this order. After script (and boards, if any), lock the **shot-by-shot camera sheet** before any location plate, lighting plate, or video generation. Identity character sheets (even studio light) may run in parallel. Do not generate a 30s dialogue scene until the camera sheet, plates, and voice locks exist. Before moving hero dialogue off Seedance 2.5, run the **MAGI-2 qualification test**.
 
 ### 0. Script and bible
 
-SCRIBE + `story-bible-builder`. Lock who wants what in each scene. Write lines people can say in the time you will generate. Too many words in 30s → speed-talk (claimed).
+SCRIBE + `story-bible-builder`. Lock who wants what in each scene. Write lines people can say in the time you will generate. Too many words in 30s → speed-talk (claimed). If you need boards, run `storyboard-image-director` here. Then the camera sheet — not plates, not video.
+
+### 0.5 Shot-by-shot camera sheet (required, before plates or video)
+
+Spike Lee runs **`space-age-cinematic-director`** and reads `reference.md` first. Use Mode D (Multi-shot / commercial). The director owns every camera choice: shot size and angle (shot grammar, §3), a physically possible move with support and inertia (camera movement as physics, §4), and the full Melies movement library (§4A) — including, as that skill names them, slow/crash zooms, dolly/truck, pan/tilt, pedestal, crane/jib, 360 orbit/arc, tracking/follow, Steadicam, handheld, gimbal, FPV, aerial push/pull, dolly zoom, Dutch/camera roll, double dolly, SnorriCam, locked-on, walk-and-talk, hyperlapse, slider, Bolt/robot-arm, parallax, pass-through, car chase/grip, road rush, flying-camera transition, through-object moves, super-dolly variants, head tracking, hero cam, 3D rotation, crane-over-head, and Earth zoom, plus the §4 classical set (dolly in/out, truck/track, arc/orbit, pan/tilt, pedestal, crane/jib/Technocrane, Steadicam, gimbal, handheld, whip pan, dolly zoom, rack focus, locked-off, FPV, parallax reveal).
+
+Word camera body, lens, lighting, and color from **`cinematography-meta-tokens-2`**: one token from each relevant category (Cinema Camera Systems, Lens Systems, Lighting Grammar Tokens, Color Grading and Color Science, and others as needed). Assemble with the Master Combination Formula (database §12). Do not invent a body or glass that is not in `references/database.txt`.
+
+Write the movement cell with the director's **movement prompt formula** (§4): `support + starting position + direction/path + speed + target behavior + ending composition + parallax/focus consequence`. Compile a move only if it advances the communication objective (technique compiler rule, §4A).
+
+This show skill **overlays** PJ realism guardrails. It does not pick the move and must not silently override the director.
+
+- **One primary move per shot.** No stacked moves (dolly + orbit + zoom in one take). Matches the director's own one-primary-move rule (§4: one primary camera move and at most one secondary optical/focus event, e.g. a rack focus). If the sheet stacks verbs, send it back to the director to choose the primary.
+- **Faces on 50mm or 85mm, never 24mm** (PJ / LENS, claimed). Wides may use wider glass when the director chooses it for environment, not for a face. If a close-up lands on 24mm, flag it and ask the director to revise — do not swap the lens yourself.
+- **Bake the approved lens + light into Picasso plates** (next step). Seedance copies what it sees.
+- **Model-risk column:** flag moves that tend to fail on the target model, and *suggest* a safer alternative. Do not change the director's choice unless Chuma accepts the suggestion.
+
+Model-risk guidance (suggest only):
+
+| Flag when | Why (tagged) | Safer alternative to suggest |
+|---|---|---|
+| Whip pan, crash zoom, FPV, road rush, flying-camera / through-object transitions, hyperlapse, Earth zoom, aggressive 360 orbit | MAGI-2: Sand officially flags high-speed motion trajectory / continuity artifacts. SACD failure matrix (§20): face drift and rubber background on aggressive orbit/dolly; fake "drone" float if aerial has no speed/bank/altitude/target | Locked-off, slow dolly in/out, slow truck/track, slow pan/tilt, pedestal, or a short gentle arc — same framing and lens |
+| Several camera moves in one shot | Higgsfield MAGI-2 prompt guide: combining camera moves ruins clips. SACD: motion overload | Keep the director's primary move; move the second verb to the next shot |
+| Dolly zoom, or a dolly that may read as a zoom | SACD §20: "Dolly looks like zoom" — state physical translation with parallax and "no optical zoom" | Same path, add "no optical zoom" and a named parallax cue; or locked-off if the test still pumps |
+| Fast action + long move on MAGI-2 | Official Sand weak spot | Shorter take, slower path, or keep the shot on Seedance 2.5 |
+
+Extend the director's multi-shot table (§19.C: Time \| Shot \| Purpose \| Framing \| Camera/Lens \| Movement \| Action \| Transition) into this **camera sheet**. One row per shot. Chuma approves the sheet before plates.
+
+| Shot # | Duration | Shot size | Angle | Camera body | Lens / focal | Camera movement | Light | Focus point | Subject / action | Dialogue ref | Model-risk |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 3 | 4.0s | MCU | Eye level, three-quarter | ARRI ALEXA LF (token from `cinematography-meta-tokens-2`; large-format skin) | Cooke / anamorphic 50mm T2.0 — face guardrail: 50mm or 85mm, never 24mm | **Dolly in** (SACD §4). Fisher dolly, waist-height MCU, 0.8 m slow push-in over 4 s, lens axis on her eyes, foreground lamp drifts outward faster than the rear wall, ending CU; no optical zoom | Shadow-side hard key from camera-right (warm tungsten practical), cool window rim; Lighting Grammar Tokens, not "moody" | Her near eye | She leans in, then delivers the line | Line 2, ANA: "She's too fast." | Low risk at this speed on Seedance and MAGI-2. If the director later wants a **whip pan** into this MCU, flag MAGI-2 (Sand fast-motion caveat). Suggest only: hard-cut from a locked-off wide, or a short slow pan — do not swap the whip yourself. |
+| — | — | (SACD §3: EWS / Wide / Full / Cowboy / Medium / MCU / CU / Choker / ECU / Insert / OTS / POV) | (SACD §3: eye level, low, high, ground / worm's-eye, bird's-eye, Dutch, profile / three-quarter, reverse, fourth-wall) | One body per shot, token from the database | Series + mm + T-stop from the database; faces 50/85 | One primary move from SACD §4 / §4A, written with the movement prompt formula | Source, direction, color, contrast — tokens + PJ shadow-side when the scene calls for it | Named plane, visual consequence (SACD §5 aperture / focus) | One main action | Speaker, line #, exact words, or "none" | Flag / suggest / leave blank if clear |
+
+Copy the blank second-row pattern for every shot in the ~30s sequence. Keep a master look bible above the table (director §16 / §18: one camera family, one grade, screen direction).
+
+#### Map the sheet into the prompts
+
+Do not rewrite the director's move in the prompt. Compress the wording, especially for MAGI-2 (15,000 Unicode code points). Use compact meta tokens, not the full technique-compiler chain, in every shot line.
+
+**Seedance (header + shot lines).** Header fields come from the sheet's shared package; per-shot lines come from that row:
+
+```
+[SHOW - SCENE / BEAT - ALEXA LF - INT. HANGAR - 30s - 4 shots - 50mm ana, Shot 3 Fisher dolly 0.8m / 4s push-in - 24fps look - v1]
+```
+
+```
+SHOT 3 (00.00–04.00) — MCU, eye-level three-quarter, ALEXA LF, 50mm ana T2.0,
+Fisher dolly 0.8 m slow push-in, axis on her eyes, end CU, no optical zoom.
+Focus: her near eye. Light: shadow-side key cam-right, cool window rim.
+ANA leans in, then Line 2: "She's too fast."
+```
+
+Then the rest of the Seedance assembly in §4 (dialogue first, voice lock, scoped image tags, lens + lighting locks baked from this sheet, performance, sound, exclusions).
+
+**MAGI-2 (timed shot list, compact tokens).** Same row, official shot-block shape or a one-line timestamp. Stay under 15,000 code points.
+
+```
+0.0-4.0s: Shot 3 — MCU eye-level 3/4, ALEXA LF 50mm T2.0, Fisher dolly 0.8m
+slow push-in, axis on her eyes, end CU, no optical zoom, no second move.
+Focus her near eye. Shadow-side key cam-right, cool rim. ANA leans in, then
+says in English, in frame: "She's too fast."
+```
+
+Or, in the MAGI-2 template later in this skill:
+
+```
+Shot 03 | 00.00–04.00 | MCU eye-level 3/4
+Character and action: ANA leans in. From 02.00 to 03.60 she says in English, in frame:
+"She's too fast."
+Camera: ALEXA LF, 50mm ana T2.0, Fisher dolly 0.8 m slow push-in, axis on her eyes, end CU. No optical zoom.
+Sound: her voice from @Audio 1. No music, no subtitles.
+```
 
 ### 1. Ingredients and character sheets
 
@@ -97,11 +176,13 @@ no watermark.
 
 **Claimed (Part 1):** After ingredients, do location-plate exploration in Seedream 5.5 at 21:9. The rest of that tweet was truncated (**unknown**). The following week's LENS skill is the full method.
 
-**Claimed (LENS):** Pick the lens before the shot. Generate each location as if already shot on a vintage anamorphic lens, then fight Seedance's habit of flattening light with hard-light plates. Keep it all on one Dreamina Canvas.
+**Claimed (LENS):** Pick the lens before the shot. Generate each location as if already shot on that glass, then fight Seedance's habit of flattening light with hard-light plates. Keep it all on one Dreamina Canvas.
 
-Focal length by job: location/establishing 24mm; location with depth 35mm; tight interior/vehicle 40mm. **Never 24mm on a face** — faces get 50mm or 85mm.
+Do not start location or lighting plates until the camera sheet (§0.5) is approved. **Shot design and movement stay with `space-age-cinematic-director`.** **Camera / lens / light / color wording comes from `cinematography-meta-tokens-2`** (one token per relevant category; Master Combination Formula, database §12). Picasso bakes that exact package into every plate.
 
-Write lens traits as visual evidence, not brand names inside the image prompt: elongated **vertical** oval bokeh named on a surface; one named focus point, camera 1–3 m from it, wide open; soft edge fall-off and a slight barrel bend; **one** restrained horizontal flare off **one** named source (blue for cool, warm-orange for tungsten/fire); real 35mm grain (tungsten 500 night/interior, daylight 250 day); 2.39:1; three-quarter angle looking into depth.
+PJ / LENS focal rules stay as **guardrails**, not a replacement lens table: **never 24mm on a face** — faces get 50mm or 85mm. Their notes used 24mm for location/establishing, 35mm for location with depth, 40mm for tight interiors/vehicles; the director may choose other glass for environment, but a face close-up that lands wider than 50mm gets flagged back to the director, not silently swapped.
+
+Write lens traits as visual evidence *and* as the sheet's tokens: elongated **vertical** oval bokeh named on a surface (when the sheet is anamorphic); one named focus point from the sheet, camera 1–3 m from it, wide open unless the sheet sets another T-stop; soft edge fall-off and a slight barrel bend when the glass calls for it; **one** restrained horizontal flare off **one** named source (blue for cool, warm-orange for tungsten/fire); real 35mm grain (tungsten 500 night/interior, daylight 250 day); 2.39:1 (or 21:9 on MAGI-2); three-quarter angle looking into depth when the sheet says so.
 
 Lighting plates: one dominant hard key with a clear direction; backlight/rim; deep shadow that still holds texture; motivated practicals as accents; warm/cool contrast. Shoot the plate from the **shadow side** (key beyond the subject, camera on the unlit side). Also make a sky/world plate so interiors and exteriors share one sun.
 
@@ -117,9 +198,11 @@ contrast]. Focus locked on [named object], camera [1-3] m from it, lens wide
 open; [foreground] melts, [background] soft; anamorphic bokeh with elongated
 vertical oval highlights on [surface]; one restrained horizontal [blue/warm-orange]
 streak flare off [source]; soft edge fall-off, slight bend at the frame edges.
-Shot on real 35mm film, [stock] colour negative grain, anamorphic [24/35/40]mm
-lens. Realistic physics: [haze/dust/rain backlit]. Clean environment plate, no
-characters. No text, no watermark. Aspect ratio 2.39:1.
+Shot on real 35mm film, [stock from the camera sheet / color token] colour
+negative grain, [lens series + focal + T-stop from the camera sheet and
+cinematography-meta-tokens-2; faces 50/85mm, never 24mm]. Realistic physics:
+[haze/dust/rain backlit]. Clean environment plate, no characters. No text, no
+watermark. Aspect ratio 2.39:1 (21:9 if the plate is for MAGI-2).
 ```
 
 Shadow-side block (use on hero close-ups, dialogue, night, interiors, tension; skip or soften for comedy, crowded wides, daylight exteriors, fast action):
@@ -162,7 +245,7 @@ Name the accent and the one to avoid, every time. "General American, NOT British
 
 ### 4. Split the script and write the Seedance prompt
 
-For MAGI-2, use the **MAGI-2 prompt template** later in this skill (15,000 code-point cap, timed shot list, 21:9). The Seedance assembly below stays the Dreamina path.
+The shot-by-shot camera sheet (§0.5) is already locked. Map it into the prompt; do not invent a new camera plan here. For MAGI-2, use the **MAGI-2 prompt template** later in this skill (15,000 code-point cap, timed shot list, 21:9, compact tokens). The Seedance assembly below stays the Dreamina path. See §0.5 for the header / shot-line / `0.0-4.0s: Shot 3` mapping examples.
 
 **Claimed (Part 1):** Once ingredients + location plates exist, have Claude split the script into scenes, then into ~30-second sequences/prompts. Animators sometimes seed Claude with "hit this angle / this component, now write the prompt"; Claude writes the bulk. PJ claimed they outline the big points and let Claude write most of the prompt.
 
@@ -170,7 +253,7 @@ For MAGI-2, use the **MAGI-2 prompt template** later in this skill (15,000 code-
 
 Prompt assembly order (seen in the long Part 2 example prompts they posted):
 
-1. **Header.** `[SHOW - SCENE / BEAT - CAMERA - INT/EXT. LOCATION - duration - N shots - lens + camera move + fps - version]`
+1. **Header.** Built from the camera sheet: `[SHOW - SCENE / BEAT - CAMERA BODY - INT/EXT. LOCATION - duration - N shots - lens + per-shot primary move + fps - version]`
 2. **Dialogue first.** Exact words, numbered, in order, who speaks, on which shot, in which accent. `THESE ARE THE ONLY WORDS. No ad-libs, no muttering, no voiceover.` Lip-sync to the speaker only.
 3. **Voice lock** for every speaker, plus the @Audio refs (`voice only, never a shot`).
 4. **Scoped image tags**, in attach order, each with ONE job and a "do not take" line:
@@ -178,7 +261,7 @@ Prompt assembly order (seen in the long Part 2 example prompts they posted):
    - `@Image2 - location plate: set design and lens character only; framing is free.`
    - `@Image3 - lighting plate: light direction, colour and contrast only; do not copy its composition.`
    - Opening blocking frame, if used: `BLOCKING ONLY, never its exact frame, light or image.`
-5. **Lens lock + lighting lock + shadow-side block** when the scene calls for it.
+5. **Lens lock + lighting lock + shadow-side block** copied from the camera sheet (meta-token wording + PJ visual-evidence lines). Per-shot camera lines follow the §0.5 Seedance mapping.
 6. **Performance notes** (see §5). Direct the listener too. Geography: who stands where, who crosses.
 7. **Sound.** Diegetic only unless you want a score. No music over dialogue tests. No subtitles, no on-screen text.
 8. **Exclusions.** Accents to avoid, extra words, overlapping speech, duplicated characters, logos, CGI look.
@@ -369,7 +452,7 @@ Describe delivery (pace, tone, who they look at) next to the line. One speaker a
 
 #### MAGI-2 prompt template (dialogue, 21:9, with locks)
 
-Fill braces. Stay under 15,000 Unicode code points. Turn `enhancePrompt` off if you wrote this timeline yourself. Settings: MAGI-2, 1080p, 21:9, duration N, audio on.
+Fill braces from the approved camera sheet (§0.5). Stay under 15,000 Unicode code points (compact meta tokens; one primary move per shot). Turn `enhancePrompt` off if you wrote this timeline yourself. Settings: MAGI-2, 1080p, 21:9, duration N, audio on.
 
 ```
 Reference material
@@ -438,6 +521,8 @@ Keep a model if its total is at least as good on face + lip-sync + voice, and ch
 
 ## QA checklist (Red, every take and the cut)
 
+- [ ] Shot-by-shot camera sheet approved before plates or video; movement and shot design from `space-age-cinematic-director`; body/lens/light/color wording from `cinematography-meta-tokens-2`
+- [ ] One primary move per shot; faces on 50/85mm, never 24mm; model-risk suggestions recorded, director not silently overridden
 - [ ] Right faces and costumes for the whole clip; no clone / extra person
 - [ ] Voice matches the locked ref; accent holds; no wrong-language ad-libs
 - [ ] Lip-sync on the speaker only; no one else mouthing
