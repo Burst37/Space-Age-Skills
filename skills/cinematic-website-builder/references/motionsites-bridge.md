@@ -6,8 +6,13 @@ plugs in as a **source** at four gates. Nothing here replaces a gate or an appro
 
 Setup is the agent's job, never the user's: if `MS/examples/INDEX.md` is missing, run
 `bash skills/motionsites-web-builder/scripts/fetch-library.sh` yourself before G2 (pulls `examples/` + `media/`,
-git-ignored: © MotionSites, fine for client builds, never redistribute). If the **MotionSites MCP** (`MotionSites_Studio`:
-`find_designs`, `get_prompt`, `find_backgrounds`, `show_designs`) is connected, prefer it over the local library.
+git-ignored: © MotionSites, fine for client builds, never redistribute). If the **MotionSites MCP** (`MotionSites_Studio`) is
+connected, prefer it over the local library: `find_designs` (read every part) → pick 9 → `show_designs` → the chosen
+design's `get_prompt` (ready-made HTML = the G2 anchor). Backgrounds: `find_backgrounds` → 6 → `show_backgrounds` →
+`get_background_video`. Check `my_account` first: with no Studio plan or membership (Chuma's account on 2026-11-29)
+only free designs open, with a daily limit, and `create_project`, `make_image` and `make_video` are unavailable; use the
+roster (G6) for generation. Never ship a watermarked preview; download every MotionSites image/video into the site's
+`assets/` (G6 no-hotlinking rule).
 MS = `skills/motionsites-web-builder/`.
 
 ## Where it plugs in
