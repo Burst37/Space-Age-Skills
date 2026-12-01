@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Cut I2V clips into a reel and burn in scrolling kinetic pitch type.
+"""Burn scrolling kinetic pitch type over a single MAGI-2 reel (default) or cut fallback clips, and burn in scrolling kinetic pitch type.
 
 usage: python3 reel.py shots.json OUT_DIR
 shots.json:
@@ -13,6 +13,8 @@ shots.json:
               "kicker": "BLACK-OWNED", "head": "WEAR YOUR TRUTH.", "color": "white"} ],
   "logo": {"clip": "clips/logo.mp4", "len": 2.0}     # reversed particle dissolve; or null
 }
+Single-generation mode (default): add "source": "clips/full.mp4" and "end_len": 2.0;
+shots then only need kicker/head/len (timings must match the prompt's timestamps).
 """
 import json, os, subprocess, sys
 
@@ -40,15 +42,22 @@ def main(spec_path, out_dir):
     fps, font = S.get("fps", 25), p(S["font"])
     accent, hi = S.get("accent", "#7B2FA6"), S.get("highlight", "#FFE600")
     ins, parts, txt, t = [], [], [], 0.0
+    single = S.get("source")  # one multi-shot generation: overlay type only, no cutting
+    if single:
+        ins += ["-i", p(single)]
+        parts.append(f"[0:v]fps={fps},scale=1920:1080,setsar=1[v0]")
     for i, s in enumerate(S["shots"]):
-        ins += ["-i", p(s["clip"])]
-        parts.append(f"[{i}:v]trim=start={s['in']}:duration={s['len']},setpts=PTS-STARTPTS,"
-                     f"fps={fps},scale=1920:1080,setsar=1[v{i}]")
+        if not single:
+            ins += ["-i", p(s["clip"])]
+            parts.append(f"[{i}:v]trim=start={s['in']}:duration={s['len']},setpts=PTS-STARTPTS,"
+                         f"fps={fps},scale=1920:1080,setsar=1[v{i}]")
         txt.append(kinetic(font, accent, t, s["len"], s.get("kicker"), s["head"], s.get("color", "white")))
         t += s["len"]
-    body_end, n = t, len(S["shots"])
+    body_end, n = t, (1 if single else len(S["shots"]))
     logo = S.get("logo")
-    if logo:
+    if single:
+        t += S.get("end_len", 0)  # seconds after the last titled shot (e.g. logo forming in-model)
+    elif logo:
         L = logo["len"]
         ins += ["-i", p(logo["clip"])]
         parts.append(f"[{n}:v]trim=duration=4.2,reverse,setpts=PTS*{(L-0.4)/4.2:.4f},fps={fps},"

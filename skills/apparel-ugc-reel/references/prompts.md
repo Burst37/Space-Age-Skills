@@ -1,4 +1,22 @@
-# Prompt templates (Nano Banana 2.1 still → MAGI-2 I2V)
+# Prompt templates (Nano Banana 2.1 stills → ONE MAGI-2 multi-shot call)
+
+## MAGI-2 timestamped multi-shot (the default video call)
+`image_references` = the stills in shot order, with the logo card last (max 10). `duration` = reel length. `generate_audio: false`.
+```
+A fast-paced multi-shot UGC-style streetwear commercial in one continuous edit with hard cuts on the beat,
+{look bible: golden-hour {community} neighborhood, warm amber 65mm large-format cinema look}.
+Each shot recreates its reference image exactly: same person, face, hair, clothing, printed text and location.
+Keep every garment print and cap embroidery exactly as in the references.
+[00:00-00:02] Shot 1, reference image 1: {who + hair} {where} in the {garment} "{EXACT PRINT}", {one action}. {one camera move}.
+[00:02-00:04] Shot 2, reference image 2: …
+…
+[00:13-00:15] Shot N, reference image N: on deep black, glowing {brand colors} particles swirl in and assemble
+into the exact {BRAND} logo, which settles and glows. Locked-off camera.
+No on-screen text other than the garment prints and the logo, no watermark, no face morphing, no extra limbs.
+```
+- 15s hero: 7 shots at ~2s each (the accessory insert 1s) + 2s logo. 8s category reel: 3 × 2s + 2s logo.
+- Name the reference number in every block. One action and one camera move per block (use the camera menu below).
+- The kinetic type is added afterwards by `reel.py` in `source` mode, with the same timestamps.
 
 ## Still (NB 2.1): natural sentences, identity first
 ```
@@ -27,7 +45,7 @@ Brownstone stoop with iron railing · front porch on a tree-lined block · brown
 | Crash zoom | energetic commercial crash push-in, physically moving fast from medium to close-up on {item}, easing to a stop with slight handheld settle |
 | Rack focus | macro rack focus starting soft on eyes, pulling sharp onto {embroidery/print}, very slow tilt-up |
 
-## I2V body (MAGI-2)
+## Fallback: single-shot I2V body (re-shoot one stubborn shot only)
 ```
 Preserve {face, hair, garment} and the {PRINT TEXT} print exactly; same {location} and light.
 {one human action}. Camera: {camera move}. {one environmental motion}.
@@ -36,4 +54,5 @@ No text changes, no face morphing, no new objects.
 
 ## Logo end card
 Still: "the exact {BRAND} logo from the reference image … reproduced exactly … centered on deep matte black, subtle warm golden particles and soft haze, purple/gold rim glow. Spell the word exactly {BRAND}."
-I2V: "logo begins sharp and still, then disintegrates left to right into thousands of tiny glowing particles that drift outward and scatter … locked-off camera". The edit reverses it.
+In the single MAGI-2 call it is the last reference image and the last timestamp block ("particles swirl in and assemble into the exact logo").
+Fallback only: animate it alone as a dissolve ("logo disintegrates into particles"); reel.py plays it reversed.
