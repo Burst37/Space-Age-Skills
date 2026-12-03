@@ -1,0 +1,3 @@
+# Intake 2026-12-03: vercel-labs + 15 UI/UX repos
+Cloned (depth 1): vercel-labs/agent-skills, vercel-labs/skills, and the 15 repos from the eigen UI/UX card set. Only skills are vendored; full clones were about 1.2 GB (penpot 510 MB, motion 544 MB, storybook 237 MB).
+Not vendored (no user-facing skill, or maintainer-only skills): excalidraw, base-ui, lucide, tailwindcss, xyflow, axe-core, storybook, penpot (a `penpot` skill already exists), motion (only contributor skills). They are catalogued in `skills/ui-ux-field-notes`. Maintainer-only skills in penpot/storybook/playwright/base-ui/tiptap/motion repos were skipped on purpose.

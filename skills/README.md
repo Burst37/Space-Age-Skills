@@ -50,6 +50,12 @@ and which are the original author's work.
 | [`earshot`](./earshot/README.md) | Leonxlnx/earshot (see LICENSE) | Audio-evidence skills for coding agents; Python package not vendored |
 | [`fast-jev-compaction`](./fast-jev-compaction/README.md) / [`jev-compaction-plus`](./jev-compaction-plus/README.md) | tamaratran (see LICENSE) | Claude Code compaction plugins using Jev scoring |
 | [`token-saving-mods`](./token-saving-mods/INSTALL.md) | Token-saving plugin pack | 8 Claude Code plugins (model-router, cache-clock, input-router, ...); Windows, untested |
+| [`vercel-agent-skills`](./vercel-agent-skills/README.md) | vercel-labs/agent-skills (MIT) | 9 Vercel skills: react-best-practices, deploy-to-vercel, web-design-guidelines, composition-patterns, react-native, view-transitions, vercel-optimize, cli-with-tokens, writing-guidelines |
+| [`vercel-skills-cli`](./vercel-skills-cli/README.md) | vercel-labs/skills (MIT) | `skills` CLI README + `find-skills` skill; CLI source not vendored |
+| [`shadcn-skills`](./shadcn-skills/UPSTREAM.md) | shadcn-ui/ui (MIT) | shadcn component skill + Radix to Base UI migration |
+| [`magic-ui-skill`](./magic-ui-skill/UPSTREAM.md) / [`kokonutui-skill`](./kokonutui-skill/UPSTREAM.md) / [`tiptap-skill`](./tiptap-skill/UPSTREAM.md) / [`playwright-skills`](./playwright-skills/UPSTREAM.md) | upstream repos | User-facing skills for Magic UI, Kokonut UI, Tiptap, Playwright (cli, trace, component testing) |
+| [`ui-ux-pro-max-suite`](./ui-ux-pro-max-suite/UPSTREAM.md) | nextlevelbuilder/ui-ux-pro-max-skill (MIT) | 6 sibling skills + data: banner-design, brand, design, design-system, slides, ui-styling |
+| [`ui-ux-field-notes`](./ui-ux-field-notes/SKILL.md) | eigen UI/UX field notes | 15-repo UI/UX stack catalog with prompt starters and pairings |
 | [`awesome-design-md`](./awesome-design-md/SKILL.md) | VoltAgent/awesome-design-md + ant-design/ant-design DESIGN.md (MIT) | 85 brand DESIGN.md design-system files vendored verbatim (READMEs dropped) behind a router with usage, guardrails and an index |
 
 ## Reference repos used as inspiration
