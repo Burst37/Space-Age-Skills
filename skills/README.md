@@ -38,6 +38,8 @@ and which are the original author's work.
 | [`egm`](./egm/SKILL.md) | google/elephant-goldfish-model (Apache-2.0) | Full plugin layout vendored (7 skills, 10 reviewer agents, document standards) behind a router: elephant drafts, fresh-context goldfish reviewers critique |
 | [`videohub`](./videohub/SKILL.md) | VideoHub (MIT) | Agent skill + review rule for the VideoHub local review studio/render queue; app not vendored, see `UPSTREAM.md` |
 | [`awesome-design-md`](./awesome-design-md/SKILL.md) | VoltAgent/awesome-design-md + ant-design/ant-design DESIGN.md (MIT) | 85 brand DESIGN.md design-system files vendored verbatim (READMEs dropped) behind a router with usage, guardrails and an index |
+| [`rea-video`](./rea-video/SKILL.md) | JuneYaooo/rea-video (Apache-2.0) | Upstream skill + 12 references verbatim, CLI engine vendored in `engine/` (no demo media): shot-by-shot video forensics (live/AI/3D/code), overlays, audio stems, remake plan |
+| [`craft-anything`](./craft-anything/SKILL.md) | storytold/craft-anything (MIT OR Apache-2.0) | Upstream evidence-first investigation skill + 8 reference docs; Rust app not vendored, see `UPSTREAM.md` |
 
 ## Reference repos used as inspiration
 
