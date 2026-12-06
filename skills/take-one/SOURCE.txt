@@ -1,0 +1,4 @@
+Upstream: https://github.com/talsiach/take-one
+Local clone: /workspace/video-skill-repos/take-one
+License: MIT (see LICENSE)
+Remade for Grok Bot workflows; ask before any paid API.
