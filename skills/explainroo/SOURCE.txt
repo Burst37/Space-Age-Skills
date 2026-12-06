@@ -1,0 +1,4 @@
+Upstream: https://github.com/vincentsch/explainroo
+Local clone: /workspace/video-skill-repos/explainroo
+License: MIT (see LICENSE)
+Remade for Grok Bot workflows; ask before any paid API.

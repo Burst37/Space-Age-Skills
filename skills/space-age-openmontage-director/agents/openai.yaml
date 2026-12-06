@@ -1,0 +1,14 @@
+interface:
+  display_name: Space Age OpenMontage Director v2.0
+  short_description: Cinematic production with evidence and recovery
+  default_prompt: Use $space-age-openmontage-director to plan and produce a cinematic
+    image-to-video project within my approved budget.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

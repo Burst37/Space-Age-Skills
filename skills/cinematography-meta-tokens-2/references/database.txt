@@ -1,0 +1,720 @@
+Ultimate Cinematography Meta Token
+Database — Updated March 2026
+Version: 2.0 — Expanded Edition
+Original Source: UltimateMetaTokenDatabase.pdf +
+UltimateMidjourneyCharacterConsistency_WithMetaTokens.pdf
+Updated: March 2026
+Convention: Items marked with [NEW] were added in this update and were not present in
+the original PDFs.
+
+How to Use This Document
+This database is the definitive reference for injecting professional cinematography
+language into AI image and video generation prompts. Every entry — camera body, lens,
+lighting rig, drone system, director reference, color science pipeline, and hidden meta token
+— is a prompt-ready keyword that steers AI models toward specific visual characteristics.
+The Master Combination Formula at the end of this document shows how to assemble
+these tokens into complete prompts.
+When generating content, select one token from each relevant category and concatenate
+them according to the platform-specific protocol defined in the companion document
+( prompt-protocol-by-platform.md ). The meta tokens in the final section are the most powerful
+— they encode file-naming conventions, codec signatures, and studio archive references
+that cause AI models to emulate the full post-production pipeline of professional cinema.
+
+1. Cinema Camera Systems
+ARRI
+ Token                                          Format / Notes
+ ALEXA 65                                       65mm sensor, Open Gate 6.5K, 14+ stops DR
+ ALEXA LF                                       Large format, Open Gate 4.5K, ARRIRAW
+ ALEXA Mini LF                                  Compact large format, identical sensor to LF
+ ALEXA 35                                       Super 35, REVEAL Color Science, 17 stops DR
+ ALEXA Classic                                  The original ALEXA look, 14 stops DR
+AMIRA                  Documentary/ENG variant of ALEXA sensor
+ALEXA 265 [NEW]        Compact 65mm sensor, 15 stops DR,
+                       improved low-light (Dec 2024)
+
+
+RED Digital Cinema
+Token                  Format / Notes
+RED V-RAPTOR XL [X]    8K VV, global shutter, DSMC3
+RED V-RAPTOR [X]       8K VV, RF/Z Mount, 17+ stops DR
+RED KOMODO-X           6K S35, global shutter
+RED KOMODO 6K          Compact 6K S35
+RED RANGER             Studio configuration DSMC2
+RED DSMC3              Latest platform body
+DSMC2 DRAGON 6K S35    Legacy sharp texture
+DSMC2 HELIUM 8K S35    Legacy 8K detail
+DSMC2 GEMINI 5K S35    Low-light specialist
+MONSTRO 8K VV          Full-frame 8K flagship
+EPIC-W HELIUM 8K S35   Workhorse 8K body
+SCARLET-W DRAGON 5K    Entry cinema RED
+RED ONE MX             Original RED look
+
+
+Sony CineAlta
+Token                  Format / Notes
+VENICE 2 (8K)          8.6K full-frame, dual base ISO
+VENICE (6K)            Original 6K full-frame
+CineAlta BURANO        Compact 8.6K, built-in ND
+FX9                    Full-frame 6K, E-mount
+FX6                   Compact full-frame 4K
+FX3                   Cinema line compact body
+FX30                  Super 35 4K entry
+A7S III               Low-light hybrid
+Sony FX2 [NEW]        Full-frame 33MP, 15+ stops DR, dual base ISO
+                      800/4000, AI-powered AF, S-Log3 (May 2025)
+
+
+Canon Cinema
+Token                 Format / Notes
+Canon C700 FF         Full-frame cinema flagship
+                      7K full-frame CMOS, 32MP, Open Gate 3:2,
+Canon EOS C50 [NEW]   anamorphic desqueeze, Frame.io C2C (Sep
+                      2025)
+
+
+Panasonic
+Token                 Format / Notes
+AU-EVA1               Super 35 5.7K
+LUMIX BS1H            Full-frame box-style
+LUMIX GH6             Micro Four Thirds 5.7K
+LUMIX S1H             Full-frame 6K
+VARICAM LT            Super 35 cinema
+VARICAM PURE          Uncompressed RAW output
+
+
+Blackmagic Design
+Token                 Format / Notes
+URSA Cine 12K         Full-frame 12K RGBW sensor
+URSA Mini Pro 12K                 Super 35 12K
+URSA Mini Pro 4.6K G2             Workhorse 4.6K
+Pocket Cinema Camera 6K Pro       Compact S35 6K
+Pocket Cinema Camera 6K G2        Updated compact
+Blackmagic PYXIS 12K [NEW]        Full-frame 12K RGBW, 16 stops DR,
+                                  Blackmagic RAW
+Blackmagic URSA Cine 17K [NEW]    65mm sensor, 17K resolution, highest fidelity
+                                  reference
+
+
+Specialist, High-Speed, and New Entrants
+Token                             Format / Notes
+Phantom VEO 4K PL                 Ultra high-speed 4K
+Vision Research V2640             Scientific high-speed
+Z CAM E2-F6                       Full-frame 6K
+Z CAM E2-M4                       Micro Four Thirds 4K
+DJI Ronin 4D (6K/8K)              Integrated gimbal cinema
+Nikon Z9                          Hybrid stills/video flagship
+Phase One IQ4 150MP               Medium format 150MP
+Hasselblad X2D 100C               Medium format 100MP
+Nikon ZR [NEW]                    6K/60p, RED R3D NE1 RAW, RED color science,
+                                  24MP, 15+ stops DR (Sep 2025)
+Fujifilm GFX ETERNA 55 [NEW]      102MP medium format (55mm diagonal), 8K,
+                                  Film Simulation modes (Sep 2025)
+
+
+
+2. Lens Systems
+Anamorphic Lenses
+Token                                 Characteristics
+ARRI Signature Anamorphic             Clean with controlled flare, full-frame
+                                      coverage
+Cooke Anamorphic/i Full Frame Plus    Warm Cooke Look with oval bokeh
+Panavision Ultra Vista Anamorphic     Classic Panavision flare and distortion
+Atlas Orion Anamorphic                Affordable 2x front anamorphic, blue/amber
+                                      flare
+Venus Laowa Nanomorph                 1.5x compact anamorphic
+Hawk V-Lite                           Lightweight vintage anamorphic character
+KOWA Prominar                         Classic Japanese anamorphic
+Schneider Xenon FF-Primes             Full-frame anamorphic option
+Atlas Mercury Series [NEW]            1.5x full-frame anamorphic, modern clean
+                                      look
+Atlas Orion 21mm [NEW]                World's widest front anamorphic cinema lens
+Cooke Anamorphic/i FF SF [NEW]        Full-frame special flare anamorphics
+                                      (Sundance 2026)
+Laowa 2x FF Zoom Anamorphic [NEW]     Full-frame 2x zoom anamorphic set
+Sirui Night Walker Anamorphic [NEW]   1.33x affordable anamorphic, L-Mount
+                                      options
+Blazar Anamorphic [NEW]               Budget-friendly 1.5x anamorphic line
+
+
+Spherical Prime Lenses
+Token                                 Characteristics
+ARRI Signature Prime                  Clean, modern, large format
+Zeiss Supreme Prime                   Sharp with smooth bokeh
+Leitz Thalia                          Vintage character, large format
+Cooke S8/i                            Classic Cooke warmth, S35
+Canon K35                             Legendary vintage cinema prime
+ Sigma Cine Prime                        Sharp, affordable cinema
+ Tokina Vista Prime                      Full-frame cinema
+ Nikkor Z S-Line                         Nikon mirrorless cinema
+                                         9 full-frame T1.5 cinema primes,
+ ZEISS Aatma [NEW]                       contemporary with soulful legacy look (Feb
+                                         2026)
+ Sigma Aizu Prime [NEW]                  T1.3 cinema primes, multiple focal lengths,
+                                         sharp modern rendering
+
+
+Zoom Lenses
+ Token                                   Characteristics
+ Angénieux Optimo Ultra 12x              Premium cinema zoom
+ Angénieux Optimo Style 16x              Extended range cinema zoom
+ Fujinon Premista 19-45mm T2.9           Large format wide zoom
+ Fujinon Premista 28-100mm T2.9          Large format standard zoom
+ ARRI ALURA Studio Zoom 15.5-45mm T2.8   Studio wide zoom
+ ARRI ALURA Compact Zoom 18-80mm T2.8    Compact standard zoom
+ Canon CINE-SERVO 25-250mm T2.95         Broadcast/cinema servo zoom
+
+
+Specialist Lenses
+ Token                                   Characteristics
+ Venus Laowa 24mm Probe                  Macro probe lens, extreme close-up
+ Canon RF 5.2mm f/2.8L Dual Fisheye      VR180 stereoscopic
+ Nikon Nikkor Z 58mm f/0.95 Noct         Ultra-fast bokeh king
+ ARRI Macro Lens                         Cinema macro
+3. Lighting and Grip
+LED Panels and Engines
+Token                                Characteristics
+ARRI Orbiter                         Versatile LED with interchangeable optics
+ARRI SkyPanel (S60, S30, S120)       Industry standard RGBWW soft panel
+ARRI SkyPanel X [NEW]                Next-gen panel, LiOS 3.2.1 firmware,
+                                     improved color accuracy
+Aputure 1200d                        Daylight 1200W point source
+Aputure 600x                         Bi-color 600W point source
+Aputure MC Pro                       Compact RGBWW pocket light
+Aputure LS 600c Pro [NEW]            RGBWW full-color, Cine Gear 2025 Technical
+                                     Award winner
+Aputure Nova P600c [NEW]             RGBWW LED panel, full-color soft source
+LiteMat Spectrum                     Flexible LED panel, full color
+Nanlite Forza 500B/300B              Bi-color COB lights
+Creamsource Vortex8                  High-output RGBWW panel
+Godox KNOWLED P600R Hard P4 [NEW]    High-output RGB panel, hard light design
+                                     (Feb 2026)
+Godox KNOWLED P1200R Hard P8 [NEW]   1200W RGB hard light, largest Godox panel
+                                     (Feb 2026)
+Godox LiteWafer UP150R [NEW]         Full-color 2x1 ultra-thin LED panel (Dec 2025)
+
+
+COB Lights and Traditional Sources
+Token                                Characteristics
+Zhiyun Molus X100                    Compact 100W bi-color COB
+Godox VL Series                      Affordable cinema COB
+Broncolor Siros L                    Studio flash/continuous
+Profoto B10 and B10 Plus     Portable studio flash
+ARRI M-Series HMI            Daylight-balanced HMI
+
+
+Modifiers and Control
+Token                        Characteristics
+Tilta Mirage Matte Box       Motorized variable ND
+Chimera Softboxes            Industry standard soft modifiers
+Westcott Scrim Jims          Diffusion and flag frames
+Rosco DMG Layer              Flexible LED with diffusion
+Matthews RoadRags            Portable flag and diffusion kit
+American Grip C-Stands       Standard grip stands
+
+
+
+4. Drones and Aerial Cinematography
+Cinema Drones
+Token                        Characteristics
+Freefly Alta X               Heavy-lift cinema drone, 35lb payload
+Freefly Alta X Gen 2 [NEW]   Structural improvements, reduced vibration,
+                             stiffer booms
+DJI Matrice 350 RTK          Enterprise cinema platform with Ronin 4D
+DJI Inspire 3                8K full-frame cinema drone, Zenmuse X9-8K
+                             Air
+DJI Mavic 3 Cine             ProRes 422 HQ, Hasselblad camera
+DJI Mavic 4 Pro [NEW]        100MP Hasselblad main camera, 4/3 CMOS,
+                             6K video, f/2.0 all cameras (May 2025)
+Autel EVO Lite+              1-inch sensor, 6K
+Skydio 2+                    Autonomous tracking drone
+FPV and Specialist Rigs
+ Token                                       Characteristics
+ DJI O4 Air Unit [NEW]                       8.2g FPV unit, 1/2-inch sensor, 4K/60fps
+ DJI Avata 3 [NEW]                           1-inch sensor, 4K/120fps or 5.3K, O5 low-
+                                             latency transmission (expected late 2025)
+ Shotover F1                                 Helicopter-mounted cinema gimbal
+ Gremsy T3V2 Gimbal                          Lightweight aerial gimbal
+ Cablecam Systems                            Wire-guided aerial camera
+ Tyler Gyro Systems                          Helicopter gyro-stabilized mount
+
+
+Drone Shot Type Tokens
+These tokens describe specific aerial camera movements for use in prompts.
+ Token                                       Visual Effect
+ drone_reveal_shot                           Rising reveal of landscape or structure
+ drone_orbit_360                             360-degree orbit around subject
+ drone_top_down                              Directly overhead bird's-eye view
+ drone_tracking_chase                        Following subject at speed
+ drone_cable_cam                             Linear horizontal glide
+ drone_jib_up                                Vertical ascending crane movement
+ drone_fpv_dive                              High-speed FPV dive through environment
+ drone_fpv_proximity [NEW]                   Close-quarters FPV threading through
+                                             architecture
+ drone_hyperlapse [NEW]                      Time-lapse with drone movement
+ drone_parallax_reveal [NEW]                 Lateral movement revealing depth layers
+5. Camera Support and Movement
+Rigs and Support Systems
+Token                      Characteristics
+Dolly Track Fisher 10      Precision dolly track
+Steadicam ARM              Classic stabilized walking shot
+Technocrane 30             30-foot telescoping crane
+DJI Ronin 4D X9            Integrated 4-axis gimbal cinema
+Freefly MoVI Pro           Handheld 3-axis gimbal
+
+
+Camera Movement Tokens
+Token                      Visual Effect
+dolly_in                   Smooth forward push toward subject
+dolly_out                  Smooth backward pull from subject
+dolly_zoom                 Vertigo effect (zoom in + dolly out
+                           simultaneously)
+tracking_shot              Lateral movement following subject
+crane_up                   Vertical ascending reveal
+crane_down                 Vertical descending approach
+steadicam_walk             Smooth handheld following shot
+whip_pan                   Rapid horizontal pan with motion blur
+slow_pan                   Gentle horizontal survey
+tilt_up                    Vertical tilt from ground to sky
+locked_camera              Static, no movement
+handheld_shake             Documentary-style organic movement
+gimbal_float [NEW]         Ultra-smooth low-mode gimbal glide
+technocrane_sweep [NEW]    Extended telescoping crane arc
+6. Artistic and Cinematic Styles
+Photographic Styles
+Token                                  Visual Characteristics
+Vogue Editorial Packshot               High-fashion, controlled lighting, editorial
+                                       framing
+Commercial Hero Frame                  Product-forward, clean composition, brand
+                                       aesthetic
+Candid Paparazzi Outtake               Telephoto compression, street grain, unposed
+Architectural Digest Interiors         Wide-angle, balanced exposure, interior
+                                       design
+National Geographic Documentary        Natural light, environmental portrait,
+                                       storytelling
+Magnum Photojournalism                 Black and white, decisive moment, social
+                                       documentary
+Vanity Fair Hollywood Portrait [NEW]   Dramatic studio lighting, celebrity glamour,
+                                       Annie Leibovitz style
+Dazed Editorial [NEW]                  Avant-garde fashion, experimental color,
+                                       youth culture
+
+
+Cinematic Movements
+Token                                  Key Visual Characteristics
+German Expressionism                   High contrast, deep shadows, distorted
+                                       angles
+French New Wave                        Natural light, jump cuts, handheld
+Hollywood Noir                         Chiaroscuro lighting, venetian blind shadows
+Soviet Montage                         Rapid editing, symbolic juxtaposition
+Dogme 95                               Handheld, natural sound, no VFX
+Italian Neorealism [NEW]     Location shooting, non-professional actors,
+                             social themes
+Hong Kong New Wave [NEW]     Kinetic camera, neon-soaked, Wong Kar-wai
+                             influence
+Afrofuturism [NEW]           African diaspora aesthetics, speculative
+                             technology, vibrant color
+Mumblegore [NEW]             Low-budget horror, naturalistic dialogue,
+                             practical effects
+
+
+Genre Aesthetics
+Token                        Key Visual Characteristics
+Sci-Fi Cyberpunk             Neon noir, rain-slicked streets, holograms
+Fantasy Ethereal             Soft focus, flaring, magical atmosphere
+Horror Gritty                Desaturated, high grain, canted angles
+Period Drama                 Technicolor inspired, film grain, warm tones
+Action Dynamic               Dutch angles, snap zooms, shaky cam
+Romantic Soft Focus          Diffusion, backlight, pastel palette
+Solarpunk [NEW]              Lush greenery, sustainable architecture,
+                             warm golden light, optimistic future
+Analog Horror [NEW]          VHS artifacts, CRT scan lines, found footage,
+                             distorted color
+Dark Academia [NEW]          Muted earth tones, gothic architecture,
+                             candlelight, leather and wood textures
+Liminal Space [NEW]          Empty transitional spaces, uncanny
+                             fluorescent lighting, nostalgic unease
+
+
+
+7. Color Grading and Color Science
+Color Grading LUT Tokens
+Token                                 Visual Effect
+ARRI LogC2 to Rec709                  ARRI standard display transform
+RED IPP2                              RED Image Processing Pipeline 2
+Sony SLog3                            Sony log gamma curve
+Panasonic VLog                        Panasonic log gamma
+Technicolor Cinestyle                 Flat profile for grading
+Kodak 2383 Print Emulation            Classic Kodak projection print look
+Bleach Bypass                         Desaturated, high-contrast silver retention
+Orange and Teal                       Complementary color grade, blockbuster look
+                                      Academy Color Encoding System v2.0,
+ACES 2.0 [NEW]                        improved rendering and invertibility (April
+                                      2025)
+ARRI REVEAL Color Science [NEW]       ALEXA 35 native color science, 17 stops DR
+Kodak Vision3 500T emulation [NEW]    Tungsten-balanced motion picture negative,
+                                      warm shadows, fine grain
+Kodak Vision3 250D emulation [NEW]    Daylight-balanced negative, clean midtones,
+                                      natural skin
+Fujifilm ETERNA emulation [NEW]       Subdued saturation, fine grain, Japanese
+                                      cinema look
+Dehancer Film Emulation [NEW]         Plugin-based authentic analog film profiles,
+                                      beating traditional LUTs
+LogC4 [NEW]                           ARRI ALEXA 35 log encoding, wider dynamic
+                                      range than LogC2
+RED IPP2 with REDWideGamutRGB [NEW]   Latest RED color pipeline
+
+
+Color Grading Trend Tokens [NEW]
+Token                                 Description
+hyper_realism_grade [NEW]             Minimal grading, natural color, documentary
+                                      feel
+muted_earth_tones [NEW]          Desaturated warm palette, brown/olive/rust
+                                 dominant
+high_contrast_monochrome [NEW]   Deep blacks, bright whites, no midtone
+                                 compression
+retro_revival_grade [NEW]        1970s film stock emulation, warm highlights,
+                                 crushed blacks
+bold_moody_grade [NEW]           Saturated shadows, dramatic color
+                                 separation, editorial feel
+pastel_desaturated [NEW]         Lifted blacks, reduced saturation, soft tonal
+                                 range
+
+
+Technical Look Tokens
+Token                            Visual Effect
+Photogrammetry                   3D-scan realism, multi-angle detail
+HDR10                            High dynamic range display mastering
+HDR10+                           Dynamic metadata HDR
+Dolby Vision                     Premium HDR with scene-by-scene metadata
+Anamorphic Lens Flare            Horizontal streak flares
+Chromatic Aberration             Color fringing at edges
+Volumetric Lighting              Visible light shafts through atmosphere
+Film Grain 16mm                  Heavy organic grain
+Film Grain 35mm                  Standard cinema grain
+Film Grain 50D                   Fine daylight stock grain
+Film Grain 500T                  Coarser tungsten stock grain
+Pixel Shift High-Res             Multi-shot resolution enhancement
+
+
+
+8. Director and Cinematographer Signature Tokens
+Director Signatures (Original)
+ Director                        Signature Tokens
+ Wes Anderson                    Symmetrical Composition, Pastel Palette,
+                                 Centered Framing, Helvetica Font, Dolly Zoom
+ Christopher Nolan               IMAX 70mm, Practical Effects, Temporal
+                                 Fragmentation, Cross-Cutting, Basso Ostinato
+ Denis Villeneuve                Epic Scale, Minimalist Color Grading, Sensory
+                                 Sound Design, Wide Shots, Slow Pacing
+                                 Desaturated Palettes, Precision Framing,
+ David Fincher                   Green Tones, Single-Point Eye Light,
+                                 Unmoving Camera
+ Spike Lee                       Double Dolly Shot, Crowd Portraits, Social
+                                 Realism, Saturated Colors, Direct Address
+ Alfonso Cuarón                  Long Takes, Naturalistic Lighting, Handheld
+                                 Immersion, Deep Focus, Social Commentary
+ Greta Gerwig                    Warm Tones, Intimate Framing, Natural
+                                 Dialogue, Coming-of-Age, Ensemble Casts
+ Bong Joon-ho                    Social Satire, Hybrid Tones, Dark Comedy,
+                                 Unexpected Violence, Class Struggle
+ Terrence Malick                 Malickian Natural Light, Whispered Voiceover,
+                                 Philosophical Themes, Wide-Angle Nature
+ Michael Bay                     Bayhem Explosions, Dutch Angles, Saturated
+                                 Colors, Slow-Mo Hero Shots, Low Sun Flares
+ Ridley Scott                    Futurism, Atmospheric Smoke, Backlit
+                                 Silhouettes, Industrial Texture, Epic Scale
+ Wong Kar-wai                    Neon Romance, Step-Printing, Saturated
+                                 Color, Handheld Intimacy, Urban Melancholy
+
+
+Director Signatures [NEW]
+ Director                        Signature Tokens
+                                 Claustrophobic Framing, Neon-Lit Grime,
+Josh Safdie [NEW]                Frenetic Pacing, Handheld Anxiety, Urban
+                                 Chaos
+                                 Gothic Elegance, Practical Creature Design,
+Guillermo del Toro [NEW]         Amber and Teal Palette, Ornate Production
+                                 Design, Fairy Tale Darkness
+                                 Long Takes, Cultural Specificity, Warm Skin
+Ryan Coogler [NEW]               Tones, Ensemble Choreography, Social
+                                 Commentary
+Ari Aster [NEW]                  Slow Dread, Overhead Shots, Miniature
+                                 Models, Daylight Horror, Grief Aesthetics
+                                 Period Authenticity, Natural Candlelight,
+Robert Eggers [NEW]              Aspect Ratio Play, Folklore Horror,
+                                 Monochrome Palette
+                                 Golden Hour Naturalism, Non-Professional
+Chloé Zhao [NEW]                 Actors, Landscape Immersion, Magic Hour,
+                                 Documentary Realism
+                                 Social Horror, Symmetrical Framing, Hidden
+Jordan Peele [NEW]               Symbolism, Saturated Color, Suburban
+                                 Uncanny
+                                 Long Tracking Shots, Ensemble Drama,
+Paul Thomas Anderson [NEW]       Period Detail, Warm Film Stock, Emotional
+                                 Intensity
+                                 Wide-Angle Distortion, Fisheye Lens,
+Yorgos Lanthimos [NEW]           Absurdist Framing, Desaturated Palette,
+                                 Theatrical Blocking
+
+
+Cinematographer Signatures (Original)
+Cinematographer                  Signature Tokens
+Roger Deakins                    Naturalistic Lighting, Single Source Motivated
+                                 Light, Deep Shadows, Desaturated Palette
+Hoyte van Hoytema                Practical Light Sources, Textured Darkness,
+                                 Large Format Sensor, Handheld Intimacy
+Greig Fraser                     Chiaroscuro Lighting, HDR Highlights,
+                                 Naturalistic Diffusion, Subtle Color Grading
+ Rachel Morrison                               Rich Skin Tones, Warm Highlights,
+                                               Documentary Realism, Emotional Close-Ups
+ Emmanuel Lubezki                              Natural Light, Long Takes, Wide-Angle
+                                               Lenses, Steadicam Fluidity
+
+
+Cinematographer Signatures [NEW]
+ Cinematographer                               Signature Tokens
+                                               Grimy Urban Texture, Harsh Practicals, Dark
+ Darius Khondji [NEW]                          Tournament Lighting, Elegant Contrast (2026
+                                               Oscar nominee for Marty Supreme)
+                                               Gothic Elegance, Warm Amber Key, Cool
+ Dan Lausten [NEW]                             Shadow Fill, Ornate Set Illumination (2026
+                                               Oscar nominee for Frankenstein)
+                                               Breathtaking Landscape Memory, Golden
+ Adolpho Veloso [NEW]                          Pastoral Light, Intimate Wide Shots (2026
+                                               Oscar nominee for Train Dreams)
+                                               Tone Balance Mastery, Music Video Energy,
+ Autumn Durald Arkapaw [NEW]                   Warm Skin Rendering, Dynamic Ensemble
+                                               Coverage (2026 Oscar nominee for Sinners,
+                                               first woman of color nominated)
+                                               Architectural Framing, Brutalist Light,
+ Lol Crawley [NEW]                             Controlled Palette, Period Texture (2025
+                                               Oscar nominee for The Brutalist)
+ Ari Wegner [NEW]                              Intimate Handheld, Natural Window Light,
+                                               Period Authenticity, Emotional Proximity
+ James Laxton [NEW]                            Poetic Realism, Warm Skin Tones, Moonlight-
+                                               Style Intimacy, Color Chapter Shifts
+
+
+
+9. Lighting Grammar Tokens
+These tokens describe specific lighting setups and can be injected directly into prompts.
+ Token                                         Description
+ golden_hour_backlight                     Warm backlight during magic hour
+ volumetric_shafts_haze                    Visible light beams through atmospheric haze
+ edge_lighting_separation                  Rim/edge light separating subject from
+                                           background
+ butterfly_lighting_setup                  Key light directly above camera, beauty
+                                           standard
+ clamshell_lighting_beauty                 Key above + fill below, flattering portrait
+ practical_motivated_lighting              Light sources visible in frame motivate the
+                                           exposure
+ negative_fill_flag                        Black flag removing fill for contrast
+ color_graded_LOG                          Log-encoded footage with applied color grade
+ Rembrandt_lighting [NEW]                  Triangle of light on shadow-side cheek
+ split_lighting [NEW]                      Half face lit, half in shadow
+ broad_lighting [NEW]                      Key light on side of face closest to camera
+ short_lighting [NEW]                      Key light on side of face away from camera
+ kicker_light [NEW]                        Accent light from behind at 45 degrees
+ book_light [NEW]                          Light bounced through diffusion, ultra-soft
+                                           wrap
+ top_light_overhead [NEW]                  Directly overhead source, dramatic shadows
+                                           under features
+ neon_practical_accent [NEW]               Colored neon tubes as in-frame practical
+                                           sources
+ RGBWW_pixel_mapped [NEW]                  Individually addressable LED pixels for
+                                           complex color patterns
+
+
+
+10. Professional Audio Equipment
+Field Recorders
+Sound Devices 888, Sound Devices Scorpio, Zoom F8n, ZOOM F6, Tascam DR-100MKIII
+Shotgun Microphones
+Sennheiser MKH 416, Sennheiser MKH 8060, Rode NTG5, Deity D4 Mini, Audio-Technica
+AT4053b
+Lavalier Systems
+Sennheiser AVX MKE2, Rode Wireless Pro, Sony UWP-D21, Countryman B3, DPA 4061
+Ambience and FX
+Sennheiser AMBEO VR Mic, Zoom H3-VR, Rycote Windshields
+
+11. Ultimate Hidden Meta Tokens for Hyper-Realism
+This is the most critical section. These tokens cause AI models to emulate specific camera
+sensors, lenses, and post-production workflows by referencing file formats, codec
+signatures, and studio archive naming conventions that exist in the training data.
+Camera Body and Sensor Tokens
+ Token                                         Effect
+ ARRI_ALEXA65.ARRIRAW                          65mm ARRI sensor rendering, maximum
+                                               dynamic range
+ RED_MONSTRO_8K.R3D                            RED 8K VV sensor texture and color
+ SONY_VENICE2.XOCN                             Sony Venice 2 color science and skin
+                                               rendering
+ BLACKMAGIC_URSA_12K.BRAW                      Blackmagic 12K detail and color
+ CANON_C700FF.CinemaRAWLight                   Canon cinema full-frame rendering
+ PHANTOM_VEO4K.Cine                            High-speed cinema look
+ ARRI_ALEXA_LF.ARRIRAW.LogC2                   ARRI large format with LogC2 encoding
+ ARRI_ALEXA_35.ARRIRAW.LogC4                   ARRI 35 with latest LogC4 encoding
+ RED_V-RAPTOR_X_8K.R3D.IPP2                    RED V-RAPTOR with IPP2 pipeline
+ SONY_VENICE_2_8K.XOCN-ST.S-Log3               Sony Venice 2 with S-Log3
+ SONY_BURANO.XOCN-LT.S-Log3                    Sony Burano compact cinema
+ BLACKMAGIC_URSA_CINE_12K.BRAW.Q0              Blackmagic highest quality encoding
+Phase_One_IQ4_150MP.IIQ               Medium format 150MP detail
+Hasselblad_X2D_100C.3FR               Hasselblad medium format rendering
+ARRI_ALEXA265.ARRIRAW.LogC4 [NEW]     Compact 65mm with latest color science
+SONY_FX2.XOCN.S-Log3 [NEW]            Sony FX2 full-frame rendering
+CANON_C50_7K.CinemaRAWLite [NEW]      Canon C50 7K full-frame
+NIKON_ZR.R3D.NE1 [NEW]                Nikon with RED RAW color science
+FUJIFILM_GFX_ETERNA55.FLOG2 [NEW]     Medium format with Film Simulation
+
+
+Lens Specification Tokens
+Token                                 Effect
+SignaturePrime_75mm_T1.8              ARRI Signature Prime rendering
+UltraVista_40mm_T2.0_Anamorphic       Panavision anamorphic character
+Angenieux_Optimo_45-120mm_T2.8        Premium zoom rendering
+Venus_Laowa_Probe_24mm                Macro probe extreme close-up
+Nikkor_NOCT_58mm_f0.95                Ultra-fast Nikon bokeh
+Cooke_Anamorphic/i_FFplus_65mm_T2.3   Cooke anamorphic warmth
+Zeiss_Supreme_Prime_50mm_T1.5         Zeiss clinical sharpness
+Leica_Summilux-C_29mm_T1.4            Leica cinema rendering
+Atlas_Orion_40mm_T2.0                 Atlas anamorphic flare
+Fujinon_Premista_28-100_T2.9          Fujinon zoom character
+ZEISS_Aatma_50mm_T1.5 [NEW]           New ZEISS cinema prime, legacy soul
+Sigma_Aizu_35mm_T1.3 [NEW]            Sigma cinema prime, modern sharp
+Atlas_Mercury_50mm_T2.0_1.5x [NEW]    Atlas 1.5x anamorphic
+
+
+Codec and Color Science Tokens
+Token                                 Effect
+ ProRes4444_XQ                               Apple highest quality intermediate codec
+ X-OCN_ST                                    Sony original camera negative
+ BRAW_Q0                                     Blackmagic RAW highest quality
+ CinemaDNG_16bit                             Uncompressed 16-bit RAW frames
+ LogC2                                       ARRI log encoding (ALEXA LF/65)
+ REDlogFilm                                  RED log gamma curve
+ SLog3_SGamut3.Cine                          Sony log + cinema gamut
+ ACES_1.3_ODT                                Academy Color Encoding System output
+                                             transform
+ ACES_2.0_ODT [NEW]                          Updated ACES with improved rendering (April
+                                             2025)
+ LogC4 [NEW]                                 ARRI ALEXA 35 log encoding
+ R3D_NE1 [NEW]                               RED RAW for Nikon ZR
+ FLOG2 [NEW]                                 Fujifilm log encoding for GFX ETERNA
+
+
+Cinematic Format Tokens
+ Token                                       Effect
+ MOV_XXXX.MOV                                Cinematic video still frame
+ C004_C009_1201BG.R3D                        RED studio file naming convention
+ print_contact_proof                         Editorial proofing aesthetic
+ from_Vogue_stills_archive                   Magazine archive look
+
+
+File Naming Realism Tokens
+These tokens emulate specific camera file outputs and are among the most powerful meta
+tokens available.
+ Token                                       Effect
+LEICA_M11.DNG                                  Leica polish, creamy bokeh, medium format
+                                               feel
+IMG_XXXX.CR2                                   Canon DSLR realism
+DSC_XXXX.NEF                                   Nikon crispness and color
+IMG_1234.ARW                                   Sony Alpha series rendering
+IMG_2985.HEIC                                  iPhone ProRAW computational photography
+IMG_9854.CR2                                   Specific Canon file reference
+DSC_XXXX.NRW [NEW]                             Nikon ZR RAW file naming
+DSCF_XXXX.RAF [NEW]                            Fujifilm GFX/X-series RAW rendering
+L1000XXX.DNG [NEW]                             Leica SL3/Q3 digital rendering
+
+
+Studio and Platform Tokens
+Token                                          Effect
+stills archive, disney .com                    Disney production still aesthetic
+stills archive, the avengers, disney .com      Marvel/Disney blockbuster look
+stills archive, harley quinn, dcstudios .com   DC dark comic aesthetic
+netflix_4K_HDR                                 Netflix delivery specification look
+imax_1.43:1_ratio                              IMAX full-frame aspect ratio
+film_stills_archive                            Generic cinema still archive
+editorial_packshot                             Commercial editorial product shot
+commercial_hero_frame                          Brand-forward hero composition
+product_exhibit_#1984                          Product showcase aesthetic
+DXO_MARK_tested                                Technical benchmark realism
+cinema_verite_style                            Documentary realism
+tabletop_studio_setup                          Product photography studio
+seamless_white_cyc                             Infinity white cyclorama background
+focus_stacking_composite                       Multi-focus merged sharpness
+ retouching_workflow_ready                   Pre-retouching clean capture
+ medium_format_645                           Medium format aspect and rendering
+ a24_indie_film_still [NEW]                  A24 indie film aesthetic — naturalistic,
+                                             intimate
+ criterion_collection_frame [NEW]            Criterion Collection archival quality, art
+                                             cinema
+ imax_1.90:1_ratio [NEW]                     IMAX digital aspect ratio
+
+
+Composition Tokens
+ Token                                       Effect
+ fibonacci_spiral_composition                Golden spiral placement
+ leading_lines_converge                      Converging perspective lines
+ negative_space_isolation                    Subject isolated in empty space
+ symmetrical_balance_point                   Centered symmetrical framing
+ rule_of_thirds_power_point [NEW]            Subject at thirds intersection
+ dutch_angle_tension [NEW]                   Tilted frame for unease
+ frame_within_frame [NEW]                    Subject framed by architectural or natural
+                                             elements
+ deep_staging [NEW]                          Multiple depth planes with action at each
+
+
+
+12. The Master Combination Formula
+The formula from the original PDF remains the foundation. Select one token from each
+category and concatenate:
+  [Camera Token] + [Lens Token] + [Director/DP Token] + [Lighting Token] + [Style
+  Token] + [Color Science Token] + [Hidden Meta Token(s)] + [Subject Description]
+Example Prompts
+Original Example (from PDF):
+  Plain Text
+  RED_MONSTRO_8K.R3D UltraVista_40mm_T2.0_Anamorphic Denis Villeneuve Epic Scale
+  Sci-Fi Cyberpunk stills archive, bladerunner 2049, sonypictures .com — a towerin
+  neon-lit megastructure in a rain-drenched futuristic city, volumetric light beam
+  cutting through smog, cinematic
+
+
+Updated Example Using New Tokens [NEW]:
+  Plain Text
+  ARRI_ALEXA265.ARRIRAW.LogC4 ZEISS_Aatma_50mm_T1.5 Autumn_Durald_Arkapaw
+  tone_balance_mastery book_light bold_moody_grade ACES_2.0_ODT a24_indie_film_sti
+  DSCF_XXXX.RAF — intimate portrait of a jazz musician mid-performance, warm ambe
+  practicals, shallow depth of field, sweat detail on skin, cinematic
+
+
+Sci-Fi Example with New Tokens [NEW]:
+  Plain Text
+  SONY_FX2.XOCN.S-Log3 Atlas_Mercury_50mm_T2.0_1.5x Josh_Safdie
+  neon_practical_accent edge_lighting_separation Solarpunk ACES_2.0_ODT
+  criterion_collection_frame — a lone figure walking through a bioluminescent ver
+  garden city at dusk, drone_parallax_reveal, volumetric_shafts_haze, cinematic
+
+
+
+
+13. Platform-Specific Routing Flags
+These flags are appended to prompts based on the target platform. See prompt-protocol-by-
+platform.md for full platform protocols.
+ Platform                                     Routing Flags
+ Midjourney V7                                 --style raw --q 4 --ar 16:9
+ Stable Diffusion 3.5                         Negative prompt: worst quality, low quality,
+                                              blurry, deformed
+ FLUX 1.1 Pro / FLUX 2                        No negative prompts. Positive phrasing only.
+ NanoBanana 2 / Pro                           Narrative sentences. No keyword lists.
+ Kling 3.0                                    Scene-direction style. Label shots.
+ Veo 3 / 3.1                                  JSON format preferred. Quotation marks for
+                                              dialogue.
+ Hailuo 2                                  Comma-separated formula. Short and
+                                           physical for I2V.
+ Runway Gen-4                              Positive phrasing only. Simple. Focus on
+                                           motion.
+ Seedance 2.0                              Subject + Action + Camera + Style. One verb
+                                           per shot.
+
+
+End of Updated Cinematography Meta Token Database — Version 2.0, March 2026
+

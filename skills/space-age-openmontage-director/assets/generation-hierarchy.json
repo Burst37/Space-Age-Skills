@@ -1,0 +1,28 @@
+{
+  "version": "2.2",
+  "image_priority": [
+    "ChatGPT Image 2.5",
+    "Nano Banana Pro",
+    "Grok Imagine"
+  ],
+  "video_priority": [
+    "MiniMax H3",
+    "Seedance 2.5",
+    "Seedance 2.0",
+    "Grok Imagine",
+    "Google Omni"
+  ],
+  "pending": [
+    "Kling 4.0"
+  ],
+  "default_image": "ChatGPT Image 2.5",
+  "default_video": "MiniMax H3",
+  "rules": [
+    "Default to ChatGPT Image 2.5 for cinematic reference stills, first/last frames and image edits when a verified supported image-generation interface is available.",
+    "Default to MiniMax H3 for ordinary video generation.",
+    "Escalate only for verified capability mismatch, failed representative generation, or explicit authorization.",
+    "Check real provider/model IDs, access, costs, duration, resolution and reference support before use.",
+    "Do not silently substitute models.",
+    "Kling 4.0 is pending official release and comparative qualification."
+  ]
+}

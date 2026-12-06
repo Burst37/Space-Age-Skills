@@ -1,0 +1,4 @@
+Upstream: https://github.com/rossark0/rossark-motion-skill
+Local clone: /workspace/video-skill-repos/rossark-motion-skill
+License: MIT (see LICENSE)
+Remade for Grok Bot workflows; ask before any paid API.
