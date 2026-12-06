@@ -1,0 +1,20 @@
+{
+  "version": "1.0",
+  "purpose": "website-hero",
+  "duration_seconds": 6,
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "audio": "silent",
+  "min_motion_ratio": 0.7,
+  "duration_tolerance_seconds": 0.15,
+  "budget_usd": 5,
+  "max_retries_per_shot": 2,
+  "provider_lock": {
+    "adapter": "RESOLVE_FROM_REGISTRY",
+    "model": "VERIFY_EXACT_ID"
+  },
+  "render_runtime": "RESOLVE_AFTER_PREFLIGHT",
+  "authorization_evidence": "REPLACE_WITH_ACTUAL_USER_INSTRUCTION",
+  "reference_hashes": []
+}

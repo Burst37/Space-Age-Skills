@@ -1,0 +1,114 @@
+{
+  "shots": [
+    {
+      "id": "hero-01",
+      "duration_seconds": 6,
+      "purpose": "Establish calm trust through a readable shared interaction",
+      "frame_a": "Medium two-shot with foreground curtain, faces clear, text-safe space at left",
+      "frame_b": "Medium close two-shot ending on shared reassurance",
+      "invariants": [
+        "same faces and body proportions",
+        "same wardrobe and logo placement",
+        "same room geometry and window light direction"
+      ],
+      "action": "Caregiver makes one small reassuring gesture; client answers with a slight smile",
+      "camera": {
+        "movement": "dolly_in",
+        "support": "stabilized dolly",
+        "start": "chest height at a comfortable two-shot distance",
+        "path": "translate forward 0.4 metres over six seconds; maintain eye-line framing",
+        "consequence": "foreground curtain separates faster than rear wall; no optical zoom"
+      },
+      "optics": "Natural-perspective normal lens; both faces remain within usable focus",
+      "lighting": "Soft window key camera-left, negative fill camera-right, warm practical depth",
+      "texture": "Natural skin detail and cotton weave with stable temporal texture",
+      "look": "Blackmagic URSA Cine 17K 65 aesthetic reference; coherent BRAW-style natural grade",
+      "secondary_motion": "Subtle breathing, fabric settling, slight curtain drift",
+      "end_state": "Characters hold relaxed expressions; camera settles at endpoint",
+      "loop": false,
+      "constraints": [
+        "no face or hand morphing",
+        "no warped logo",
+        "no spawned props",
+        "no camera teleport"
+      ],
+      "compiler_family": "minimax",
+      "optical_physics": {
+        "lens_family": "natural-rendering spherical prime",
+        "focal_length_mm": 50,
+        "aperture_t": 2.8,
+        "focus_distance_m": 2.4,
+        "breathing": "minimal visible breathing during the move",
+        "flare": "none unless a visible practical enters the lens axis"
+      },
+      "movement_choreography": {
+        "subject_actions": [
+          "caregiver makes one reassuring hand gesture",
+          "client responds with a slight smile"
+        ],
+        "focus_events": [],
+        "environmental_motion": [
+          "subtle curtain drift"
+        ],
+        "acceleration": "slow ease-in, nearly constant middle, gentle settle"
+      },
+      "continuity": {
+        "identity": [
+          "preserve both facial structures and body proportions"
+        ],
+        "wardrobe_branding": [
+          "preserve wardrobe, colors and exact logo placement"
+        ],
+        "props_geometry": [
+          "glass/table geometry remains rigid"
+        ],
+        "architecture": [
+          "room layout and window position remain fixed"
+        ],
+        "light_time_weather": [
+          "window direction and practical warmth remain unchanged"
+        ],
+        "screen_direction": "preserve eyelines and left/right relationship",
+        "final_object_state": "characters settle into relaxed shared glance",
+        "reference_files": []
+      },
+      "lighting_design": {
+        "motivation": "window daylight plus warm room practical",
+        "key_direction": "camera-left",
+        "key_quality": "large soft source",
+        "fill_strategy": "negative fill camera-right with readable shadow detail",
+        "practicals": [
+          "warm background practical"
+        ],
+        "exposure_priority": "natural skin and window highlight detail",
+        "white_balance_relationship": "neutral-warm skin against slightly cooler daylight"
+      },
+      "finishing": {
+        "scene_referred_intent": "retain highlight latitude before display transform",
+        "contrast_curve": "gentle shoulder and restrained toe",
+        "skin_tone_protection": "natural hue and microtexture",
+        "highlight_rolloff": "soft",
+        "grain_halation_bloom": "very subtle; no stacked glow",
+        "output_transform": "resolve for actual website SDR delivery"
+      },
+      "first_last_frame": {
+        "withheld_information": "full emotional response and tighter intimacy",
+        "revealed_information": "shared reassurance and closer connection",
+        "editorial_payoff": "finish on readable trust without rushing the beat",
+        "require_end_frame_control": false,
+        "loop_strategy": "non-looping hero shot; edit sequence supplies continuation"
+      },
+      "editing": {
+        "editorial_job": "relationship two-shot / trust beat",
+        "incoming_transition": "clean cut from establishing geography",
+        "outgoing_transition": "cut on settled shared glance",
+        "match_action": "none required",
+        "eyeline": "preserve mutual eyeline",
+        "screen_direction": "caregiver remains frame-right relative to client",
+        "text_safe_zone": "left third remains uncluttered",
+        "mobile_crop_priority": "protect both faces; sacrifice excess room before either face"
+      },
+      "preferred_model_family": "minimax"
+    }
+  ]
+}

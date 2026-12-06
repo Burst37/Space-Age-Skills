@@ -1,0 +1,292 @@
+{
+  "source": {
+    "name": "User's meta-token-database.md v3.0 and Cinematic Director v4.1",
+    "drive_file_id": "1wPUnHAVyu8Pusu_iVz12_-go6BsAfAbK",
+    "policy": "Source-derived creative references, not independently verified equipment specifications or guaranteed rendering controls. Artist traits are editorial interpretations."
+  },
+  "cameras": {
+    "blackmagic-ursa-cine-17k-65": {
+      "name": "Blackmagic URSA Cine 17K 65",
+      "anchor": "BLACKMAGIC_URSA_CINE_17K_65.BRAW",
+      "color_path": "BRAW / Blackmagic color",
+      "use_case": "Premium house A-camera aesthetic; expansive composition, fine material detail",
+      "kind": "cinema"
+    },
+    "arri-alexa-lf": {
+      "name": "ARRI ALEXA LF",
+      "anchor": "ARRI_ALEXA_LF.ARRIRAW.LogC3",
+      "color_path": "ARRIRAW / LogC3",
+      "use_case": "House B-camera aesthetic; portrait coverage and restrained highlight rolloff",
+      "kind": "cinema"
+    },
+    "arri-alexa-35": {
+      "name": "ARRI ALEXA 35",
+      "anchor": "ARRI_ALEXA_35.ARRIRAW.LogC4",
+      "color_path": "ARRIRAW / LogC4",
+      "use_case": "Super-35-inspired framing and cinematic coverage",
+      "kind": "cinema"
+    },
+    "arri-alexa-35-xtreme": {
+      "name": "ARRI ALEXA 35 Xtreme",
+      "anchor": "ARRI_ALEXA_35_XTREME",
+      "color_path": "ARRI / LogC4",
+      "use_case": "High-speed cinema aesthetic; verify actual frame-rate and codec support separately",
+      "kind": "cinema"
+    },
+    "arri-alexa-265": {
+      "name": "ARRI ALEXA 265",
+      "anchor": "ARRI_ALEXA265.ARRIRAW.LogC4",
+      "color_path": "ARRIRAW / LogC4",
+      "use_case": "Large-format epic scale",
+      "kind": "cinema"
+    },
+    "sony-venice-2": {
+      "name": "Sony VENICE 2",
+      "anchor": "SONY_VENICE_2_8K.XOCN-ST.S-Log3",
+      "color_path": "X-OCN / S-Log3",
+      "use_case": "Night-exterior or controlled mixed-practical cinema aesthetic",
+      "kind": "cinema"
+    },
+    "sony-burano": {
+      "name": "Sony BURANO",
+      "anchor": "SONY_BURANO.XOCN-LT.S-Log3",
+      "color_path": "X-OCN / S-Log3",
+      "use_case": "Mobile cinema and intimate location coverage aesthetic",
+      "kind": "cinema"
+    },
+    "red-v-raptor-x": {
+      "name": "RED V-RAPTOR X",
+      "anchor": "RED_V-RAPTOR_X_8K.R3D.IPP2",
+      "color_path": "R3D / IPP2",
+      "use_case": "Precise action, automotive and detailed product aesthetic",
+      "kind": "cinema"
+    },
+    "red-komodo-x": {
+      "name": "RED KOMODO-X",
+      "anchor": "RED_KOMODO_X.R3D.IPP2",
+      "color_path": "R3D / IPP2",
+      "use_case": "Compact action or specialty-rig aesthetic",
+      "kind": "cinema"
+    },
+    "canon-c700-ff": {
+      "name": "Canon EOS C700 FF",
+      "anchor": "CANON_C700_FF",
+      "color_path": "Canon Cinema RAW / Canon Log",
+      "use_case": "Alternative full-frame cinema aesthetic",
+      "kind": "cinema"
+    },
+    "canon-c400": {
+      "name": "Canon EOS C400",
+      "anchor": "CANON_C400",
+      "color_path": "Canon Cinema RAW Light / Canon Log",
+      "use_case": "Documentary and location narrative aesthetic",
+      "kind": "cinema"
+    },
+    "panasonic-varicam-lt": {
+      "name": "Panasonic VARICAM LT",
+      "anchor": "PANASONIC_VARICAM_LT.VLog",
+      "color_path": "Panasonic / V-Log",
+      "use_case": "Naturalistic documentary and narrative aesthetic",
+      "kind": "cinema"
+    },
+    "phantom-flex4k": {
+      "name": "Phantom Flex4K",
+      "anchor": "PHANTOM_FLEX4K.Cine",
+      "color_path": "Phantom Cine",
+      "use_case": "High-speed tabletop, liquid or athletic detail; actual slow motion requires adapter capability",
+      "kind": "specialist"
+    },
+    "imax-65mm-film": {
+      "name": "IMAX 15-perf 65mm film",
+      "anchor": "IMAX_15perf_65mm.film_scan",
+      "color_path": "Photochemical film / chosen stock and scan",
+      "use_case": "Monumental film-inspired composition; deliver aspect ratio from production contract",
+      "kind": "film"
+    },
+    "panavision-system-65": {
+      "name": "Panavision System 65",
+      "anchor": "PANAVISION_SYSTEM65.film_scan",
+      "color_path": "Photochemical film / chosen stock and scan",
+      "use_case": "Epic film-inspired spherical or compatible anamorphic look",
+      "kind": "film"
+    },
+    "phase-one-iq4-150mp": {
+      "name": "Phase One IQ4 150MP",
+      "anchor": "Phase_One_IQ4_150MP.IIQ",
+      "color_path": "IIQ still-image reference",
+      "use_case": "Detailed product, architecture and editorial starting image",
+      "kind": "stills"
+    },
+    "hasselblad-x2d-100c": {
+      "name": "Hasselblad X2D 100C",
+      "anchor": "Hasselblad_X2D_100C.3FR",
+      "color_path": "3FR still-image reference",
+      "use_case": "Luxury portrait, fashion and product starting image",
+      "kind": "stills"
+    }
+  },
+  "directors": {
+    "wes-anderson": {
+      "name": "Wes Anderson",
+      "traits": "Symmetrical Composition, Pastel Palette, Centered Framing, Whip Pans, Planimetric Staging"
+    },
+    "christopher-nolan": {
+      "name": "Christopher Nolan",
+      "traits": "IMAX 70mm, Practical Effects, Temporal Fragmentation, Cross-Cutting, Basso Ostinato"
+    },
+    "denis-villeneuve": {
+      "name": "Denis Villeneuve",
+      "traits": "Epic Scale, Minimalist Color Grading, Brutalist Architecture, Wide Shots, Slow Pacing"
+    },
+    "david-fincher": {
+      "name": "David Fincher",
+      "traits": "Desaturated Palettes, Precision Framing, Green-Yellow Tones, Motivated Top Light, Unmoving Camera"
+    },
+    "spike-lee": {
+      "name": "Spike Lee",
+      "traits": "Double Dolly Shot, Crowd Portraits, Saturated Colors, Direct Address"
+    },
+    "alfonso-cuaron": {
+      "name": "Alfonso Cuarón",
+      "traits": "Long Takes, Naturalistic Lighting, Handheld Immersion, Deep Focus"
+    },
+    "greta-gerwig": {
+      "name": "Greta Gerwig",
+      "traits": "Warm Tones, Intimate Framing, Ensemble Casts"
+    },
+    "bong-joon-ho": {
+      "name": "Bong Joon-ho",
+      "traits": "Hybrid Tones, Vertical Class Staging, Dark Comedy"
+    },
+    "terrence-malick": {
+      "name": "Terrence Malick",
+      "traits": "Natural Light, Magic Hour, Wide-Angle Nature, Floating Steadicam"
+    },
+    "michael-bay": {
+      "name": "Michael Bay",
+      "traits": "Explosions, Low-Angle Hero Orbits, Saturated Sunset, Lens Flares"
+    },
+    "ridley-scott": {
+      "name": "Ridley Scott",
+      "traits": "Atmospheric Smoke, Backlit Silhouettes, Industrial Texture, Epic Scale"
+    },
+    "wong-kar-wai": {
+      "name": "Wong Kar-wai",
+      "traits": "Neon Romance, Step-Printing, Saturated Color, Handheld Intimacy"
+    },
+    "josh-safdie": {
+      "name": "Josh Safdie",
+      "traits": "Claustrophobic Telephoto Framing, Neon-Lit Grime, Frenetic Pacing"
+    },
+    "guillermo-del-toro": {
+      "name": "Guillermo del Toro",
+      "traits": "Gothic Elegance, Amber and Teal, Ornate Design, Fairy-Tale Darkness"
+    },
+    "ryan-coogler": {
+      "name": "Ryan Coogler",
+      "traits": "Long Takes, Cultural Specificity, Warm Skin Tones, Large-Format Epic (*Sinners*, 65mm IMAX + Ultra Panavision 70)"
+    },
+    "ari-aster": {
+      "name": "Ari Aster",
+      "traits": "Slow Dread, Overhead Shots, Daylight Horror"
+    },
+    "robert-eggers": {
+      "name": "Robert Eggers",
+      "traits": "Period Authenticity, Candlelight, Boxy Aspect Ratio, Monochrome"
+    },
+    "chloe-zhao": {
+      "name": "Chloé Zhao",
+      "traits": "Golden Hour Naturalism, Landscape Immersion, Documentary Realism"
+    },
+    "jordan-peele": {
+      "name": "Jordan Peele",
+      "traits": "Social Horror, Symmetrical Framing, Suburban Uncanny"
+    },
+    "paul-thomas-anderson": {
+      "name": "Paul Thomas Anderson",
+      "traits": "Long Tracking Shots, VistaVision Texture , Warm Film Stock, Emotional Intensity"
+    },
+    "yorgos-lanthimos": {
+      "name": "Yorgos Lanthimos",
+      "traits": "Wide-Angle Distortion, Fisheye, Absurdist Framing, VistaVision"
+    },
+    "brady-corbet": {
+      "name": "Brady Corbet",
+      "traits": "Brutalist Monumentality, VistaVision, Architectural Symmetry, Overture Pacing"
+    },
+    "celine-song": {
+      "name": "Celine Song",
+      "traits": "Quiet Two-Shots, Urban Distance, Longing in Negative Space"
+    }
+  },
+  "cinematographers": {
+    "roger-deakins": {
+      "name": "Roger Deakins",
+      "traits": "Single Source Motivated Light, Silhouette, Deep Shadows, Clean Frames"
+    },
+    "hoyte-van-hoytema": {
+      "name": "Hoyte van Hoytema",
+      "traits": "IMAX Film, Practical Light, Textured Darkness, Handheld Large Format"
+    },
+    "greig-fraser": {
+      "name": "Greig Fraser",
+      "traits": "Chiaroscuro, HDR Highlights, LED Volume Naturalism, Subtle Grade"
+    },
+    "rachel-morrison": {
+      "name": "Rachel Morrison",
+      "traits": "Rich Skin Tones, Documentary Realism, Emotional Close-Ups"
+    },
+    "emmanuel-lubezki": {
+      "name": "Emmanuel Lubezki",
+      "traits": "Natural Light, Long Takes, Wide-Angle Lenses, Steadicam Fluidity"
+    },
+    "autumn-durald-arkapaw": {
+      "name": "Autumn Durald Arkapaw",
+      "traits": "Tone-Balance Mastery, Large-Format Warm Skin Rendering, Music-Video Energy, Southern Gothic Night"
+    },
+    "michael-bauman": {
+      "name": "Michael Bauman",
+      "traits": "VistaVision-inspired texture, Kodak Vision3-inspired grain, Kinetic Car Chases"
+    },
+    "linus-sandgren": {
+      "name": "Linus Sandgren",
+      "traits": "Large-format film-inspired scale, Warm Romantic Color, Film Texture"
+    },
+    "robbie-ryan": {
+      "name": "Robbie Ryan",
+      "traits": "VistaVision (*Bugonia*), Boxy Frames, Naturalistic Handheld, Film Grain"
+    },
+    "darius-khondji": {
+      "name": "Darius Khondji",
+      "traits": "Grimy Urban Texture, Harsh Practicals, Elegant Contrast (*Marty Supreme*)"
+    },
+    "dan-laustsen": {
+      "name": "Dan Laustsen",
+      "traits": "Gothic Elegance, Warm Amber Key, Cool Shadow Fill"
+    },
+    "adolpho-veloso": {
+      "name": "Adolpho Veloso",
+      "traits": "Pastoral Golden Light, Intimate Wides (*Train Dreams*)"
+    },
+    "lol-crawley": {
+      "name": "Lol Crawley",
+      "traits": "VistaVision Architectural Framing, Brutalist Light (*The Brutalist*)"
+    },
+    "ari-wegner": {
+      "name": "Ari Wegner",
+      "traits": "Intimate Handheld, Window Light, Period Authenticity"
+    },
+    "james-laxton": {
+      "name": "James Laxton",
+      "traits": "Poetic Realism, Warm Skin, Color Chapter Shifts"
+    },
+    "bradford-young": {
+      "name": "Bradford Young",
+      "traits": "Underexposed Richness, Soft Darkness, Dark Skin Rendered in Shadow"
+    },
+    "claudio-miranda": {
+      "name": "Claudio Miranda",
+      "traits": "Aerial Precision, Clean High-Key Action (*Top Gun: Maverick*)"
+    }
+  }
+}

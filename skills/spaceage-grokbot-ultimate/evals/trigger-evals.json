@@ -1,0 +1,22 @@
+[
+  {"query":"Have Grok Bot handle this client onboarding end to end and save the process for next time.","should_trigger":true},
+  {"query":"build a repeatable lead research workflow and automate it every weekday","should_trigger":true},
+  {"query":"use grok build subagents to refactor this repo and validate it","should_trigger":true},
+  {"query":"run a karpathy style research loop on our landing page conversion workflow","should_trigger":true},
+  {"query":"make this task into a reusable skill for all my bots","should_trigger":true},
+  {"query":"my bot keeps wasting tokens, tighten the workflow without losing accuracy","should_trigger":true},
+  {"query":"research current competitors then update our internal brief from Drive","should_trigger":true},
+  {"query":"set up a routine only after we prove the workflow works","should_trigger":true},
+  {"query":"handle this across gmail, sheets and the website; ask me only before sending","should_trigger":true},
+  {"query":"create an agent os for this recurring ops job","should_trigger":true},
+  {"query":"what is Grok?","should_trigger":false},
+  {"query":"write me a funny tweet","should_trigger":false},
+  {"query":"summarize this paragraph","should_trigger":false},
+  {"query":"what time is it","should_trigger":false},
+  {"query":"generate a picture of a futuristic car","should_trigger":false},
+  {"query":"fix the typo in this sentence","should_trigger":false},
+  {"query":"explain MCP in simple terms","should_trigger":false},
+  {"query":"show me Grok pricing","should_trigger":false},
+  {"query":"translate this to Spanish","should_trigger":false},
+  {"query":"give me 5 names for a chatbot","should_trigger":false}
+]
