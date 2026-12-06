@@ -1,0 +1,4 @@
+Upstream: https://github.com/NiazMorshed2007/reanimate
+Local clone: /workspace/video-skill-repos/reanimate
+License: MIT (see LICENSE)
+Remade for Grok Bot workflows; ask before any paid API.
