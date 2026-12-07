@@ -3,12 +3,13 @@
 Goal: Chuma reviews a finished site once (twice at most), not 10–15 fix rounds. Every tell that a site was made by AI
 is caught by a tool **before** hand-off, and every rule below is decided here so nobody guesses at build time.
 
-## The four owners (all in `Burst37/Space-Age-Skills/skills/`)
+## The five owners (all in `Burst37/Space-Age-Skills/skills/`)
 
 | Concern | Owner | When | Must pass |
 |---|---|---|---|
 | Rankings + AI answers (SEO/AEO, equal pillars) | `seo-aeo-optimizer` | G1 teardown + blueprint; G8 audit | `verify.mjs` runs its `aeo-check.py` on home + money pages: 0 hard fails, score recorded |
 | Looks designed, not generated | `hallmark` (the Floor + `sloplint`) | G5 rules, G7 build, G8 sweep | `sloplint --render`: **0 FAIL**, every REFLEX fixed or waived on the record |
+| Last craft pass on chrome (spacing, icons, glows, labels) | `unslop` (polish mode) | G8, after `sloplint` | every `signs.md` hit fixed or listed in the hand-off |
 | Copy that doesn't read as AI | `stop-slop-pro` | G5 `page-text.md`, again on the built page | no banned phrases, no invented facts |
 | Motion | `gsap-scrolltrigger` · `gsap-timeline` · `gsap-plugins` · `gsap-core` (how), `lenis-smooth-scroll` (scroll feel), our modules (production versions) | G3 plan, G7 build | Floor 2 + 7, `verify.mjs` motion pass |
 
@@ -53,8 +54,10 @@ the reason, never hidden.
 1. `node scripts/verify.mjs <site> --out qa` (8 passes, incl. the full `seo-aeo-optimizer` aeo-check): exit 0.
 2. `node $HM/scripts/sloplint.mjs <site files> --render` (or `--url http://localhost:<port>/` for Astro/Next): 0 FAIL;
    REFLEX fixed or waived.
-3. `stop-slop-pro` pass over the rendered text.
-4. One look at the 1440 and 390 screenshots from step 1 against the moodboard; fix the two weakest things.
+3. `unslop` **polish mode** (`references/ui-kits.md`): audit with its `references/signs.md`, fix what it finds; the
+   G2 direction stands, no new palette, type or layout.
+4. `stop-slop-pro` pass over the rendered text.
+5. One look at the 1440 and 390 screenshots from step 1 against the moodboard; fix the two weakest things.
 
 Hand-off report (one screen): what passed, scores (AEO /60, Floor FAIL count, waivers with reasons), the slots
 that need real photos, and any open item. A fabricated pass is itself slop.

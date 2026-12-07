@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.8.0 — 2026-12-03
+- **`references/ui-kits.md`**: one table for when each UI/polish skill runs.
+- **`unslop`** (heydamir/unslop, CC BY 4.0) vendored; runs at G8 in polish mode after `sloplint`, before `stop-slop-pro`.
+- **`hairline-create` / `hairline-adopt`** (lucasmarkes/hairline, MIT) vendored; effect mode and G7 illustrations.
+- **`astryx`** (meta/astryx agent skill, MIT) vendored; G7 only for multi-page React/Next.js app UI.
+- 21st Magic MCP stays covered by `21st-ui`.
+
 ## 3.7.0 — 2026-11-29
 Goal: one take. Chuma reviews a finished site once or twice, not 10–15 fix rounds.
 - **`references/one-take.md`**: four owners (SEO/AEO, Hallmark Floor, stop-slop-pro, GSAP/Lenis), the Floor written as
