@@ -4,7 +4,7 @@ This is an index only. Skill folders stay at `skills/<slug>/` so loaders and oth
 
 Same taxonomy as the Google Drive *Space Age Skills* category folders. Skills are listed A–Z inside each category.
 
-Total skills on this branch: **228**.
+Total skills on this branch: **229**.
 
 ## Categories
 
@@ -13,7 +13,7 @@ Total skills on this branch: **228**.
 - [Agents & Automation](#agents-automation) (35)
 - [Audio & Voice](#audio-voice) (4)
 - [Credit Repair](#credit-repair) (4)
-- [Design & Typography](#design-typography) (24)
+- [Design & Typography](#design-typography) (25)
 - [Docs & Knowledge (Obsidian/Notion)](#docs-knowledge-obsidian-notion) (12)
 - [Email & Social](#email-social) (4)
 - [GSAP & Scroll Animation](#gsap-scroll-animation) (19)
@@ -148,6 +148,7 @@ Total skills on this branch: **228**.
 - [design-review-pro](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/design-review-pro)
 - [design-taste-pro](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/design-taste-pro)
 - [figma-integration](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/figma-integration)
+- [frontier-design-designator](https://github.com/Burst37/Space-Age-Skills/tree/main/skills/frontier-design-designator)
 - [immersive-ui-ux](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/immersive-ui-ux)
 - [mobbin-operator](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/mobbin-operator)
 - [monochrome-shell-color-in-work](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/monochrome-shell-color-in-work)
