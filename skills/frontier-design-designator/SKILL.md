@@ -1,23 +1,18 @@
 ---
 name: frontier-design-designator
+version: 1.1.0
 description: >-
   Use this when a website needs a design direction picked before anything is
-  built: it reads a brief (business, sector, audience, vibe, references) and
-  gives a designation: style family, technique picks section by section, type
-  pairing, color and texture, a motion plan using exact technique names, and
-  anti-patterns to avoid. Chuma picks visually from example links, not jargon.
-  It carries a frontier technique library of 140+ entries built out from Viktor
-  Oddy's motion vocabulary post (scroll, reveals, cursor, 3D & texture,
-  transitions, plus kinetic type, layout, and micro-interactions).
-  Triggers: 'design direction', 'what style should this site be', 'pick
-  techniques', 'designate the design', 'motion plan', 'make it not look like a
-  template', 'frontier web design', 'Viktor Oddy', 'motion vocabulary', 'what
-  effects should this section have', 'name the effect'.
-source: "Viktor Oddy (@viktoroddy) X post, 2026-12-06 — https://x.com/viktoroddy/status/2129771833323073901 — expanded by Space Age AI Solutions"
-version: 1.0.0
+  built: reads a brief (business, sector, audience, vibe, references) and
+  outputs a designation (style family, section-by-section technique picks, type,
+  color/texture, motion plan with exact technique names, anti-patterns), with
+  visual picking from example links. Carries a 147-technique frontier library
+  built out from Viktor Oddy's motion vocabulary post. Triggers: 'design
+  direction', 'what style should this site be', 'pick techniques', 'designate
+  the design', 'motion plan', 'make it not look like a template', 'frontier web
+  design', 'Viktor Oddy', 'motion vocabulary', 'name the effect'.
 ---
-
-# Frontier Design Designator
+# Frontier Design Designator v1.1.0
 
 > "you can only prompt what you can name." — Viktor Oddy ([post](https://x.com/viktoroddy/status/2129771833323073901))
 
@@ -30,10 +25,23 @@ Credit: the core vocabulary (Appendix A) is Viktor Oddy's, quoted word for word.
 
 ## 1. Hard rules (always on)
 
-1. **Gate order. Never skip a step.** Competitor top-3 teardown + SEO/AEO blueprint (`seo-aeo-optimizer`) → **this designation (draft)** → Muse moodboard (`design-reference-moodboard`), which Chuma approves → motion + type pick (§5) → designation locked → wireframe → code (`cinematic-website-builder`). **No code before the moodboard is approved.** AEO counts the same as SEO.
+1. **Gate order. Never skip a step.** Competitor top-3 teardown + SEO/AEO blueprint (`seo-aeo-optimizer`) → Muse moodboard (`design-reference-moodboard`), which Chuma approves → **this designation (G2b in `cinematic-website-builder`)** → motion + type pick (§5; the pickers start from the card) → designation locked → wireframe → code (`cinematic-website-builder`). **No code before the moodboard is approved.** AEO counts the same as SEO.
+1a. **Start from Chuma's taste profile, before picking anything (v1.1).** Read `cinematic-website-builder/taste-profile.yaml` and its signatures first, and designate from them:
+   - **Full-screen video hero, 10–15 s** on every site (rule 3a).
+   - **Video-per-section always on** (no opt-out).
+   - **Jumbo custom type**, with **type behind the subject** as his favorite custom-type style.
+   - **Liked motion:** masked headline reveal, soft Lenis, expanding video panels, scroll reveal, depth parallax, jumbo line reveal, jumbo scrub. Prefer these when they fit the section.
+   - **Banned fonts:** Inter, Poppins, Lato, Fraunces, Instrument Serif (unless the client's brand already uses them).
+   - **Regulated calm profile:** home care, law, medical, dental, SaaS, finance, insurance → calm footage and calm type; the layout stays the same.
+   The moodboard's approved picks refine these defaults; they do not replace the hard rules.
 2. **Sector guardrail:** no liquid glass, glass refraction **on type**, 3D goo, melting, inflated, or chrome type on **law, SaaS, medical (incl. dental, med spa, therapy), or home-healthcare** sites. On those, motion stays subtle: reveals, gentle parallax, video-per-section with calm footage. Glass is allowed only as a faint UI panel, and never on headlines.
-3. **Signature 1: video-per-section** is the default for local-business sites. Short loop per section (not necessarily every section). **Only one video plays or loads at a time.** Poster images sit in between. Non-video sections get a still. Section text stays real HTML in the page (search + AI crawlers). Visible pause control. `prefers-reduced-motion` gets the poster still. Page weight is judged on first-screen content.
+3. **Signature 1: video-per-section** is always on for every site (no brief opt-out). Short loop per section (not necessarily every section, except in bespoke mode where every section is video). **Only one video plays or loads at a time.** Poster images sit in between. Non-video sections get a still. Section text stays real HTML in the page (search + AI crawlers). Visible pause control. `prefers-reduced-motion` gets the poster still. Page weight is judged on first-screen content.
 4. **Signature 2: jumbo custom type.** Huge fluid headlines (`clamp()`), tight tracking, real selectable text (never baked into an image or canvas), and **no overflow from a 320px phone to a 2560px monitor**. Test both ends.
+3a. **Hero rule (hard, v1.1 — Chuma, 2026-12-07):** every website, in **every style family and every sector** (regulated included), opens with a **full-screen video hero** (100svh) whose clip is **10–15 s** (lead-demo ~10 s). **Never a static hero; a brief cannot opt out.** The sector changes the **footage** (regulated: slow, real people / hands / homes / office, no fast cuts, scrim for readable text), never the layout. Techniques picked for the hero (headline rise, masked reveal, jumbo word behind subject…) **layer on top of the hero video**; they never replace it. The hero keeps a poster (preloaded for LCP), a visible pause control, reduced-motion / Save-Data → poster, real HTML text over a scrim, and the CTA in the first 390×844 viewport. Never Grok's video model.
+3b. **Build mode** (from the brief, `build_mode:`), recorded at the top of the card:
+   - **standard:** hero 10–15 s video; below it video-per-section with 4–8 s loops on key sections; still footer.
+   - **bespoke** (sites Chuma builds himself for individual clients): hero 10–15 s video; **every section is a video section**; each offering / product category gets its own **10–15 s multi-shot "category hero" clip** cut like a multi-shot UGC commercial (e.g. clothing brand: tees, hoodies, sweat suits, caps, belts → one clip each; identity lock per product); footer = **10–15 s video mixing motion graphics + live-action footage**.
+   - **lead-demo** (automated demos for Google Maps leads with no website): hero **~10 s** full-screen video; middle sections on non-bespoke defaults (short loops where the tier allows, posters otherwise; no per-category UGC clips); footer = **~10 s motion-graphics-only video**. Video models, cheap only: 1) Google Omni (Gemini Omni Flash), 2) MiniMax H3, 3) Happywan, 4) Magi 2; subscription routes first; per-use routes need Chuma's OK before first use; no Seedance.
 5. **Fonts:** a client brand guide wins. Otherwise use fonts from the approved references, minus the banned list. **Banned:** Inter, Poppins, Lato and similar AI defaults (full list in `space-age-typography`; that skill wins any conflict). **Load fonts from one provider only: Fontshare or Bunny Fonts.** **Max three text sizes** per page.
 6. **Motion budget per page:** 1 signature moment (the "wow"), at most 3 supporting techniques per section, at most 1 WebGL canvas live at a time, and no scroll-jacking that fights the user. Everything degrades to a usable static page.
 7. **Reduced motion is mandatory:** every pick lists its `prefers-reduced-motion: reduce` fallback. No exceptions. Flashing stays under 3 per second (WCAG 2.3.1).
@@ -68,7 +76,7 @@ Credit: the core vocabulary (Appendix A) is Viktor Oddy's, quoted word for word.
 
 - **To Muse (`design-reference-moodboard`):** style family + top technique picks → "pull 3 refs per pick from Awwwards / Godly / Codrops / Land-book / Pinterest."
 - **To `space-age-typography`:** type mood, jumbo-type moment, pairing shortlist (Fontshare/Bunny), 3-size scale.
-- **To `cinematic-website-builder`:** the locked Designation Card (§6) becomes the `design-spec` motion + look section. Its verify step must confirm **every picked technique is actually on the page**.
+- **To `cinematic-website-builder`:** this designation is its **G2b** step, right after the G2 moodboard approval. Save the Designation Card (§6) as **`handoff/design-card.md`**; the G3 motion + type pickers start from it, and the locked card becomes the `design-spec` motion + look section. Its verify step must confirm **every picked technique is actually on the page**.
 - **To `gsap-scrolltrigger` / `lenis-smooth-scroll`:** exact technique IDs (e.g. `S2 pinned section`, `R2 split-text stagger`) with trigger/scrub notes.
 - **To Spike Lee / Picasso (`space-age-cinematic-director`):** per-section video/still shot needs for video-per-section (plain-English shot list).
 
@@ -76,15 +84,15 @@ Credit: the core vocabulary (Appendix A) is Viktor Oddy's, quoted word for word.
 
 ## 4. Designator workflow
 
-**Step 0 · Intake (ask only for what's missing):** business + offer · sector · city/market · audience (age, device, mood when they arrive) · primary action (call, book, buy) · vibe words (3) · references they like/dislike · brand guide? · assets (video, photos, product renders) · teardown/blueprint done?
+**Step 0 · Intake (ask only for what's missing):** business + offer · sector · city/market · audience (age, device, mood when they arrive) · primary action (call, book, buy) · vibe words (3) · references they like/dislike · brand guide? · assets (video, photos, product renders) · teardown/blueprint done? · **build mode** (standard / bespoke / lead-demo) · **offerings / product categories** (bespoke: one 10–15 s category clip each). The hero media is fixed (full-screen video, 10–15 s); ask only what the footage shows.
 
 **Step 1 · Sector read.** Look up the sector in Appendix C. Note its **trust level** (high trust = calm), **allowed intensity** (1 = quiet, 5 = show-off), and **banned techniques**.
 
 **Step 2 · Shortlist 3 style families** (Appendix B) that fit the sector intensity + vibe words. One line each in plain English, plus one verified example link. Chuma picks one (or "A with B's color").
 
-**Step 3 · Pick the signature moment.** One per page, usually the hero or the product reveal. Offer 3 options from the library, each with a "you'll see…" line and a See link.
+**Step 3 · Pick the signature moment.** One per page, usually the hero or the product reveal. The hero itself is always the full-screen 10–15 s video (§1.3a), so hero options differ in what plays **over** it (headline rise, jumbo word behind subject, mask reveal…), not in whether it is video. Offer 3 options from the library, each with a "you'll see…" line and a See link.
 
-**Step 4 · Section-by-section picks.** For each section in the blueprint's page structure, pick **1 entrance (Reveals), 0–1 scroll behavior (Scroll), 0–1 interaction (Cursor/Micro)**, and the media type (video / still / 3D / type-only). Respect the motion budget (§1.6).
+**Step 4 · Section-by-section picks.** For each section in the blueprint's page structure, pick **1 entrance (Reveals), 0–1 scroll behavior (Scroll), 0–1 interaction (Cursor/Micro)**, and the media type (video / still / 3D / type-only; the hero is always full-screen video; bespoke: every section is video). Respect the motion budget (§1.6).
 
 **Step 5 · Type + color + texture.** Type mood → pairing shortlist (hand to `space-age-typography`). Palette (60/30/10), light or dark, texture layer (grain, dither, none).
 
@@ -98,6 +106,8 @@ Credit: the core vocabulary (Appendix A) is Viktor Oddy's, quoted word for word.
 - [ ] One signature moment only; ≤3 techniques per section; ≤1 live WebGL canvas
 - [ ] Every pick has a reduced-motion fallback
 - [ ] Video-per-section rules met (one plays at a time, posters, pause, text in HTML)
+- [ ] Hero row = full-screen video, 10–15 s (lead-demo ~10 s); no static / photo / type-only hero option anywhere
+- [ ] Taste profile read first (§1.1a); build mode recorded; bespoke category clip slots + footer clip filled when `build_mode: bespoke`
 - [ ] Jumbo type is real text with a 320→2560px check noted
 - [ ] Fonts: Fontshare or Bunny only, nothing banned, ≤3 sizes
 - [ ] Gate order stated (teardown → moodboard approval → code)
@@ -117,8 +127,8 @@ A · "Product floats and slowly turns as you scroll; giant name sits behind it"
 B · "Full-screen video loop; headline rises line by line"
     Tech: S21 looping hero video + R5 line-by-line headline rise
     See: https://tympanus.net/codrops/tag/typography/
-C · "Calm photo; soft blur-to-sharp fade on the headline"
-    Tech: R4 blur-to-sharp fade
+C · "Full-screen video; giant word sits behind the subject in the footage"
+    Tech: S21 full-screen hero video + K3 jumbo word behind subject
     See: https://gsap.com/showcase/
 ```
 
@@ -136,6 +146,8 @@ Rules:
 # Design Designation — <Client> (<sector>, <city>)  v<n>  status: DRAFT | LOCKED
 Gate check: teardown ✅/❌ · SEO/AEO blueprint ✅/❌ · moodboard approved ✅/❌
 Sector: <name> · trust <high/med/low> · intensity <1–5> · bans: <list>
+Build mode: <standard | bespoke | lead-demo> · taste profile read ✅/❌ (cinematic-website-builder/taste-profile.yaml)
+Save as: handoff/design-card.md (cinematic-website-builder G2b; G3 pickers start from it)
 
 ## Style family
 <name> — <one plain-English sentence>. Why: <tie to audience + teardown finding>.
@@ -146,7 +158,14 @@ Sector: <name> · trust <high/med/low> · intensity <1–5> · bans: <list>
 ## Sections
 | # | Section | Media | Entrance | Scroll | Interaction | Reduced-motion | Plain English |
 |---|---|---|---|---|---|---|---|
-| 1 | Hero | video loop (poster: hero.jpg) | R5 | S2 | C1 on CTA | poster + static text | "…" |
+| 1 | Hero | **full-screen video, 10–15 s** (lead-demo ~10 s; poster: hero-poster.jpg, preloaded) — fixed, never static | R5 over the video | — | — | poster + static text | "Full-screen film behind a headline that rises line by line" |
+| 2 | <offering / product category> (bespoke: one row per category) | bespoke: 10–15 s multi-shot UGC-style category clip (identity lock per product) · else: 4–8 s loop or poster | … | … | … | poster | "…" |
+| … | Footer | standard: still · **bespoke: 10–15 s motion graphics + live footage** · **lead-demo: ~10 s motion-graphics-only** | … | … | … | poster | "…" |
+
+Video slots (clip plan for Spike Lee / Picasso):
+- Hero: full-screen, 10–15 s (lead-demo ~10 s), ≤ ~5 MB, poster preloaded.
+- Category clips (bespoke only): <category 1> 10–15 s · <category 2> 10–15 s · … (UGC-commercial cut, one identity lock per product).
+- Footer clip: bespoke 10–15 s MG + live · lead-demo ~10 s MG-only · standard none.
 
 ## Type
 Mood: <…> · Display: <font> (Fontshare/Bunny) · Text: <font> · 3 sizes: <clamp values>
@@ -208,6 +227,8 @@ Library IDs marked **★V** are Viktor's original 24. The rest are Space Age exp
 
 Intensity 1 = quiet, 5 = show-off. Signature techniques use library IDs.
 
+**All 12 families open with the full-screen 10–15 s video hero (§1.3a).** A family changes the footage, the type and the motion over the video, never the hero layout. Family techniques for the hero layer on the video.
+
 1. **Cinematic Video-Per-Section** (Chuma's signature, intensity 2–4): each section opens on its own short film loop, with calm text over it. Uses S21, T16, R5, R4, K1. Fits: local services, hospitality, trades, home health (calm footage). See: https://www.awwwards.com/websites/animation/
 2. **Editorial Jumbo** (2–3): magazine layout, giant headlines, lots of white space, serif + grotesk. Uses K1, K3, R5, L3, L7. Fits: law, consulting, architecture, real estate, studios. See: https://www.awwwards.com/websites/typography/
 3. **Swiss Precision** (1–2): strict grid, sans-serif, numbers and data, few colors. Uses L3, R1, M3, K9. Fits: SaaS, finance, B2B, credit repair. See: https://tympanus.net/codrops/tag/grid/
@@ -225,23 +246,25 @@ Intensity 1 = quiet, 5 = show-off. Signature techniques use library IDs.
 
 ## Appendix C — Sector matrix
 
-| Sector | Trust | Max intensity | Suggested families | Banned |
-|---|---|---|---|---|
-| Law | high | 2 | 2, 3, 1 | liquid glass/goo/3D type, cursor toys, glitch, brutalism |
-| SaaS / B2B software | high | 3 | 3, 6-light, 2 | liquid glass/goo/3D type, heavy scroll-jacking |
-| Medical / dental / med spa / therapy | high | 2 | 4, 1, 10 | liquid glass/goo/3D type, glitch, flashing, dark-horror shaders |
-| Home healthcare / senior services | very high | 1–2 | 4, 1 | liquid glass/goo/3D type, cursor effects, horizontal scroll, small text, fast motion |
-| Credit repair / finance | high | 2 | 3, 2, 1 | glitch, crypto-noir clichés, fake urgency |
-| Trades (HVAC, plumbing, roofing, landscaping) | med | 3 | 1, 9, 3 | ASCII/dither, brutalism |
-| Restaurants / bars / hospitality | med | 4 | 1, 10, 9 | none beyond the generic list; keep the menu readable |
-| Real estate | med | 3 | 10, 2, 1 | glitch, pixel |
-| Ecommerce / DTC | low–med | 5 | 5, 12, 11 | anything that slows checkout |
-| Fashion / streetwear | low | 5 | 7, 10, 5 | nothing extra; check contrast |
-| Music / artists / events | low | 5 | 6, 7, 8 | nothing extra; watch flashing (WCAG 2.3.1) |
-| Agencies / portfolios | low | 5 | 6, 2, 7 | nothing extra |
-| Fitness / gyms | med | 4 | 1, 7-light, 5 | dither |
-| Auto / detailing | med | 4 | 1, 5, 6 | goo type |
-| Kids / education | med | 3 | 11, 9 | dark noir, glitch |
+**Every sector opens with the full-screen 10–15 s video hero (§1.3a).** Trust sectors change the footage (calm, slow, real people / hands / homes / office, no fast cuts, scrim), not the hero.
+
+| Sector | Trust | Max intensity | Suggested families | Banned | Hero footage |
+|---|---|---|---|---|---|
+| Law | high | 2 | 2, 3, 1 | liquid glass/goo/3D type, cursor toys, glitch, brutalism | calm: office, handshake across a desk, skyline at golden hour; slow |
+| SaaS / B2B software | high | 3 | 3, 6-light, 2 | liquid glass/goo/3D type, heavy scroll-jacking | calm: people using the product in real settings, office; slow |
+| Medical / dental / med spa / therapy | high | 2 | 4, 1, 10 | liquid glass/goo/3D type, glitch, flashing, dark-horror shaders | calm: staff with patients, hands, calm rooms; slow, no fast cuts |
+| Home healthcare / senior services | very high | 1–2 | 4, 1 | liquid glass/goo/3D type, cursor effects, horizontal scroll, small text, fast motion | calm: caregivers with seniors at home, hands, homes; slow, no fast cuts |
+| Credit repair / finance | high | 2 | 3, 2, 1 | glitch, crypto-noir clichés, fake urgency | calm: advisor with client, desk, city; slow |
+| Trades (HVAC, plumbing, roofing, landscaping) | med | 3 | 1, 9, 3 | ASCII/dither, brutalism | brand footage, bolder allowed |
+| Restaurants / bars / hospitality | med | 4 | 1, 10, 9 | none beyond the generic list; keep the menu readable | brand footage, bolder allowed |
+| Real estate | med | 3 | 10, 2, 1 | glitch, pixel | brand footage, bolder allowed |
+| Ecommerce / DTC | low–med | 5 | 5, 12, 11 | anything that slows checkout | brand footage, bolder allowed |
+| Fashion / streetwear | low | 5 | 7, 10, 5 | nothing extra; check contrast | brand footage, bolder allowed |
+| Music / artists / events | low | 5 | 6, 7, 8 | nothing extra; watch flashing (WCAG 2.3.1) | brand footage, bolder allowed |
+| Agencies / portfolios | low | 5 | 6, 2, 7 | nothing extra | brand footage, bolder allowed |
+| Fitness / gyms | med | 4 | 1, 7-light, 5 | dither | brand footage, bolder allowed |
+| Auto / detailing | med | 4 | 1, 5, 6 | goo type | brand footage, bolder allowed |
+| Kids / education | med | 3 | 11, 9 | dark noir, glitch | brand footage, bolder allowed |
 
 Liquid-glass / 3D material type (chrome, gel, fur, inflated, melting, which Chuma loves) is fair game only where the matrix doesn't ban it: DTC, fashion, music, events, agencies, kids, food. It stays real text (CSS/SVG/WebGL text layer), or it's an image with the real text in HTML next to it.
 
@@ -250,6 +273,10 @@ Liquid-glass / 3D material type (chrome, gel, fur, inflated, melting, which Chum
 ## Appendix D — Generic anti-patterns (always avoid)
 
 - The "template look": centered hero + three icon cards + testimonial slider + plain fade-up on everything.
+- **A static hero** (photo, illustration, type-only, gradient) or a hero video under 10 s or over 15 s. The hero is always a full-screen 10–15 s video (§1.3a).
+- Hero techniques that replace the hero video instead of layering on it.
+- A brief "opting out" of the video hero or of video-per-section.
+- Bespoke builds with a still section, a missing category clip, or a still footer; lead-demo footers with live footage; Seedance in lead-demo; Grok's video model in any mode.
 - Same entrance on every element. Vary by role: headline rise, image mask, body fade.
 - Purple-to-blue AI gradients, glassmorphism cards everywhere, emoji icons, stock 3D blobs with no meaning.
 - Banned fonts (Inter, Poppins, Lato and similar), more than one font provider, more than 3 text sizes.
@@ -433,7 +460,7 @@ Entry format: **Looks like** (plain English) · **Tech** (what to call it) · **
 #### S21 · Video-per-section loop (Chuma signature)
 - **Looks like:** every key section has its own short silent film behind or beside the text; only the one you're looking at plays.
 - **Tech:** viewport-gated section video (IntersectionObserver play/pause, poster swap).
-- **Build:** `<video muted playsinline loop preload="none" poster>`. The observer plays the one in view and pauses the rest; the `src` loads when the section is near. Add a pause button. 4–8s loops, ≤2 MB, AV1/H.265 + H.264 fallback.
+- **Build:** `<video muted playsinline loop preload="none" poster>`. The observer plays the one in view and pauses the rest; the `src` loads when the section is near. Add a pause button. Section loops 4–8s, ≤2.5 MB; the **hero** is the full-screen 10–15 s version of this (§1.3a), ≤ ~5 MB; bespoke category / footer clips 10–15 s.
 - **Perf/a11y:** one video active at a time. Reduced motion or Save-Data → posters only. Text stays HTML.
 - **Fits / Avoid:** local businesses of every type (calm footage for trust sectors). This is the default family 1 engine.
 - **See:** https://www.awwwards.com/websites/animation/
@@ -1474,8 +1501,4 @@ Combine as `<layout/pin> + <media> + <entrance> + <interaction> + <transition>`:
 - "giant product name behind a floating sneaker, thumbnail selector repaints the page color, title swap crossfade, game-style button hints" → K3 + D1 + M11 + D20 + T13 + M12 (Viktor's demo, rebuilt)
 - "sticky split-screen: text scrolls, photo column swaps with an inner-zoom reveal" → S12 + R6
 - "stacked sticky service cards, read-along highlight on the mission statement" → S7 + R8
-- "dark shader gradient hero with grain, scramble-text eyebrow, spotlight border cards" → D5 + D3 + R7 + C12 (SaaS-safe tech look)
-- "horizontal filmstrip of projects with velocity skew, follower cursor that says Drag" → S3 + S10 + C6
-
-## Appendix G — Changelog
-- 1.0.0 (2026-12-07): first version. Viktor Oddy's 24 techniques + 123 Space Age expansions (147 total), 12 style families, sector matrix, designator workflow, visual picker, Designation Card.
+- "dark shader gradient hero with grain, scramble-text eyebrow,
