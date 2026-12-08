@@ -4,7 +4,7 @@ This is an index only. Skill folders stay at `skills/<slug>/` so loaders and oth
 
 Same taxonomy as the Google Drive *Space Age Skills* category folders. Skills are listed A–Z inside each category.
 
-Total skills on this branch: **228**.
+Total skills on this branch: **231**.
 
 ## Categories
 
@@ -21,7 +21,7 @@ Total skills on this branch: **228**.
 - [SEO & AEO](#seo-aeo) (2)
 - [Skill Building & Dev Tools](#skill-building-dev-tools) (40)
 - [Trading](#trading) (5)
-- [Websites & Web Builds](#websites-web-builds) (17)
+- [Websites & Web Builds](#websites-web-builds) (20)
 
 ## AI Image & Content Generation
 
@@ -284,6 +284,9 @@ Total skills on this branch: **228**.
 - [one-prompt-website-pack](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/one-prompt-website-pack)
 - [one-prompt-website-pack-2](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/one-prompt-website-pack-2)
 - [page-upgrade](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/page-upgrade)
+- [sa-dropin-sections](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/sa-dropin-sections)
+- [sa-physical-components](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/sa-physical-components)
+- [sa-seamless-shader-loops](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/sa-seamless-shader-loops)
 - [screenshot-to-code](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/screenshot-to-code)
 - [shopify-cinematic-builder](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/shopify-cinematic-builder)
 - [shopify-theme-dev](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/shopify-theme-dev)
