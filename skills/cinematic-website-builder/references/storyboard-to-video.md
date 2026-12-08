@@ -191,7 +191,8 @@ to sell the concept, then generate from a 3A previs board of the same beats.
 
 | Use | Panels | Grid |
 |---|---|---|
-| Hero film 8–12 s | 6–8 | 3×2 / 4×2 |
+| Hero film **10–15 s** (v3.9 hero rule; was 8–12 s) | 6–8 | 3×2 / 4×2 |
+| Bespoke category clip 10–15 s (multi-shot UGC-style, one per offering) | 6–8 | 3×2 / 4×2 |
 | Brand film 15 s | 9–12 | 3×3 / 4×3 |
 | Scroll film (T3) | 8–12 (one per scroll beat) | 4×3 |
 | Fast burst sequence | up to 18 | 3×6 |
@@ -270,7 +271,8 @@ the prompt, in the tool parameters.
 - **Text-safe zone** from `assets.yaml` goes into the MASTER SHOT RULE and every wide panel.
 - **Two aspect ratios:** generate 16:9 and 9:16 as separate runs from the same board (reframe the board
   or add a 9:16 variant), never crop a 16:9 face shot into portrait.
-- **Duration:** T2 hero ≤ 12 s; T3 scroll film total ≤ 150 frames after extraction (asset-pipeline §5).
+- **Duration:** the full-screen hero is **10–15 s** (lead-demo ~10 s); bespoke category and footer clips 10–15 s; standard section loops 4–8 s; T3 scroll film total ≤ 150 frames after extraction (asset-pipeline §5).
+- **Reaching 10–15 s:** if one generation comes back shorter than 10 s (model clip limits), **extend** it (Seedance video extension / Happywan extend) or **stitch** shots with a last-frame → next start-frame hand-off, then check the loop point (end state = opening state). Never ship a hero under 10 s.
 - **Scroll films:** one panel = one scroll beat = one `sticky-narrative` step or a frame range of
   `frame-scrub`; keep one virtual lens (Endless Bedroom "same-lens master shot") for scrubs so the
   scroll never jumps.
