@@ -1,6 +1,6 @@
 ---
 name: cinematic-website-builder
-version: 3.7.0
+version: 3.9.0
 description: >-
   Use this to build cinematic, production-grade websites (one self-contained HTML file, or multi-page
   Astro/Next.js) and to run the Google Maps lead → spec site → pitch pipeline across several agent harnesses at
@@ -14,9 +14,13 @@ description: >-
   references, technique recipes and media shelf plug into G2/G3/G6/G7 (references/motionsites-bridge.md). v3.7: one
   take — seo-aeo-optimizer, Hallmark Floor + sloplint, stop-slop-pro and GSAP/Lenis rules run and self-fix before
   hand-off (references/one-take.md).
+  v3.9: hard rule — every site (regulated sectors included) opens with a full-screen video hero, 10–15 s clip, no static hero,
+  no brief opt-out; build modes standard / bespoke / lead-demo; G2b design designation (frontier-design-designator →
+  handoff/design-card.md); §11b harnesses (Claude decides and orchestrates; Hermes Agent platform base; Kimi K3, DeepSeek V4,
+  GLM 5.3, Gemini Neon in Antigravity, Codex using Sol).
 source: "Burst37/Space-Age-Skills:skills/cinematic-website-builder"
 ---
-# Cinematic Website Builder v3.7.0
+# Cinematic Website Builder v3.9.0
 
 Always on: `ponytail` (smallest complete change) and `caveman` (terse chat; never compress deliverables, copy or warnings).
 

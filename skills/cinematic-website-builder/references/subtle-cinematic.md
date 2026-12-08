@@ -3,6 +3,12 @@
 Applies automatically when `sector` is home care / senior care, law, medical, dental, SaaS, finance or insurance
 (`profile: gentle` in the brief; both pickers switch to their gentle catalogues).
 
+## Hero (v3.9 hard rule)
+- The **full-screen video hero still applies** here: 100svh, clip 10–15 s (lead-demo ~10 s), poster, visible pause,
+  reduced-motion / Save-Data → poster, real HTML headline + CTA over a scrim. Calm changes the **footage**, not the layout:
+  slow, real people / hands / homes / office, no fast cuts, a scrim strong enough for readable text.
+- No liquid glass, goo, chrome or neon in the hero footage or the hero type.
+
 ## Motion
 - **CSS first**: `data-nreveal="gentle"`, `data-nzoom`, `data-jumbo="scrub-gentle"`, `data-parallax="gentle"`.
 - **GSAP only for the one signature moment** (e.g. the hero headline line-reveal, or gentle `expand-panels`).

@@ -19,7 +19,12 @@ Site DNA (locked) → media slots → assets.yaml manifest → anchor frame → 
 | T4 Interactive 3D | WebGL (route to `sa-scroll-cinematics` / `sa-figma-framer-spline`) | flagship only | device-gated, poster fallback |
 
 Downgrade path when a budget or device class fails: **T4 → T3 → T2 → T1 → T0.** Downgrade the
-technique before downgrading usability. No conversion path may depend on media playback.
+technique before downgrading usability.
+
+**v3.9 hero rule:** the tiers describe how rich the motion is, not whether the hero is video. Every site's
+hero is a **full-screen video, 10–15 s** (lead-demo ~10 s), so **T0 "static hero" and "still" heroes are no longer
+allowed**. Hero clip cap: 1080p max, H.264 MP4 + WebM, **≤ ~5 MB** for 10–15 s (section loops keep ≤ 2.5 MB).
+The first-load budget counts the **hero poster + hero video**. No conversion path may depend on media playback.
 
 ## 2. Manifest (`assets.yaml`) — fill before generating
 
@@ -79,6 +84,20 @@ Routing rules (unchanged, model-independent):
 Cinematography comes from **`space-age-cinematic-director`** (v4.1, in this repo as
 `skills/space-age-cinematic-director-v3/`; the single-file edition is `references/consolidated-v4.1.md` there).
 Load it at G6. Its rules win over anything older in this skill, in particular:
+
+**Build-mode routing (v3.9):**
+- `bespoke` and `standard`: Seedance 2.5/2.0 (Dreamina), Kling 4.0 or MiniMax H3 (or the current candidate for that role in `model-roster.md`).
+- `lead-demo` (automated demos for Google Maps leads with no website): cheap models only, since the footage is calm —
+  **1) Google Omni** (Gemini Omni Flash, via Chuma's Gemini subscription), **2) MiniMax H3** (via his Hailuo creator plan),
+  **3) Happywan**, **4) Magi 2**. Subscription routes first; **per-use routes (Happywan, Magi 2) need Chuma's OK before
+  first use.** **No Seedance** in lead-demo.
+- Never Grok's video model in any mode.
+
+Low-cost models for lead-demo (web check 2026-12-07; prices change, confirm on the platform, none recorded here):
+- **Happywan** (Alibaba, HappyWan series): all-in-one text / image / reference-to-video, editing and extension, up to
+  45 s, 480P–1080P; access via Alibaba Cloud Model Studio API (`happywan`, `happywan-prime`) or fal. Has video extension.
+- **Magi 2** (Sand AI, MAGI-2): video + synced audio, 4–30 s, 1080p; access via Sand AI API (`api.sand.ai`, model
+  `magi-2`; direct top-ups were paused in late Nov 2026), Higgsfield (web app / API) or VidMuse (Sand AI's partner).
 
 - **Intent before gear** (its §2). Pick the camera move, lens and light because of what the viewer must feel and
   read, not because it sounds cinematic.

@@ -72,7 +72,10 @@ pre-fill answers and only ask what's missing or unconfirmed — the intake is sh
 ### Section G — Content and structure
 28. ● Pages or sections you need (home, services, menu, gallery, pricing, about, FAQ, contact, booking…).
 29. Do you have copy, or should it be written? Tone: formal · warm · bold · playful · technical.
-30. Hero media: photo, looping video, product render, illustration, AI-generated scene, or type-only?
+30. Hero media: **fixed — a full-screen video hero, 10–15 seconds** (Chuma's rule; no static hero, no opt-out). Only ask:
+    *what should the footage show?* (the place, people, products, mood; regulated sectors: calm, slow, real people/hands/homes/office).
+30b. Build mode: **bespoke** (Chuma builds it himself for this client) · **lead-demo** (automated demo for a Google Maps lead with no website) · **standard**.
+30c. Offerings / product categories, one by one (e.g. tees, hoodies, sweat suits, caps, belts). *Bespoke: each category gets its own 10–15 s multi-shot UGC-style clip; ask for product photos to lock identity. Lead-demo: listed as page sections only.*
 31. Should we generate custom imagery/video (Higgsfield / OpenArt)? Any people, products or locations that must appear? *(upload anchors)*
 32. Integrations: booking tool, shop, forms/CRM, chat/voice agent, analytics, newsletter.
 

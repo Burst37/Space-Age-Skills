@@ -6,7 +6,10 @@ city: "{{City, ST}}"
 tier: "{{factory | enhanced | cinematic | flagship}}"
 mode: review                  # review = Chuma approves each picker screen · auto = pickers decide and log why
 profile: "{{gentle | bold}}"  # gentle = subtle-cinematic (regulated sectors), set automatically from sector
-signature_style: video-per-section   # from taste-profile.yaml; set none to opt out
+signature_style: video-per-section   # from taste-profile.yaml; always on, no opt-out (v3.9)
+build_mode: standard          # standard | bespoke | lead-demo (taste-profile.yaml → build_modes)
+hero: fullscreen-video        # v3.9 hard rule: 10–15 s clip (lead-demo ~10 s); never static, no opt-out
+categories: []                # offerings / product categories (bespoke: one 10–15 s category clip each)
 custom_type: behind-subject          # style id from custom-typography.md (regulated: behind-subject | mixed)
 confirmed: false              # G0
 moodboard_approved: false     # G2 hard stop

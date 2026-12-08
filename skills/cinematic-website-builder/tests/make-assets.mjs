@@ -42,6 +42,19 @@ for (const [name, color] of clips) {
 }
 console.log('video placeholders in', vdir);
 
+/* v3.9 hero rule fixtures (tests/fixtures/hero): 12 s and 2 s hero clips + poster, regenerated so no binaries are committed. */
+{
+  const hdir = join(dirname(dir), 'fixtures', 'hero');
+  if (!ff) { if (!existsSync(join(hdir, 'hero-12s.mp4'))) console.warn('ffmpeg missing: hero fixtures absent'); }
+  else {
+    for (const [name, d] of [['hero-12s', 12], ['hero-2s', 2]]) {
+      execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'lavfi', '-i', `color=c=0x22313f:s=640x360:d=${d}:r=12,drawbox=x='mod(t*120,640)':y=0:w=40:h=360:color=white@0.25:t=fill`, '-c:v', 'libx264', '-pix_fmt', 'yuv420p', '-crf', '36', '-movflags', '+faststart', '-an', join(hdir, `${name}.mp4`)]);
+    }
+    execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', join(hdir, 'hero-12s.mp4'), '-frames:v', '1', '-q:v', '6', join(hdir, 'hero-poster.jpg')]);
+    console.log('hero fixtures in', hdir);
+  }
+}
+
 /* v3.5: fixtures the export could not carry as binaries, regenerated here so tests/run-all.sh is self-contained. */
 writeFileSync(join(dir, 'subject-cutout.svg'),
 `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="700" viewBox="0 0 600 700"><ellipse cx="300" cy="230" rx="110" ry="130" fill="hsl(25 45% 62%)"/><path d="M80 700c0-190 100-290 220-290s220 100 220 290z" fill="hsl(200 30% 28%)"/></svg>`);

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<!-- Smooth scroll: native by default. data-cwb-smooth="soft" (Chuma's taste default: soft Lenis, lerp 0.14) is allowed;
+     it never runs on touch or reduced motion. Other Lenis settings need a documented reason. -->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hero rule test fixture</title>
+  <meta name="description" content="Hero rule test fixture: full-screen video hero, 10 to 15 seconds, poster preloaded for LCP.">
+  <link rel="canonical" href="Placeholder">
+  <meta name="theme-color" content="#0f1117">
+  <meta name="color-scheme" content="dark light">
+
+  <!-- Open Graph / social (1200×630 image, re-hosted — never a presigned URL) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Placeholder">
+  <meta property="og:description" content="Placeholder">
+  <meta property="og:url" content="Placeholder">
+  <meta property="og:image" content="Placeholder">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png"><!-- 180×180 PNG; launch-check + verify require the favicon set -->
+
+  <!-- Fonts: one provider, ≤ 2 families, ≤ 4 files. Fontshare/Bunny are drop-in; self-host for Premium. -->
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+  <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap">
+
+  <!-- LCP: preload ONLY the first-viewport hero media, with real dimensions on the element -->
+  <link rel="preload" as="image" href="hero-poster.jpg" type="image/jpeg" fetchpriority="high">
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
+  <!-- Fail-open motion gate: pre-reveal CSS applies only while html.cwb-js is present. -->
+  <script>
+    (function (d) {
+      d.classList.add('cwb-js');
+      setTimeout(function () { if (!d.classList.contains('cwb-booted')) d.classList.remove('cwb-js'); }, 3000);
+    })(document.documentElement);
+  </script>
+
+  <style data-cwb-runtime>
+/* ==========================================================================
+   CWB BASE v3 — tokens + base layer. Inline once, before module CSS.
+   Replace every token value with the locked Handoff Package / Brand Token
+   Package values. Modules read ONLY these tokens — never hard-coded hex.
+   ========================================================================== */
+:root {
+  /* Color — OKLCH so mixes and ramps stay perceptually even */
+  --c-bg:        oklch(0.14 0.01 260);
+  --c-bg-2:      oklch(0.18 0.012 260);
+  --c-surface:   oklch(0.22 0.014 260);
+  --c-line:      oklch(1 0 0 / 0.09);
+  --c-fg:        oklch(0.97 0.005 260);
+  --c-fg-muted:  oklch(0.74 0.015 260);  /* ≥4.5:1 on --c-bg */
+  --c-fg-dim:    oklch(0.32 0.01 260);   /* decorative only — never body text */
+  --c-accent:    oklch(0.72 0.19 45);
+  --c-accent-2:  oklch(0.8 0.15 85);
+  --c-accent-3:  oklch(0.62 0.22 20);
+  --c-on-accent: oklch(0.16 0.02 45);
+
+  /* Type — set from ui-ux-designer tokens. No banned faces (see SKILL.md). */
+  --f-display: "Clash Display", "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --f-body:    "Satoshi", ui-sans-serif, system-ui, sans-serif;
+  --f-mono:    "JetBrains Mono", ui-monospace, monospace;
+  --t-hero:  clamp(3rem, 1.2rem + 8.4vw, 10rem);
+  --t-h2:    clamp(2rem, 1.1rem + 3.6vw, 4.5rem);
+  --t-h3:    clamp(1.25rem, 1rem + 1vw, 1.75rem);
+  --t-body:  clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --t-small: 0.8125rem;
+  --track-display: -0.035em;
+
+  /* Motion — four durations, four curves. A fifth means the component is wrong. */
+  --d-micro: 160ms;  --d-ui: 320ms;  --d-reveal: 800ms;  --d-scene: 1400ms;
+  --e-out:    cubic-bezier(0.22, 1, 0.36, 1);      /* expo-ish out: reveals */
+  --e-in-out: cubic-bezier(0.65, 0, 0.35, 1);      /* scene changes */
+  --e-in:     cubic-bezier(0.5, 0, 0.75, 0);       /* exits */
+  --e-spring: linear(0, 0.36 8%, 0.82 18%, 1.03 27%, 1.08 34%, 1.03 44%, 0.99 55%, 1);
+
+  /* Jumbo display (Chuma's signature default; gentle form in trust sectors) */
+  --t-jumbo:       clamp(4rem, 1rem + 14vw, 18rem);
+  --t-jumbo-bleed: 19vw;            /* edge-to-edge words; always fitted (cqi / jumbo-fit) */
+  --track-jumbo:   -0.05em;         /* -0.04 … -0.06em */
+  --lh-jumbo:      0.9;             /* 0.85 … 0.95 */
+
+  /* Space — Utopia-style fluid scale (320 → 1440px), steps tied to the body size */
+  --space-3xs: clamp(0.25rem, 0.23rem + 0.11vw, 0.3125rem);
+  --space-2xs: clamp(0.5rem, 0.48rem + 0.11vw, 0.5625rem);
+  --space-xs:  clamp(0.75rem, 0.71rem + 0.18vw, 0.875rem);
+  --space-s:   clamp(1rem, 0.96rem + 0.22vw, 1.125rem);
+  --space-m:   clamp(1.5rem, 1.43rem + 0.33vw, 1.6875rem);
+  --space-l:   clamp(2rem, 1.91rem + 0.45vw, 2.25rem);
+  --space-xl:  clamp(3rem, 2.87rem + 0.67vw, 3.375rem);
+  --space-2xl: clamp(4rem, 3.82rem + 0.89vw, 4.5rem);
+  --space-3xl: clamp(6rem, 5.73rem + 1.34vw, 6.75rem);
+  --space-4xl: clamp(8rem, 7.64rem + 1.79vw, 9rem);
+  /* one-up pairs: grow faster between phone and desktop */
+  --space-s-l:   clamp(1rem, 0.64rem + 1.79vw, 2.25rem);
+  --space-m-xl:  clamp(1.5rem, 0.96rem + 2.68vw, 3.375rem);
+  --space-l-2xl: clamp(2rem, 1.29rem + 3.57vw, 4.5rem);
+  /* Rhythm: gaps BETWEEN sections > gaps WITHIN them (proximity grouping) */
+  --section-y-gentle:    clamp(4rem, 2.6rem + 7vw, 9rem);
+  --section-y-standard:  clamp(5rem, 2.9rem + 10.5vw, 11rem);
+  --section-y-cinematic: clamp(6rem, 12vw, 12rem);
+  --section-y: var(--section-y-standard);
+  --section: var(--section-y);      /* v3.2 alias */
+  --stack: var(--space-m);          /* default gap inside a group */
+  /* Container */
+  --gutter: clamp(1rem, 0.43rem + 2.86vw, 4rem);   /* never < 16px */
+  --max-content: 1520px;            /* reading/layout width (1440–1600) */
+  --max-page: 2400px;               /* full-bleed cap; nothing grows past it */
+  --max: var(--max-content);        /* v3.2 alias */
+  --measure: 66ch;
+  /* Shape */
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+/* NOTE: no `scroll-behavior: smooth` — it fights ScrollTrigger pins and Lenis. */
+body {
+  margin: 0; background: var(--c-bg); color: var(--c-fg);
+  font: 400 var(--t-body)/1.6 var(--f-body);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+img, video, canvas, svg { display: block; max-width: 100%; }
+img, video { height: auto; }
+h1, h2, h3 { font-family: var(--f-display); letter-spacing: var(--track-display); line-height: 1.02; margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; border-radius: 4px; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip-link { position: absolute; left: 1rem; top: -4rem; z-index: 10000; padding: .75rem 1rem; background: var(--c-fg); color: var(--c-bg); border-radius: var(--radius-sm); }
+.skip-link:focus { top: 1rem; }
+.wrap { width: min(100% - 2 * var(--gutter), var(--max-content)); margin-inline: auto; }
+.wrap--page { width: min(100%, var(--max-page)); margin-inline: auto; }
+.section { padding-block: var(--section-y); }
+.section--gentle { --section-y: var(--section-y-gentle); }
+.section--cinematic { --section-y: var(--section-y-cinematic); }
+.stack > * + * { margin-top: var(--stack); }
+.measure { max-width: var(--measure); }
+/* Jumbo display — real HTML text, fitted, balanced. Wrap in .jumbo-box (container) to size by cqi. */
+.jumbo-box { container-type: inline-size; max-width: var(--max-page); margin-inline: auto; }
+.t-jumbo { font-family: var(--f-display); font-size: var(--t-jumbo); line-height: var(--lh-jumbo); letter-spacing: var(--track-jumbo); text-wrap: balance; margin: 0; overflow-wrap: normal; }
+.jumbo-box > .t-jumbo { font-size: min(var(--t-jumbo), var(--jumbo-cqi, 18cqi)); }
+/* Bleed words: set --jumbo-chars (letters in the word) so CSS alone fits it before any JS runs;
+   --jumbo-advance ≈ average glyph width in em (0.5 condensed … 0.7 wide; measured by type-specimens.mjs). */
+.t-jumbo--bleed { --jumbo-fitcalc: calc(94vw / (var(--jumbo-chars, 6) * var(--jumbo-advance, 0.62))); font-size: min(var(--t-jumbo-bleed), var(--jumbo-cqi, var(--jumbo-fitcalc))); white-space: nowrap; text-align: center; }
+.jumbo-box > .t-jumbo--bleed { --jumbo-fitcalc: calc(96cqi / (var(--jumbo-chars, 6) * var(--jumbo-advance, 0.62))); font-size: var(--jumbo-cqi, var(--jumbo-fitcalc)); }
+.t-jumbo em, .t-jumbo i { font-style: italic; font-weight: 300; }
+.t-jumbo--outline { color: transparent; -webkit-text-stroke: max(1px, 0.012em) var(--c-fg); paint-order: stroke fill; } /* decorative echo rows only — the readable line stays solid */
+.eyebrow { font: 500 var(--t-small)/1 var(--f-mono); letter-spacing: .18em; text-transform: uppercase; color: var(--c-fg-muted); }
+.btn {
+  display: inline-flex; align-items: center; gap: .6em; padding: 1em 1.6em;
+  border-radius: 999px; border: 0; cursor: pointer; text-decoration: none; font-weight: 600;
+  background: var(--c-accent); color: var(--c-on-accent);
+  transition: transform var(--d-micro) var(--e-out), box-shadow var(--d-ui) var(--e-out);
+}
+.btn:active { transform: scale(0.97); }
+.btn--ghost { background: transparent; color: var(--c-fg); box-shadow: inset 0 0 0 1px var(--c-line); }
+section[id] { scroll-margin-top: 6rem; }
+/* First section clears the fixed island nav */
+.hero { padding-top: max(var(--section), 7.5rem); }
+.below-fold { content-visibility: auto; contain-intrinsic-size: auto 900px; }
+
+/* ---------- Generic pre-reveal (fail-open) ----------
+   [data-reveal] is hidden only when JS is live AND motion is allowed.
+   Prefer module 33 (native view() reveal) — zero JS. */
+@media (prefers-reduced-motion: no-preference) {
+  .cwb-js [data-reveal] { opacity: 0; transform: translateY(28px); }
+}
+
+/* ---------- Accessibility parallel designs ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; animation-iteration-count: 1 !important; transition-duration: 1ms !important; scroll-behavior: auto !important; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root { --c-line: oklch(1 0 0 / 0.2); }
+}
+@media (prefers-contrast: more) {
+  :root { --c-fg-muted: var(--c-fg); --c-line: oklch(1 0 0 / 0.4); }
+}
+
+/* @module island-nav */
+.island { z-index: 1000; display: flex; justify-content: center; padding: 1rem var(--gutter); }
+.cwb-js .island { position: fixed; top: 0; left: 0; right: 0; pointer-events: none; }
+.island__bar {
+  pointer-events: auto; display: flex; align-items: center; gap: 1rem; padding: .5rem .5rem .5rem 1.25rem;
+  border-radius: 999px; background: color-mix(in oklch, var(--c-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: inset 0 0 0 1px var(--c-line), 0 12px 40px -12px oklch(0 0 0 / .5);
+}
+.island__logo { font: 700 1rem/1 var(--f-display); text-decoration: none; letter-spacing: -.01em; }
+.island__menu { display: grid; grid-template-columns: 1fr; grid-template-rows: 1fr; transition: grid-template-columns var(--d-reveal) var(--e-out), grid-template-rows var(--d-reveal) var(--e-out); }
+.island__menu-inner { overflow: hidden; min-width: 0; min-height: 0; display: flex; align-items: center; gap: 1.25rem; white-space: nowrap; }
+.island__menu-inner ul { display: flex; gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.island__menu-inner a:not(.btn) { text-decoration: none; color: var(--c-fg-muted); } .island__menu-inner a:hover { color: var(--c-fg); }
+.island__toggle { background: none; border: 0; padding: .6rem .9rem; border-radius: 999px; cursor: pointer; font-weight: 600; }
+@media (min-width: 900px) { .island[data-open="false"] .island__menu { grid-template-columns: 0fr; } }
+@media (max-width: 899.98px) {
+  .island__bar { flex-wrap: wrap; row-gap: 0; border-radius: 24px; width: 100%; justify-content: space-between; }
+  .island__menu { flex-basis: 100%; order: 3; } /* logo + toggle share row one */
+  .island__menu-inner, .island__menu-inner ul { flex-direction: column; align-items: flex-start; }
+  /* padding on the grid item would stop the 0fr collapse — use child margins instead */
+  .island__menu-inner > :first-child { margin-top: .75rem; } .island__menu-inner > :last-child { margin-bottom: 1rem; }
+  .island[data-open="false"] .island__menu { grid-template-rows: 0fr; }
+}
+/* @end island-nav */
+/* @module video-chapters */
+/* Video-per-section. Poster is the video poster attribute (an image fallback for no-JS crawlers
+   is optional). Media boxes reserve space via width/height or aspect-ratio. */
+[data-vchapter] { position: relative; isolation: isolate; overflow: hidden; }
+[data-vchapter] .vchap__media { position: absolute; inset: 0; z-index: -2; }
+[data-vchapter] .vchap__media video,
+[data-vchapter] .vchap__media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+[data-vchapter] .vchap__scrim { position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(to top, color-mix(in oklch, var(--c-bg) 82%, transparent) 0%, color-mix(in oklch, var(--c-bg) 30%, transparent) 55%, transparent 85%); }
+.vchap__toggle { position: fixed; right: var(--gutter); bottom: var(--gutter); z-index: 900; min-height: 44px; padding: .55rem 1rem; border-radius: 999px; border: 0; cursor: pointer;
+  display: inline-flex; align-items: center; gap: .5rem; font: 600 var(--t-small)/1 var(--f-body);
+  background: color-mix(in oklch, var(--c-bg) 88%, transparent); color: var(--c-fg); box-shadow: inset 0 0 0 1px var(--c-line); }
+.vchap__toggle:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .vchap__toggle { display: none; } }
+html:not(.cwb-ready) .vchap__toggle { display: none; } /* no runtime = no videos to pause */
+/* @end video-chapters */
+/* @module video-hero */
+.vhero { position: relative; isolation: isolate; min-height: 100svh; display: grid; align-content: end; overflow: hidden; padding-block: max(var(--section), 7.5rem) clamp(2.5rem, 6vw, 5rem); }
+.vhero__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
+.vhero__scrim { position: absolute; inset: 0; z-index: -1; background: linear-gradient(to top, color-mix(in oklch, var(--c-bg) 88%, transparent) 0%, color-mix(in oklch, var(--c-bg) 35%, transparent) 45%, transparent 75%); }
+.vhero h1 { font-size: var(--t-hero); max-width: 14ch; }
+.vhero__lede { max-width: 46ch; margin: 1.25rem 0 2rem; color: var(--c-fg-muted); font-size: var(--t-h3); line-height: 1.4; }
+.vhero__ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
+.vhero__toggle { position: absolute; right: var(--gutter); bottom: var(--gutter); width: 44px; height: 44px; border-radius: 50%; border: 0; cursor: pointer; display: grid; place-items: center;
+  background: color-mix(in oklch, var(--c-bg) 60%, transparent); color: var(--c-fg); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px var(--c-line); }
+.vhero__toggle::before { content: ""; width: 12px; height: 14px; border-inline: 4px solid currentColor; }
+.vhero.is-paused .vhero__toggle::before { width: 0; height: 0; border-inline: 0; border-block: 8px solid transparent; border-left: 13px solid currentColor; margin-left: 4px; }
+/* @end video-hero */
+/* @module line-reveal */
+@media (prefers-reduced-motion: no-preference) {
+  .cwb-js [data-cwb~="line-reveal"] { visibility: hidden; }
+}
+/* @end line-reveal */
+</style>
+
+  <!-- Structured data: LocalBusiness (+ vertical subtype) and Service from the
+       seo-aeo-optimizer §6 templates / sa-local-seo-geo. Must match visible NAP
+       and sit in this initial HTML — never injected only after JS. Must validate. -->
+  <script type="application/ld+json">
+  { "@context": "https://schema.org", "@type": "Placeholder", "name": "Placeholder", "url": "Placeholder", "@id": "Placeholder#business" }
+  </script>
+</head>
+<body data-cwb="reveal">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="island" data-cwb="island-nav">
+    <nav class="island__bar" aria-label="Primary">
+      <a class="island__logo" href="/">Placeholder</a>
+      <div class="island__menu" id="island-menu">
+        <div class="island__menu-inner">
+          <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#work">Work</a></li>
+            <li><a href="#proof">Reviews</a></li>
+          </ul>
+          <a class="btn" href="#contact">Placeholder</a>
+        </div>
+      </div>
+      <button class="island__toggle" aria-expanded="true" aria-controls="island-menu">Menu</button>
+    </nav>
+  </header>
+
+  <!-- video-chapters wrapper: hero, section and footer videos share one "one video at a time" group and one pause control -->
+  <div data-cwb="video-chapters video-hero"><!-- video-hero listed only for its 100svh + scrim CSS; it has no .vhero toggle here, so video-chapters is the one controller -->
+  <main id="main">
+    <!-- HERO (v3.5 hard rule): FULL-SCREEN VIDEO HERO, clip 10–15 s (lead-demo ~10 s). Never a static hero, no brief opt-out.
+         Uses the video-hero (37) look: 100svh, scrim; controlled by video-chapters (41). Poster = LCP (preloaded above). Headline + CTA are real HTML over the scrim;
+         CTA visible in the first 390×844 viewport. Regulated sectors: same layout, calm footage. Hero clip ≤ ~5 MB, 1080p max, MP4 + WebM. -->
+    <section class="hero vhero" style="min-height:50svh" data-vchapter data-hero aria-labelledby="hero-title">
+      <!-- Hero is first-viewport media, not lazy: preload="metadata" so it starts promptly; poster = LCP until it plays -->
+      <video class="vhero__video" muted loop playsinline preload="metadata" poster="hero-poster.jpg" data-src="hero-12s.mp4" width="1920" height="1080" aria-hidden="true"></video>
+      <div class="vhero__scrim" aria-hidden="true"></div>
+      <div class="wrap">
+        <p class="eyebrow">Placeholder</p>
+        <h1 id="hero-title" data-cwb="line-reveal" data-trigger="load">Placeholder</h1>
+        <p class="vhero__lede" data-reveal>Placeholder</p>
+        <div class="vhero__ctas"><a class="btn" href="#contact" data-cwb="magnetic">Placeholder</a></div>
+      </div>
+    </section>
+
+    <!-- Compose sections from references/modules.md. Budget: see the playbook §4.
+         All copy, headings and JSON-LD must exist in this HTML (seo-aeo-gate.md).
+         Animations enhance; they never hide text. No text only in canvas/WebGL.
+         Service pages: question-shaped H2s with a 40–60 word answer in the first
+         1–2 sentences. Every <video> needs a poster; lazy-load non-LCP media. -->
+    <!--
+    <section class="section" id="services" aria-labelledby="svc-title">
+      <div class="wrap">
+        <h2 id="svc-title">Placeholder cost in Placeholder?}}</h2>
+        <p>Placeholder</p>
+      </div>
+    </section>
+    -->
+  </main>
+
+  <!-- FOOTER: standard = still. bespoke = 10–15 s motion graphics + live footage; lead-demo = ~10 s motion-graphics-only.
+       Video footer: keep data-vchapter + lazy data-src so it joins the one-at-a-time group. -->
+  <footer class="section" data-footer>
+    <div class="wrap"><!-- NAP must match GBP exactly (seo-aeo-gate.md / sa-local-seo-geo) --></div>
+  </footer>
+  </div>
+  <button class="vchap__toggle" type="button" data-vchap-toggle aria-pressed="false"><span data-vchap-label>Pause motion</span></button>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/ScrollTrigger.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.15.0/SplitText.min.js" defer></script>
+<script>
+/* ==========================================================================
+   CWB RUNTIME v3 — Cinematic Website Builder kernel
+   Inline this ONCE, after the GSAP <script> tags and before the module blocks.
+
+   What it guarantees (every v2 systemic bug maps to one of these):
+   - Module isolation: every module runs in its own closure + gsap.matchMedia
+     context. No top-level `const track` collisions between modules.
+   - Fail-open content: hidden "pre-reveal" states only apply under
+     html.cwb-js AND prefers-reduced-motion: no-preference. The <head>
+     snippet adds cwb-js; if GSAP/CDN fails, boot throws, or boot hasn't
+     finished within the watchdog window, cwb-js is removed and the page
+     renders fully visible.
+   - Environment gating: reduced motion, fine pointer, viewport, save-data and
+     low-power are resolved once and re-evaluated live via matchMedia.
+   - Lifecycle: listeners registered through api.on() and loops through
+     api.loop() are torn down automatically on context revert (breakpoint
+     change, reduced-motion toggle) and paused while offscreen / tab hidden.
+   - Layout truth: ScrollTrigger.refresh() after fonts + window load, so
+     trigger positions never drift from late-loading type or media.
+   ========================================================================== */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  var registry = {};
+  var CWB = (window.CWB = { version: '3.3.0', registry: registry, instances: [] });
+
+  var Q = {
+    motion: '(prefers-reduced-motion: no-preference)',
+    reduce: '(prefers-reduced-motion: reduce)',
+    fine: '(hover: hover) and (pointer: fine)',
+    desktop: '(min-width: 900px)',
+    mobile: '(max-width: 899.98px)'
+  };
+  CWB.queries = Q;
+
+  function mq(q) { return window.matchMedia(q).matches; }
+  var conn = navigator.connection || {};
+  CWB.env = {
+    get reducedMotion() { return mq(Q.reduce); },
+    get finePointer() { return mq(Q.fine); },
+    get desktop() { return mq(Q.desktop); },
+    saveData: !!conn.saveData,
+    lowPower: (navigator.deviceMemory && navigator.deviceMemory < 4) ||
+              (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || false
+  };
+
+  /* define(name, { plugins:[], init(el, api) -> cleanup? })
+     init runs inside gsap.matchMedia; api.cond holds the live conditions. */
+  CWB.define = function (name, def) { registry[name] = def; };
+
+  function makeApi(el, conditions) {
+    var disposers = [];
+    var api = {
+      el: el,
+      cond: conditions,
+      env: CWB.env,
+      $: function (s) { return el.querySelector(s); },
+      $$: function (s) { return Array.prototype.slice.call(el.querySelectorAll(s)); },
+      data: function (k, fallback) {
+        var v = el.getAttribute('data-' + k);
+        if (v === null || v === '') return fallback;
+        var n = Number(v);
+        return isNaN(n) ? v : n;
+      },
+      /* Passive by default; pass `false` (or an options object) when the
+         handler must call preventDefault(). */
+      on: function (target, type, fn, opts) {
+        var o = opts === undefined ? { passive: true } : opts;
+        target.addEventListener(type, fn, o);
+        disposers.push(function () { target.removeEventListener(type, fn, o); });
+      },
+      /* rAF loop via gsap.ticker that only runs while `watch` is on screen. */
+      loop: function (fn, watch) {
+        var running = false;
+        function start() { if (!running) { running = true; gsap.ticker.add(fn); } }
+        function stop() { if (running) { running = false; gsap.ticker.remove(fn); } }
+        var io = new IntersectionObserver(function (entries) {
+          entries[0].isIntersecting ? start() : stop();
+        }, { rootMargin: '10% 0px' });
+        io.observe(watch || el);
+        disposers.push(function () { io.disconnect(); stop(); });
+        return { start: start, stop: stop };
+      },
+      onDispose: function (fn) { disposers.push(fn); },
+      _dispose: function () { while (disposers.length) { try { disposers.pop()(); } catch (e) {} } }
+    };
+    return api;
+  }
+
+  function boot() {
+    if (!window.gsap) throw new Error('CWB: GSAP not loaded');
+    var plugins = ['ScrollTrigger', 'SplitText', 'ScrambleTextPlugin', 'DrawSVGPlugin',
+      'Flip', 'Observer', 'Draggable', 'InertiaPlugin', 'CustomEase']
+      .map(function (p) { return window[p]; }).filter(Boolean);
+    gsap.registerPlugin.apply(gsap, plugins);
+    if (window.ScrollTrigger) ScrollTrigger.config({ ignoreMobileResize: true });
+
+    root.classList.add('cwb-ready');
+    initSmoothScroll();
+
+    mount(document);
+
+    function refresh() { if (window.ScrollTrigger) ScrollTrigger.refresh(); }
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
+    if (document.readyState === 'complete') refresh(); else window.addEventListener('load', refresh, { once: true });
+    root.classList.add('cwb-booted');
+    document.dispatchEvent(new CustomEvent('cwb:ready'));
+  }
+
+  /* mount(scope): boot every [data-cwb] inside scope that is not booted yet.
+     unmount(scope): revert those instances (listeners, loops, tweens, triggers).
+     Multi-page apps (Next.js App Router, Astro view transitions) call
+     CWB.unmount(container) before a client-side route swap and CWB.mount(container)
+     after it; static pages never need to. Each booted element gets
+     data-cwb-live="<names>" so verify.mjs can prove the planned modules ran. */
+  function mount(scope) {
+    var nodes = (scope || document).querySelectorAll('[data-cwb]');
+    if (scope && scope.nodeType === 1 && scope.hasAttribute('data-cwb')) nodes = [scope].concat(Array.prototype.slice.call(nodes));
+    Array.prototype.forEach.call(nodes, function (el) {
+      if (el.__cwbMounted) return;
+      el.__cwbMounted = true;
+      var live = [];
+      el.getAttribute('data-cwb').split(/\s+/).forEach(function (name) {
+        if (!name) return;
+        var def = registry[name];
+        if (!def) { console.warn('CWB: unknown module "' + name + '"'); return; }
+        var mm = gsap.matchMedia();
+        mm.add({ motion: Q.motion, reduce: Q.reduce, fine: Q.fine, desktop: Q.desktop, mobile: Q.mobile },
+          function (ctx) {
+            var api = makeApi(el, ctx.conditions);
+            var cleanup;
+            try { cleanup = def.init(el, api); }
+            catch (err) { console.error('CWB module "' + name + '" failed:', err); el.classList.add('cwb-failed'); }
+            return function () { api._dispose(); if (typeof cleanup === 'function') cleanup(); };
+          }, el);
+        CWB.instances.push({ name: name, el: el, mm: mm });
+        live.push(name);
+      });
+      el.setAttribute('data-cwb-live', live.join(' '));
+    });
+    if (window.ScrollTrigger && scope && scope !== document) ScrollTrigger.refresh();
+  }
+  function unmount(scope) {
+    CWB.instances = CWB.instances.filter(function (inst) {
+      var inside = !scope || scope === document || scope === inst.el || (scope.contains && scope.contains(inst.el));
+      if (!inside) return true;
+      try { inst.mm.revert(); } catch (e) {}
+      inst.el.__cwbMounted = false;
+      inst.el.removeAttribute('data-cwb-live');
+      return false;
+    });
+  }
+  CWB.mount = function (scope) { if (root.classList.contains('cwb-booted')) mount(scope); };
+  CWB.unmount = unmount;
+
+  /* Smooth scroll is OPT-IN (<html data-cwb-smooth>) and never instantiated
+     for reduced motion or coarse pointers. Native scroll is the default. */
+  function initSmoothScroll() {
+    if (!root.hasAttribute('data-cwb-smooth') || !window.Lenis) return;
+    if (CWB.env.reducedMotion || !CWB.env.finePointer) return;
+    /* data-cwb-smooth="soft" = the gentle profile (trust sectors): heavier damping. */
+    var soft = root.getAttribute('data-cwb-smooth') === 'soft';
+    var lenis = new Lenis({ lerp: soft ? 0.14 : 0.1, wheelMultiplier: soft ? 0.9 : 1, anchors: true });
+    CWB.lenis = lenis;
+    if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(function (t) { lenis.raf(t * 1000); });
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  /* Watchdog: if boot never completes, drop the pre-reveal class so no
+     content is left invisible. */
+  var watchdog = setTimeout(function () {
+    if (!root.classList.contains('cwb-booted')) root.classList.remove('cwb-ready', 'cwb-js');
+  }, 2500);
+
+  function start() {
+    if (root.classList.contains('cwb-booted')) return;
+    try { boot(); } catch (err) {
+      console.error(err);
+      root.classList.remove('cwb-ready', 'cwb-js');
+    } finally { clearTimeout(watchdog); }
+  }
+  CWB.start = start;
+  /* Modules are defined after this file; boot once the DOM is parsed. */
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+  else setTimeout(start, 0);
+})();
+
+/* @module reveal | id: 00 | plugins: ScrollTrigger | cost: 2 */
+CWB.define('reveal', {
+  init: function (el, api) {
+    if (api.cond.reduce) return;
+    var items = api.$$('[data-reveal]');
+    if (!items.length) return;
+    ScrollTrigger.batch(items, {
+      start: 'top 88%', once: true,
+      onEnter: function (batch) {
+        gsap.to(batch, { opacity: 1, y: 0, duration: 0.8, ease: 'expo.out', stagger: 0.08, overwrite: true });
+      }
+    });
+  }
+});
+/* @end reveal */
+/* @module magnetic | id: 10b | plugins: — | cost: 1 */
+CWB.define('magnetic', {
+  init: function (el, api) {
+    if (!api.cond.fine || api.cond.reduce) return;
+    var k = api.data('strength', 0.3), rect;
+    var xTo = gsap.quickTo(el, 'x', { duration: 0.5, ease: 'power3' });
+    var yTo = gsap.quickTo(el, 'y', { duration: 0.5, ease: 'power3' });
+    api.on(el, 'pointerenter', function () { gsap.set(el, { x: 0, y: 0 }); rect = el.getBoundingClientRect(); });
+    api.on(el, 'pointermove', function (e) {
+      if (!rect) return;
+      xTo((e.clientX - (rect.left + rect.width / 2)) * k);
+      yTo((e.clientY - (rect.top + rect.height / 2)) * k);
+    });
+    api.on(el, 'pointerleave', function () { rect = null; gsap.to(el, { x: 0, y: 0, duration: 0.7, ease: 'elastic.out(1, 0.45)', overwrite: true }); });
+  }
+});
+/* @end magnetic */
+/* @module island-nav | id: 22 | plugins: ScrollTrigger | cost: 3 */
+CWB.define('island-nav', {
+  init: function (el, api) {
+    var toggle = api.$('.island__toggle'), inner = api.$('.island__menu-inner');
+    var pinnedOpen = false;
+    function set(open) {
+      el.setAttribute('data-open', String(open));
+      toggle.setAttribute('aria-expanded', String(open));
+      inner.inert = !open;
+    }
+    set(api.cond.desktop && window.scrollY < 120);
+    api.on(toggle, 'click', function () {
+      var open = el.getAttribute('data-open') !== 'true';
+      pinnedOpen = open; set(open);
+    }, false);
+    api.on(document, 'keydown', function (e) {
+      if (e.key === 'Escape' && el.getAttribute('data-open') === 'true') { pinnedOpen = false; set(false); toggle.focus(); }
+    }, false);
+    if (!api.cond.desktop) {
+      api.on(inner, 'click', function (e) { if (e.target.closest('a')) set(false); }, false);
+      return;
+    }
+    ScrollTrigger.create({ start: 0, end: 'max', onUpdate: function (self) {
+      if (pinnedOpen) return;
+      if (self.scroll() < 120) set(true);
+      else if (self.direction === 1) set(false);
+    } });
+  }
+});
+/* @end island-nav */
+/* @module line-reveal | id: 31 | plugins: SplitText ScrollTrigger | cost: 3 */
+CWB.gateDone = CWB.gateDone || Promise.resolve();
+CWB.define('line-reveal', {
+  init: function (el, api) {
+    var show = function () { gsap.set(el, { visibility: 'visible' }); };
+    if (api.cond.reduce || !window.SplitText) { show(); return; }
+    var onLoad = api.data('trigger', 'scroll') === 'load';
+    var split;
+    try {
+      split = SplitText.create(el, {
+        type: 'lines', mask: 'lines', autoSplit: true, aria: 'auto',
+        onSplit: function (self) {
+          show();
+          var vars = { yPercent: 110, duration: onLoad ? 0.85 : 0.9, ease: 'expo.out', stagger: 0.08 };
+          if (!onLoad) vars.scrollTrigger = { trigger: el, start: 'top 85%', once: true };
+          else vars.delay = 0.05;
+          var tw = gsap.from(self.lines, vars);
+          /* Hero lines wait for the intro gate (if any) instead of playing under it. */
+          if (onLoad) { tw.pause(); CWB.gateDone.then(function () { tw.play(); }); }
+          return tw;
+        }
+      });
+    } catch (err) { show(); throw err; }
+    return function () { if (split) split.revert(); };
+  }
+});
+/* @end line-reveal */
+/* @module video-hero | id: 37 | plugins: — | cost: 4 */
+CWB.define('video-hero', {
+  init: function (el, api) {
+    /* HTML carries autoplay/muted/loop/playsinline + poster, so the video plays even if JS
+       fails. JS adds: reduced-motion + save-data → poster only, offscreen pause, and a
+       visible pause control (WCAG 2.2.2 for motion > 5 s). */
+    var video = api.$('.vhero__video'), btn = api.$('.vhero__toggle');
+    if (!video) return;
+    var KEY = 'cwb-hero-paused', userPaused = false;
+    try { userPaused = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    function setBtn() {
+      if (!btn) return;
+      var paused = video.paused;
+      btn.setAttribute('aria-pressed', String(paused));
+      btn.setAttribute('aria-label', paused ? 'Play background video' : 'Pause background video');
+      el.classList.toggle('is-paused', paused);
+    }
+    function play() { var p = video.play(); if (p && p.catch) p.catch(function () { setBtn(); }); }
+    if (api.cond.reduce || api.env.saveData || userPaused) {
+      video.removeAttribute('autoplay'); video.pause(); setBtn();
+    }
+    if (btn) api.on(btn, 'click', function () {
+      if (video.paused) { userPaused = false; play(); } else { userPaused = true; video.pause(); }
+      try { sessionStorage.setItem(KEY, userPaused ? '1' : '0'); } catch (e) {}
+      setBtn();
+    }, false);
+    api.on(video, 'play', setBtn); api.on(video, 'pause', setBtn);
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) { if (!video.paused) video.pause(); }
+      else if (!userPaused && !api.cond.reduce && !api.env.saveData) play();
+    }, { threshold: 0.05 });
+    io.observe(el);
+    setBtn();
+    return function () { io.disconnect(); };
+  }
+});
+/* @end video-hero */
+/* @module video-chapters | id: 41 | plugins: — | cost: 4 */
+/* Video-per-section (Chuma's signature style). Put data-cwb="video-chapters" on <main>
+   (or any wrapper). Each chapter <video> ships muted/loop/playsinline, preload="none",
+   a poster, width/height and data-src — no src — so first load costs posters only.
+   Rules: at most ONE chapter video loaded+playing at a time (the most-visible one);
+   src is attached only when its chapter is chosen; offscreen = paused; reduced motion /
+   save-data = posters only; one pause/play control ([data-vchap-toggle]) for all.
+   Copy lives in the HTML next to each video, never in it. */
+CWB.define('video-chapters', {
+  init: function (el, api) {
+    var vids = api.$$('video[data-src]');
+    if (!vids.length) return;
+    var toggles = [].slice.call(document.querySelectorAll('[data-vchap-toggle]'));
+    var KEY = 'cwb-vchap-paused', userPaused = false;
+    try { userPaused = sessionStorage.getItem(KEY) === '1'; } catch (e) {}
+    var still = api.cond.reduce || api.env.saveData;
+    var ratios = vids.map(function () { return 0; }), active = -1;
+    function setToggle() {
+      var paused = still || userPaused;
+      toggles.forEach(function (b) {
+        /* Visible text IS the accessible name (WCAG 2.5.3) — no aria-label. */
+        b.setAttribute('aria-pressed', String(paused));
+        var t = b.querySelector('[data-vchap-label]'); if (t) t.textContent = paused ? 'Play motion' : 'Pause motion';
+      });
+      el.classList.toggle('vchap-paused', paused);
+    }
+    function play(i) {
+      var v = vids[i]; if (!v) return;
+      if (v.getAttribute('data-loaded') !== '1') { v.src = v.getAttribute('data-src'); v.setAttribute('data-loaded', '1'); }
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      v.closest('[data-vchapter]') && v.closest('[data-vchapter]').classList.add('is-playing');
+    }
+    function stop(i) {
+      var v = vids[i]; if (!v) return;
+      try { v.pause(); } catch (e) {}
+      v.closest('[data-vchapter]') && v.closest('[data-vchapter]').classList.remove('is-playing');
+    }
+    function choose() {
+      var best = -1, bestR = 0.2;
+      ratios.forEach(function (r, i) { if (r > bestR) { bestR = r; best = i; } });
+      if (best !== active) { if (active !== -1) stop(active); active = best; el.setAttribute('data-vchap-active', String(best)); }
+      if (active !== -1 && !still && !userPaused) play(active);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { ratios[vids.indexOf(e.target)] = e.isIntersecting ? e.intersectionRatio : 0; });
+      choose();
+    }, { threshold: [0, 0.2, 0.4, 0.6, 0.8, 1] });
+    vids.forEach(function (v) { io.observe(v); });
+    toggles.forEach(function (b) {
+      api.on(b, 'click', function () {
+        if (still) return;
+        userPaused = !userPaused;
+        try { sessionStorage.setItem(KEY, userPaused ? '1' : '0'); } catch (e) {}
+        if (userPaused && active !== -1) stop(active); else choose();
+        setToggle();
+      }, false);
+    });
+    api.on(document, 'visibilitychange', function () { if (document.hidden && active !== -1) stop(active); else choose(); });
+    setToggle();
+    return function () { io.disconnect(); vids.forEach(function (v, i) { stop(i); }); };
+  }
+});
+/* @end video-chapters */
+</script>
+</body>
+</html>

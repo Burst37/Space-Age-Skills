@@ -3,3 +3,5 @@ tests/qa/
 tests/*.dist.html
 tests/_dbg.html
 tests/fixtures/letters-*.png
+tests/fixtures/hero/*.mp4
+tests/fixtures/hero/hero-poster.jpg

@@ -1,5 +1,31 @@
 # Changelog
 
+## 3.9.0 — 2026-12-07
+Numbering: 3.9.0 because a separate Drive zip (`cinematic-website-builder-v3.8.0.zip`) already carries a cinematic-website-builder 3.8.0 (2026-12-03, adds `references/ui-kits.md`) that is not on this branch.
+Goal: lock Chuma's full-screen video hero rule and the three build modes.
+- **Hero rule (hard):** every website, regulated sectors included, opens with a **full-screen video hero** (100svh), clip
+  **10–15 s** (lead-demo ~10 s). Never a static hero; a brief cannot opt out, and video-per-section below the hero is
+  always on. Regulated sectors keep it with calm footage and a scrim. Hero needs poster (preloaded, LCP), visible pause,
+  reduced-motion / Save-Data → poster, real HTML text over a scrim, CTA in the first 390×844 viewport. Hero clip cap
+  ≤ ~5 MB (1080p max, H.264 MP4 + WebM); section loops keep 4–8 s / ≤ 2.5 MB. First-load budget counts hero poster + hero video.
+- **Build modes** (`build_mode:` in the brief): `standard`, `bespoke` (every section video; one 10–15 s multi-shot
+  UGC-style category clip per offering / product category; 10–15 s footer mixing motion graphics + live footage),
+  `lead-demo` (~10 s hero, ~10 s motion-graphics-only footer, middle sections on non-bespoke defaults). Lead-demo video
+  models: 1) Google Omni (Gemini Omni Flash), 2) MiniMax H3, 3) Happywan, 4) Magi 2; subscription routes first; per-use
+  routes need Chuma's OK before first use; no Seedance in lead-demo; never Grok video.
+- **G2b design designation:** `frontier-design-designator` runs after the G2 moodboard and writes `handoff/design-card.md`;
+  the G3 pickers start from it.
+- **§11b Harnesses:** Claude = decision maker and orchestrator (assigns which platform codes which site); Hermes Agent = the platform base
+  everything runs on. Coding platforms: Kimi K3, DeepSeek V4, GLM 5.3, Gemini Neon (Google Antigravity), Codex using Sol; all load the same
+  Space Age skills from Burst37/Space-Age-Skills and share the hand-off folder. Capacity 2 sites/day per platform (~10/day);
+  approval gates and video generation are the likely bottlenecks; lead-demo batches video generation ahead of coding.
+- **`templates/starter.html`:** hero is now the full-screen video hero (video with poster + `data-src`, scrim, one
+  page pause control via video-chapters); main + footer in one video-chapters wrapper.
+- **`scripts/verify.mjs`:** new check on the primary page at 1440 and 390 — hero must be a `<video>` with a poster and
+  ≥ 90 % of the viewport tall; readable duration outside 10–15 s blocks, unreadable duration warns.
+  `--skip-hero-video` is for module fixtures only. Fixtures: `tests/fixtures/hero/`.
+- Removed nothing. Repo version 3.9.0 (this branch was at 3.7.0; the live local folder is 3.5.0 with the same changes).
+
 ## 3.7.0 — 2026-11-29
 Goal: one take. Chuma reviews a finished site once or twice, not 10–15 fix rounds.
 - **`references/one-take.md`**: four owners (SEO/AEO, Hallmark Floor, stop-slop-pro, GSAP/Lenis), the Floor written as

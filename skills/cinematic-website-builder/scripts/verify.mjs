@@ -23,6 +23,7 @@
  *   --all-passes              run every pass on every page (default: full set on the primary page,
  *                             desktop + mobile + wide on the others)
  *   --skip-offline --skip-aeo --skip-axe --skip-wide   (gallery / fixtures only)
+ *   --skip-hero-video         module fixtures only: skip the full-screen video hero check (never on a client build)
  *   --aeo-url URL --aeo-skill PATH
  *
  * Passes: desktop 1440×900 · tablet 768×1024 touch · mobile 390×844 touch · reduced (RM) ·
@@ -34,7 +35,9 @@
  * missing title/description/lang/H1, >1 H1, invalid JSON-LD, img without alt, presigned URLs,
  * {{placeholders}} · favicon / apple-touch-icon / theme-color missing · axe serious|critical ·
  * text wider than 2400px on wide screens · first-load transfer over budget · logo over cap ·
- * motion plan not honoured · section diff over threshold · SEO/AEO hard gates on home + money pages.
+ * motion plan not honoured · section diff over threshold · SEO/AEO hard gates on home + money pages ·
+ * (v3.9) primary page hero is not a full-viewport <video> with a poster at 1440 and 390, or its clip is
+ * outside 10–15 s (Chuma's full-screen video hero rule; --skip-hero-video for module fixtures only).
  */
 import { createServer } from 'node:http';
 import { readFileSync, mkdirSync, writeFileSync, existsSync, statSync, readdirSync } from 'node:fs';
@@ -57,7 +60,7 @@ const outDir = resolve(opt('--out', firstLocal ? join(dirname(firstLocal), 'qa')
 const budgetKb = Number(opt('--budget-kb', 900));
 const logoKb = Number(opt('--logo-kb', 100));
 const diffThreshold = Number(opt('--diff-threshold', 0.12));
-const skipOffline = has('--skip-offline'), skipAeo = has('--skip-aeo'), skipAxe = has('--skip-axe'), skipWide = has('--skip-wide');
+const skipOffline = has('--skip-offline'), skipAeo = has('--skip-aeo'), skipAxe = has('--skip-axe'), skipWide = has('--skip-wide'), skipHeroVideo = has('--skip-hero-video');
 const allPasses = has('--all-passes');
 const moneyFrags = String(opt('--money', '/services/,/service-,/practice-areas/,/treatments/')).split(',').map((s) => s.trim()).filter(Boolean);
 const aeoUrlOverride = opt('--aeo-url', null), aeoSkillFlag = opt('--aeo-skill', null);
@@ -545,6 +548,33 @@ for (const pg of pages) {
     const shot = async (t) => { const p = join(outDir, `${pass.name}-${tag}${t}.png`); await page.screenshot({ path: p }); r.screenshots.push(basename(p)); };
     await shot('00-top');
     r.firstLoadKb = Math.round((await page.evaluate(bytesNow)) / 1024);
+    if (!skipHeroVideo && pg.primary && (pass.name === 'desktop' || pass.name === 'mobile')) {
+      /* v3.9 full-screen video hero: first section of <main> must hold a <video> with a poster, ≥ 90 % viewport tall; clip 10–15 s. */
+      const h = await page.evaluate(async () => {
+        const main = document.querySelector('main') || document.body;
+        const first = main.querySelector('section, [data-hero], .hero');
+        const hero = document.querySelector('[data-hero], .hero') || first;
+        if (!hero) return { err: 'no hero section found' };
+        const v = hero.querySelector('video');
+        const vh = window.innerHeight, hh = hero.getBoundingClientRect().height;
+        if (!v) return { err: 'hero has no <video> (static hero)', hh, vh };
+        const vr = v.getBoundingClientRect();
+        const src = v.currentSrc || v.getAttribute('src') || v.getAttribute('data-src') || (v.querySelector('source') && (v.querySelector('source').getAttribute('src') || v.querySelector('source').getAttribute('data-src')));
+        let dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : null;
+        if (dur == null && src) dur = await new Promise((res) => { const t = document.createElement('video'); t.muted = true; t.preload = 'metadata'; const done = (x) => { t.removeAttribute('src'); res(x); }; t.onloadedmetadata = () => done(t.duration); t.onerror = () => done(null); setTimeout(() => done(null), 4000); t.src = src; });
+        return { hh, vh, videoH: vr.height, poster: !!v.getAttribute('poster'), src: src ? String(src).slice(-60) : null, dur };
+      });
+      r.hero = h;
+      if (h.err) block(where, `full-screen video hero required: ${h.err}`);
+      else {
+        if (h.hh < 0.9 * h.vh || h.videoH < 0.9 * h.vh) block(where, `hero is not full-screen: section ${Math.round(h.hh)}px / video ${Math.round(h.videoH)}px vs viewport ${h.vh}px (need ≥ 90 %)`);
+        if (!h.poster) block(where, 'hero <video> has no poster (LCP + reduced-motion still)');
+        if (pass.name === 'desktop') {
+          if (h.dur == null) warn(where, 'hero video duration unreadable — confirm the clip is 10–15 s');
+          else if (h.dur < 9.5 || h.dur > 15.5) block(where, `hero video is ${h.dur.toFixed(1)} s (rule: 10–15 s)`);
+        }
+      }
+    }
     if (pass.name === 'desktop') {
       r.logo = await page.evaluate(() => {
         const img = document.querySelector('header img, [class*="logo"] img, img[class*="logo"], img[alt*="logo" i]');
