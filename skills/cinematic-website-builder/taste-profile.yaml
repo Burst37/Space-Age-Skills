@@ -3,8 +3,20 @@
 # The pickers append to it after every approved pick ("picks feed back"), so it gets sharper per build.
 owner: Chuma Black (Space Age AI Solutions)
 signature_style: video-per-section     # his niche: a distinct short loop behind each section, one plays at a time
+hero:                                  # v3.9 hard rule (Chuma, 2026-12-07): every site, regulated sectors included
+  type: fullscreen-video               # 100svh full-viewport video hero; techniques (headline rise…) layer ON the video
+  length_s: [10, 15]                   # lead-demo: exactly ~10
+  max_mb: 5                            # 1080p max, H.264 MP4 + WebM; section loops keep ≤ 2.5 MB
+  static_allowed: false                # never a static hero
+  opt_out: false                       # a brief cannot opt out
+  poster: required                     # preloaded for LCP; shown on reduced motion / Save-Data
+  pause_control: visible
+build_modes:                           # set in the brief: build_mode: bespoke | lead-demo | standard
+  standard:  { hero_s: [10, 15], sections: "video-per-section (key sections carry a 4-8s loop)", footer: still }
+  bespoke:   { hero_s: [10, 15], sections: "EVERY section is a video section; each offering/product category gets its own 10-15s multi-shot UGC-style category clip", footer: "10-15s video mixing motion graphics + live-action footage" }
+  lead-demo: { hero_s: [10, 10], sections: "non-bespoke defaults (short loops where the tier allows, posters otherwise); no per-category UGC clips", footer: "~10s motion-graphics-only video (no live footage)", video_models: "1 Google Omni (Gemini Omni Flash, Gemini subscription), 2 MiniMax H3 (Hailuo creator plan), 3 Happywan, 4 Magi 2; subscription routes first; per-use routes (Happywan, Magi 2) need Chuma's OK before first use; no Seedance; never Grok video" }
 motion:
-  always: [video-chapters]             # signature style, every build unless the brief opts out
+  always: [video-chapters]             # signature style, every build; no opt-out (v3.9)
   liked: [masked-headline-reveal, soft-lenis, expanding-video-panels, scroll-reveal, depth-parallax, jumbo-line-reveal, jumbo-scrub]
   disliked: []                         # effects he swapped out in review mode get added here
   smooth_scroll: soft                  # soft Lenis on desktop fine pointers; never on touch or reduced motion

@@ -4,6 +4,7 @@
 handoff/
   brief.md            G0  facts, "The website will…" highlight, references, gate flags (front matter)
   moodboard.yaml      G2  approved references + motion phrases + custom-type style numbers
+  design-card.md      G2b Design Designation Card from frontier-design-designator (style family, signature moment, per-section techniques, hero = full-screen video); G3 pickers start from it
   design-spec.md      G5  tokens, type, spacing, grid, motion score, media, SEO/AEO, budgets, no-design pages, decisions log
   page-text.md        G5  every word, page by page, section by section
   wireframe.yaml      G4  pages × sections (kinds, headings, media, jumbo word); templates via use/each
