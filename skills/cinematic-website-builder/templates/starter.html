@@ -27,7 +27,7 @@
   <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=clash-display@600,700&f[]=satoshi@400,500,700&display=swap">
 
   <!-- LCP: preload ONLY the first-viewport hero media, with real dimensions on the element -->
-  <link rel="preload" as="image" href="/assets/hero.avif" type="image/avif" fetchpriority="high">
+  <link rel="preload" as="image" href="/assets/hero-poster.jpg" type="image/jpeg" fetchpriority="high">
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 
   <!-- Fail-open motion gate: pre-reveal CSS applies only while html.cwb-js is present. -->
@@ -67,14 +67,20 @@
     </nav>
   </header>
 
+  <!-- video-chapters wrapper: hero, section and footer videos share one "one video at a time" group and one pause control -->
+  <div data-cwb="video-chapters video-hero"><!-- video-hero listed only for its 100svh + scrim CSS; it has no .vhero toggle here, so video-chapters is the one controller -->
   <main id="main">
-    <!-- HERO: headline states the OUTCOME; CTA visible in the first viewport at 390px. -->
-    <section class="hero section" aria-labelledby="hero-title">
+    <!-- HERO (v3.9 hard rule): FULL-SCREEN VIDEO HERO, clip 10–15 s (lead-demo ~10 s). Never a static hero, no brief opt-out.
+         Uses the video-hero (37) look: 100svh, scrim; controlled by video-chapters (41). Poster = LCP (preloaded above). Headline + CTA are real HTML over the scrim;
+         CTA visible in the first 390×844 viewport. Regulated sectors: same layout, calm footage. Hero clip ≤ ~5 MB, 1080p max, MP4 + WebM. -->
+    <section class="hero vhero" data-vchapter data-hero aria-labelledby="hero-title">
+      <!-- Hero is first-viewport media, not lazy: preload="metadata" so it starts promptly; poster = LCP until it plays -->
+      <video class="vhero__video" muted loop playsinline preload="metadata" poster="/assets/hero-poster.jpg" data-src="/assets/hero-1080.mp4" width="1920" height="1080" aria-hidden="true"></video>
+      <div class="vhero__scrim" aria-hidden="true"></div>
       <div class="wrap">
         <h1 id="hero-title" data-cwb="line-reveal" data-trigger="load">{{Outcome headline}}</h1>
-        <p data-reveal>{{One-sentence value proposition}}</p>
-        <a class="btn" href="#contact" data-cwb="magnetic">{{Primary CTA verb}}</a>
-        <img src="/assets/hero.avif" alt="{{Specific, descriptive alt}}" width="1920" height="1080" fetchpriority="high" decoding="async">
+        <p class="vhero__lede" data-reveal>{{One-sentence value proposition}}</p>
+        <div class="vhero__ctas"><a class="btn" href="#contact" data-cwb="magnetic">{{Primary CTA verb}}</a></div>
       </div>
     </section>
 
@@ -93,9 +99,13 @@
     -->
   </main>
 
-  <footer class="section">
+  <!-- FOOTER: standard = still. bespoke = 10–15 s motion graphics + live footage; lead-demo = ~10 s motion-graphics-only.
+       Video footer: keep data-vchapter + lazy data-src so it joins the one-at-a-time group. -->
+  <footer class="section" data-footer>
     <div class="wrap"><!-- NAP must match GBP exactly (seo-aeo-gate.md / sa-local-seo-geo) --></div>
   </footer>
+  </div>
+  <button class="vchap__toggle" type="button" data-vchap-toggle aria-pressed="false"><span data-vchap-label>Pause motion</span></button>
 
   <!-- @cwb:js -->
 </body>

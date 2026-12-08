@@ -17,9 +17,16 @@ checkp() { # name expected-exit regex command...  (negative checks must fail for
 }
 node tests/make-assets.mjs > /dev/null   # stand-in media + fixtures (not committed)
 node scripts/assemble.mjs tests/gallery.html -o tests/gallery.dist.html --all > /dev/null
-check gallery-regression 0 node scripts/verify.mjs tests/gallery.dist.html --out "$T/qa" --skip-aeo --motion-plan tests/motion-plan.gallery.yaml
-checkp motion-plan-negative 1 "frame-scrub-missing.*not booted" node scripts/verify.mjs tests/gallery.dist.html --out "$T/qa-neg" --skip-aeo --skip-offline --skip-wide --motion-plan tests/motion-plan.negative.yaml
+check gallery-regression 0 node scripts/verify.mjs tests/gallery.dist.html --out "$T/qa" --skip-aeo --skip-hero-video --motion-plan tests/motion-plan.gallery.yaml   # module gallery: static type hero, not a client build
+checkp motion-plan-negative 1 "frame-scrub-missing.*not booted" node scripts/verify.mjs tests/gallery.dist.html --out "$T/qa-neg" --skip-aeo --skip-offline --skip-wide --skip-hero-video --motion-plan tests/motion-plan.negative.yaml
 checkp design-negative 1 "overflows the viewport.*320px" node scripts/verify.mjs tests/fixtures/design-negative.html --root tests --out "$T/qa-design" --skip-aeo --skip-offline
+# v3.9 full-screen video hero rule (starter-template hero + 12 s clip passes; static / 2 s / no-poster / half-screen heroes fail for that reason)
+H=tests/fixtures/hero
+check hero-video-good 0 node scripts/verify.mjs $H/hero-good.html --root tests --out "$T/qa-hero" --skip-aeo --skip-offline --skip-wide
+checkp hero-video-static 1 "full-screen video hero required: hero has no <video>" node scripts/verify.mjs $H/hero-static.html --root tests --out "$T/qa-hero-static" --skip-aeo --skip-offline --skip-wide
+checkp hero-video-short 1 "hero video is 2.0 s" node scripts/verify.mjs $H/hero-short.html --root tests --out "$T/qa-hero-short" --skip-aeo --skip-offline --skip-wide
+checkp hero-video-noposter 1 "hero <video> has no poster" node scripts/verify.mjs $H/hero-noposter.html --root tests --out "$T/qa-hero-np" --skip-aeo --skip-offline --skip-wide
+checkp hero-video-halfscreen 1 "hero is not full-screen" node scripts/verify.mjs $H/hero-halfscreen.html --root tests --out "$T/qa-hero-half" --skip-aeo --skip-offline --skip-wide
 check greybox-astonishing 0 node scripts/greybox.mjs references/examples/astonishing/wireframe.yaml --out "$T/greybox"
 checkp greybox-negative 1 "sitemap URL has no wireframe" node scripts/greybox.mjs tests/fixtures/wireframe-negative.yaml --out "$T/greybox-neg" --sitemap tests/fixtures/sitemap-negative.xml --no-shots
 check motion-pick 0 node scripts/motion-pick.mjs references/examples/astonishing/wireframe.yaml --out "$T/motion" --taste taste-profile.yaml
