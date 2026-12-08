@@ -67,6 +67,7 @@ G0  INTAKE ─ direction-intake.md + "The website will…" highlight (auto) ─�
 G1  TOP-3 COMPETITOR TEARDOWN + SEO/AEO BLUEPRINT (seo-aeo-optimizer) ────────────► design-spec.md §SEO/AEO
  ↳ GR1 GOLDFISH REVIEW of brief + blueprint (fresh reviewers, no chat history) ────► reviews/GR1-brief.md (asks ride with G2)
 G2  MUSE MOODBOARD — design + motion references ─────────── HARD STOP ──────────► moodboard_approved
+ ↳ G2b DESIGN DESIGNATION (frontier-design-designator) — reads taste-profile.yaml ─► handoff/design-card.md
 G3  MOTION PICKER (motion-pick.mjs) + TYPE PICKER (type-specimens.mjs) ── review ─► motion_approved, type_approved
 G4  GREY-BOX WIREFRAMES (greybox.mjs, every sitemap URL, spacing tokens) ─ HARD STOP ► wireframe_approved
 G5  DESIGN-SPEC + PAGE-TEXT locked in handoff/ (tokens, type, spacing, motion score, SEO/AEO, budgets)
@@ -105,6 +106,7 @@ Route each concern to the skill that owns it. Pull on demand; never restate thei
 | Client brand tokens from a URL | `brand-extractor` / `extract-design-system` | client has a site |
 | Creative strategy, references, Site DNA | `spaceage-savo-creative-director-os` | new brand / no direction |
 | Moodboard (design + motion references) | Muse + `design-reference-moodboard`; when those are not installed: `ui-ux-designer` + `ui-ux-pro-max` | G2; approval is a hard stop before any code |
+| Design direction: style family, signature moment, per-section techniques | **`frontier-design-designator`** — starts from `taste-profile.yaml` (full-screen video hero, video-per-section, jumbo type, bans); writes `handoff/design-card.md` | **G2b**, after G2, before G3 |
 | Type pairing | **type picker** (`references/type-picker.md`); `type-as-brand` for identity-led type | G3 |
 | Motion selection | **motion picker** (`references/motion-picker.md`); effect names from `animation-vocabulary` / `site-reverse-engineer` | G3 |
 | Rebuilding an effect seen on another site | `replica-skill-sa` (observed behaviour) + `reanimate` frame compare — `references/clean-room.md`; `rea-sa` only for software Chuma owns | G3/G6 |
@@ -150,7 +152,9 @@ Some owners above exist only on the machine that built v3.4 (`seo-aeo-optimizer`
 | Font provider | One provider per page: Fontshare / Bunny (Google-compatible API, GDPR-safe) by default; self-host WOFF2 on Premium |
 | VL-01 indigo glass (`#6366f1`) | Space Age's **own** properties only. Client builds use client tokens |
 | Smooth scroll | Native by default. **Soft Lenis** (`<html data-cwb-smooth="soft">`, lerp 0.14) is Chuma's taste default and may be on without further justification, desktop fine pointer only; **never on touch or reduced motion**. Other Lenis settings need a documented reason |
-| Signature defaults | `video-per-section` and jumbo custom type (style 1, type behind subject) come from `taste-profile.yaml`; the brief can opt out; regulated sectors get their calm forms |
+| Signature defaults | `video-per-section` and jumbo custom type (style 1, type behind subject) come from `taste-profile.yaml`; **no brief opt-out** (v3.9); regulated sectors get their calm forms |
+| Hero (v3.9 hard rule) | **Every site opens with a full-screen video hero** (100svh), clip **10–15 s** (lead-demo ~10 s), regulated sectors included (calm footage, scrim). Never a static hero; a brief cannot opt out. Poster preloaded for LCP, visible pause, reduced-motion/Save-Data → poster, real HTML text over a scrim, CTA in the first 390×844 viewport. Clip techniques layer on the video |
+| Build mode | `build_mode:` in the brief = `standard` (default) · `bespoke` · `lead-demo` — table below and in `references/video-per-section.md` |
 | Conflicting docs | `handoff/design-spec.md` wins; its decisions-on-conflicts log records every override |
 | Camera, lens, lighting, tokens | `space-age-cinematic-director` v4.1 wins over `prompt-tokens.md` and any older prompt rule here |
 | Which image/video model | The live roster read that day wins over any name in a doc, an old `assets.yaml` or memory |
@@ -181,6 +185,13 @@ URLs; name each effect with `animation-vocabulary`; for live sites the motion in
 styles Chuma points at in `references/type-refs/INDEX.png`. v3.6: anchor it on one proven MotionSites reference
 design (`references/motionsites-bridge.md`). *Exit: `moodboard_approved: true`.*
 
+**G2b — Design designation (`frontier-design-designator`).** After the moodboard is approved, run the designator on the
+brief + approved moodboard + `taste-profile.yaml`. It picks the style family, the signature moment and the per-section
+techniques (hero techniques layer **on** the full-screen hero video) and writes the **Design Designation Card** to
+`handoff/design-card.md`. The G3 pickers start from that card: its section rows become the preferred effects and type
+mood the pickers rank first; a picker that disagrees records why in its plan. The card adds no approval stop of its own.
+*Exit: `handoff/design-card.md` written; its hero row = full-screen video, 10–15 s.*
+
 **G3 — Pickers.**
 `node scripts/motion-pick.mjs handoff/wireframe.yaml --moodboard handoff/moodboard.yaml --taste taste-profile.yaml`
 → `handoff/motion-plan.yaml` + `motion-review.html` (one screen, live demos, alternates).
@@ -210,7 +221,14 @@ fail verify later (e.g. system-font headings vs `--type`), a missing SEO/AEO sec
 client mode when the pick changed). Load `space-age-cinematic-director` for every camera, lens, light and movement
 decision. Each clip is a JSON shot spec (`references/video-json-prompting.md`) that passes
 `node scripts/shot-lint.mjs handoff/assets/shots`. Then `references/asset-pipeline.md`; video-per-section clips planned per section
-(distinct subject, camera move, pacing) in `references/video-per-section.md`; custom-type renders in
+(distinct subject, camera move, pacing) in `references/video-per-section.md`. **Hero first:** plan the full-screen
+10–15 s hero clip (lead-demo ~10 s) and its poster; if one generation is short, extend or stitch to 10–15 s.
+Read `build_mode` from the brief: **bespoke** → every section is a video section, one 10–15 s multi-shot UGC-style
+**category clip per offering / product category** (identity lock per product; `ugc-multiscreen-multiaspect-ads`,
+`storyboard-image-director`, 6-panel template) and a **10–15 s footer clip mixing motion graphics + live footage**;
+**lead-demo** → hero ~10 s + **~10 s motion-graphics-only footer**, middle sections on non-bespoke defaults,
+video models **1) Google Omni, 2) MiniMax H3, 3) Happywan, 4) Magi 2** (subscription routes first; per-use routes need Chuma's OK before first use; no Seedance);
+**standard** → 4–8 s section loops, still footer; custom-type renders in
 `references/custom-typography.md`, each AI word through `scripts/letter-check.mjs`. *Exit: every slot hosted,
 sized, budgeted; `shot-lint` exit 0; model + `roster_checked` recorded per slot; `ai-letters.yaml` all pass/confirmed.*
 
@@ -246,6 +264,16 @@ disclosure line is on the page. *Exit: a test call completes.*
 | **Flagship** | launches, named clients | T3–T4 | 60–100 | ≤ 3 | Premium (`sa-figma-framer-spline`) or director |
 
 Never default to Flagship. A local plumber gets Factory done beautifully, not a scroll film.
+
+**Build modes (v3.9)** — `build_mode:` in the brief. Independent of tier; every mode opens with the full-screen video hero.
+
+| Mode | Who | Hero | Sections below the hero | Footer | Video models |
+|---|---|---|---|---|---|
+| `standard` | normal client builds | full-screen video 10–15 s | video-per-section, 4–8 s loops on key sections | still | Seedance 2.5/2.0, Kling 4.0, MiniMax H3 |
+| `bespoke` | sites Chuma builds himself for individual clients | full-screen video 10–15 s | **every** section video; one 10–15 s multi-shot UGC-style category clip per offering / product category | 10–15 s motion graphics + live footage | Seedance 2.5/2.0, Kling 4.0, MiniMax H3 |
+| `lead-demo` | automated demos for Google Maps leads with no website | full-screen video ~10 s | non-bespoke defaults (short loops where the tier allows, posters otherwise) | ~10 s motion-graphics-only | 1) Google Omni (Gemini plan), 2) MiniMax H3 (Hailuo plan), 3) Happywan, 4) Magi 2; per-use routes need Chuma's OK first; no Seedance |
+
+Never Grok's video model in any mode.
 Non-code platform (Wix, Framer, Webflow, Shopify, WordPress) → `cinematic-website-director` adapter.
 
 ## 4. Motion budget and the signature moment
@@ -257,6 +285,7 @@ measures performance. Rules:
 - One signature moment per page gets ~40 % of the budget. Everything around it stays quiet.
 - Max one scroll-pinned sequence per viewport-story; never pin consecutive sections.
 - Hero entrance completes < 1.2 s; the LCP element is never hidden by a curtain, gate or scramble.
+- The hero is always the full-screen 10–15 s video (v3.9). The hero's entrance/headline technique animates **over** the video; the LCP element is the hero **poster**.
 - Every animation has a purpose you can say in one sentence (reveals structure / guides the eye to
   the CTA / tells the story). If not, cut it.
 
@@ -360,8 +389,8 @@ Skill regression (must pass before any release): `tests/run-all.sh`.
 2b. `robots.txt` allows retrieval AI bots; XML sitemap of indexable URLs; IndexNow on deploy; optional `llms.txt`.
 3. Fail-open head snippet, then assembled CSS (base + used modules).
 4. GSAP 3.15.0 + only the plugins used, from cdnjs, `defer`; runtime + used modules inline.
-5. LCP media preloaded with `fetchpriority="high"` and real dimensions; everything else lazy.
-6. Total transfer (desktop, first load) within the tier budget: Factory ≤ 900 KB, Enhanced ≤ 1.5 MB, Cinematic ≤ 3 MB, Flagship by manifest.
+5. LCP media preloaded with `fetchpriority="high"` and real dimensions; everything else lazy. **The LCP element is the full-screen hero's poster** (`<link rel="preload" as="image" … fetchpriority="high">`); the hero `<video>` carries that poster.
+6. Total transfer (desktop, first load) within the tier budget: Factory ≤ 900 KB, Enhanced ≤ 1.5 MB, Cinematic ≤ 3 MB, Flagship by manifest. **First load counts the hero poster + the hero video** (v3.9); if the tier number can't hold a ≤ ~5 MB hero clip, raise `--budget-kb` to poster + hero clip + the rest and record it in the design-spec budget. Section and footer clips stay lazy.
 7. `verify.mjs` exit 0, `qa/REPORT.md` and `qa/aeo.json` alongside the file; `launch-check.mjs` PASS on the live domain.
 
 ## 11. Inputs read
@@ -384,6 +413,39 @@ handoff_package.user_flow                     → section order / beat sheet
 build_brief (lead-to-brief)                   → business facts, category, city, SEO keywords, deploy slug
 ```
 
+## 11b. Harnesses (multi-harness setup, v3.9)
+
+The builder runs across several coding platforms that all load the **same Space Age skill set** from
+**Burst37/Space-Age-Skills** and share the **hand-off folder** (`handoff/`, `references/handoff-folder.md`).
+
+- **Claude = decision maker and orchestrator.** Claude decides which platform codes which website and assigns the work.
+- **Hermes Agent = the platform base** everything runs on (not the conductor).
+- **Coding models / harnesses under it (5):** **Kimi K3**, **DeepSeek V4**, **GLM 5.3**, **Gemini Neon** (in Google
+  Antigravity), and **Codex using Sol**. Antigravity specifics (project setup, Manager view, skills loading):
+  `sa-antigravity-workflow` — that skill still lists Gemini 3.1 Pro as primary; Chuma now uses Gemini Neon there.
+- **Shared source of truth: the hand-off folder.** Platforms read and write only `handoff/` files plus the build;
+  nothing is passed by chat memory between platforms. One writer per file at a time.
+- **`references/multi-harness.md`** (repo/Drive 3.7+ line) still calls Hermes Agent a "switchboard" and lists Claude Code as a harness; this §11b is Chuma's current setup (2026-12-07) and takes precedence.
+
+**Capacity:** **2 websites per day per coding platform** → 5 platforms ≈ **10 sites/day**. Claude assigns sites by
+platform availability against that cap.
+
+**Likely bottlenecks:** Chuma's approval gates (moodboard G2, wireframe G4 — in bespoke/standard builds) and video
+generation. **Lead-demo builds: batch the video generation ahead of coding**, so coding platforms don't wait on clips.
+
+| Gate / build-chain step | Who | Notes |
+|---|---|---|
+| Assigning sites to coding platforms | Claude | by availability vs the 2-sites/day cap |
+| G0 intake, G1 teardown + SEO/AEO blueprint | any platform, Claude decides | facts only; no invented client facts |
+| G2 moodboard | Muse (`design-reference-moodboard`) under Claude | hard stop: Chuma approves (bespoke/standard) |
+| G2b design designation | any platform | writes `handoff/design-card.md` |
+| G3 pickers, G4 grey-box, G5 design-spec + page-text | any platform | scripts decide; Chuma approves at G4 (bespoke/standard) |
+| G6 assets (hero 10–15 s, section, category, footer clips) | generation connectors; batched ahead of coding for lead-demo | video models by build mode (`asset-pipeline.md` §3) |
+| G7 build chain P0–P2 (setup, tokens, chrome) | the assigned coding platform | scaffold from `templates/starter.html` |
+| G7 one prompt per section (P3…Pn) | the assigned coding platform (one site per platform job) | each prompt reads only `handoff/`; commit per section |
+| G8 verify + visual loop | scripts (`verify.mjs`), any platform | exit codes decide |
+| GR1–GR3 goldfish reviews | a **fresh** context | never the context that built it |
+
 ## 12. Never
 
 - Code, generate assets or assemble before teardown, the SEO/AEO blueprint, moodboard approval and wireframe approval.
@@ -401,6 +463,10 @@ build_brief (lead-to-brief)                   → business facts, category, city
 - Pin on phones, hijack scroll, autoplay carousels without controls, or loop flashing content.
 - Hard-code brand colors in modules, or reuse another client's (or Space Age's) copy, numbers or colors.
 - Generate hero video text-to-video without an approved anchor frame.
+- Ship a static hero, or a hero video shorter than 10 s or longer than 15 s (lead-demo: not ~10 s).
+- Let a brief opt out of the full-screen video hero or of video-per-section.
+- Make a bespoke build with a still section, a missing category clip, or a still footer; give a lead-demo footer live footage.
+- Use Seedance for lead-demo clips, or a per-use paid route before Chuma's OK.
 - Ship presigned media URLs, unfilled `{{placeholders}}`, or invented proof.
 - Call a same-context self-check a goldfish review, or pass the conversation, parent summary, notes or memory to a goldfish.
 - Fill a missing client fact (licence, service area, reviews, years) to close a goldfish finding; it becomes an `ask`.
