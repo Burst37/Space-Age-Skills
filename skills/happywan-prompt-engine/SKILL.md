@@ -1,6 +1,6 @@
 ---
 name: happywan-prompt-engine
-description: Director-grade prompt engine (v2). Builds headless character sheets, creature, robot and prop sheets, location plates, minimal edit prompts, Nano Banana Pro stills and Seedance 2.5 multi-shot video prompts in one shared look. Defaults to cinematic live action (modern anamorphic feature, handheld); switches to any other style (3D animation, anime, stop-motion, illustration and more) when the user asks. v2 adds a director's intent gate, Seedance 2.0/2.5 engine check, capture packages and a tiered meta-token policy, FOV-degree lens locks, camera registers and camera physics, lighting ratios, CCT splits and sourced colour doctrine, CRITICAL blocks, geometry maps, a physics chain, a lipsync protocol, long-form anti-drift and a pre-delivery gauntlet. Use for any character sheet, location plate, Nano Banana still or Seedance video prompt.
+description: Director-grade prompt engine (v2). Builds headless character sheets, creature, robot and prop sheets, location plates, minimal edit prompts, stills for any top image model (GPT Image, Nano Banana, FLUX, Midjourney and more, via an engine router) and Seedance 2.5 multi-shot video prompts in one shared look. Defaults to cinematic live action (modern anamorphic feature, handheld); switches to any other style (3D animation, anime, stop-motion, illustration and more) when the user asks. v2 adds a director's intent gate, Seedance 2.0/2.5 engine check, capture packages and a tiered meta-token policy, FOV-degree lens locks, camera registers and camera physics, lighting ratios, CCT splits and sourced colour doctrine, CRITICAL blocks, geometry maps, a physics chain, a lipsync protocol, long-form anti-drift and a pre-delivery gauntlet. Use for any character sheet, location plate, image-model still or Seedance video prompt.
 ---
 
 # HappyWan Prompt Engine v2 — Sheets, Plates, Stills, Video
@@ -10,7 +10,7 @@ One skill, five outputs that share one look:
 1. **Character, creature, robot & prop sheets**: clean photoreal reference sheets on grey. Character sheets ALWAYS use the fixed three-view headless framework in Step 4, with a neutral expression and the clean sheet Style line word for word.
 2. **Minimal edit prompts**: change one costume state, age or detail on an existing sheet or plate without regenerating it.
 3. **Location plates**: real-looking locations with no people, laid out for the scene's staging.
-4. **Image prompts**: a Nano Banana Pro content paragraph with a look paragraph appended.
+4. **Image prompts**: an engine-neutral content paragraph with a look paragraph appended, adapted to whichever image model leads (Step 3 engine router).
 5. **Video prompts**: a Seedance 2.5 multi-shot prompt in the fixed order CAST & WORLD → AUDIO → Style → CONTINUITY LOCKS → SHOTS, with blank lines between every section and shot.
 
 **Default look: modern anamorphic feature, handheld.** A 35mm-format digital cinema camera with anamorphic lenses (oval bokeh, gentle horizontal flares, soft frame edges), operated handheld with organic, documentary-style shake, real locations and real light, natural unretouched skin, a restrained naturalistic grade, fine grain and soft halation.
@@ -177,7 +177,7 @@ Style: Live-action feature film, photographed for real on a 65mm-format digital 
 - **Tier B, semantic shorthand, stills only, optional:** `commercial_hero_frame`, `editorial_packshot`, `cinema_verite_style`, `film_stills_archive`, `deep_staging`, `practical_motivated_lighting`, `negative_fill_flag`, `rule_of_thirds_power_point`.
 - **Tier C, speculative flavour** (file names such as `C004_C009_1201BG.R3D`, codec strings, studio-archive strings): never in video, never described as a renderer switch, at most one trailing line in a still, and only when the user asks.
 - **One of each.** One body, one lens family, one colour chain per shot. Never stack unrelated cameras or codecs. Token density never replaces scene direction.
-- **Tokens ride inside sentences** in stills (Nano Banana Pro wants narrative, not keyword dumps) and as at most one short clause in video.
+- **Tokens ride inside sentences** in stills (current image models want narrative, not keyword dumps) and as at most one short clause in video.
 - **People, films and studios are never named.** Translate a director or DP reference into traits with `references/cinema-lexicon.md` §6. Opt-in exception: if the user explicitly asks for named-DP shorthand on video, one name in an "Operating style" clause is allowed, never two.
 
 ### Look rules
@@ -367,7 +367,34 @@ Pick the **three features that make a character read as themselves** and state t
 
 ---
 
-## Step 3 — Image prompt (Nano Banana Pro)
+## Step 3 — Image prompt (any image engine)
+
+### Image engine router (no engine is hard-coded)
+
+The two-paragraph prompt below is engine-neutral: plain narrative content, then the look. Pick the engine for the job, then apply its adapter. If the user names an engine, use it. If not, use the default and say which one in the delivery notes.
+
+**Rankings move every few months.** The table below reflects the Artificial Analysis text-to-image leaderboard as of December 2026. When today's date is more than three months later, or the user asks for "the best", check the current leaderboard (artificialanalysis.ai image leaderboard or arena.ai text-to-image) before recommending, and swap in the new leader's family adapter.
+
+| Job | Default engine (Dec 2026) | Why |
+|---|---|---|
+| Final stills, key art, anything with lettering, reference-sheet edits | **GPT Image 2.6 Sunburst** (Flare for faster drafts) | #1 in blind voting; strongest text rendering and instruction-following edits |
+| High quality at volume, multi-reference consistency, iteration | **Nano Banana 3** | #4, at about a sixth of GPT Image's price per image |
+| Cheapest batch generation through an API | **FLUX 3.1 Image** (Fast or Quality) | Top-10 quality at the lowest price |
+| Art-direction exploration, a signature stylised look | **Midjourney V8.2** | Strong stylistic range; not on API leaderboards |
+| Alternates worth testing | MAI-Image-2.7, Kling Image 4.0 (pairs naturally with Kling video), Seedream 5.5 (pairs with Seedance) | Near the top on price and quality |
+
+**Family adapters**
+
+- **GPT Image (2.x):** structured natural language. Put the identity and layout first. For edits, use explicit preserve language: "Keep everything unchanged except…" (the Step 5 template already does this). Write wanted lettering verbatim in quotes with its font weight, size and placement. It handles negations well, so the per-object lettering bans stay as written.
+- **Nano Banana (Gemini image, 2.x and 3):** narrative sentences, never keyword lists. Identity and scene first; camera, light, material and colour second. Multi-reference prompts open with "Using the attached reference(s)." and give each reference's role.
+- **FLUX (3.x):** positive phrasing only, with no negative clauses. Convert every ban into the positive state it implies: "the signs are blank, plain painted panels" instead of "no lettering"; "a hollow empty collar opening onto grey backdrop" instead of "no head". The headless view and the lettering bans need this rewrite.
+- **Midjourney (V8.x):** shorter. Keep the content paragraph's layout and lock features, compress the look paragraph to its anchor traits, and set the aspect ratio and `--style raw` in parameters. Bans go in `--no` (for example, `--no text, logos, watermark`). Character and style references are attached as the tool's own reference parameters.
+- **Seedream / Kling Image / MAI / Grok Imagine:** use the GPT Image structure (natural language, preserve language for edits) and keep negations. Test one still before a batch.
+
+**Sheets and edits:** every Step 4 sheet and Step 5 edit template works on any engine that accepts reference images. On FLUX, apply the positive-phrasing rewrite. On Midjourney, generate the sheet whole rather than as a minimal edit. If an engine keeps adding a head to view 1, move the sheet to GPT Image or Nano Banana.
+
+**Key frames for video:** generate start and end frames with the same engine across a project so the look holds. When pairing with Seedance, Seedream is a reasonable same-ecosystem option, but quality wins: use the leader if it renders the look better.
+
 
 Two paragraphs (more content paragraphs for complex frames, look paragraph last).
 
@@ -719,7 +746,7 @@ Drift compounds with runtime. Declare the shot budget in the locks ("nine shots 
 - **Character appears where they shouldn't / wrong character does the action:** add visual tags, "appears only in shots N", "never appear again", "every action in those shots is X's or Y's"; restate tags in the shot. If it persists, generate those shots as a separate clip without that character's reference attached.
 - **Prop duplicates or changes hands:** "There is only one X", ownership path, empty hands and empty holster/sheath stated.
 - **Prop reappears on belt or ground:** lock it out by shot number; send it out of the top of frame.
-- **Complex action fails:** isolate it in its own shot, number the beats, use a tight framing on the action, or generate that shot alone with a Nano Banana key frame as start or end frame.
+- **Complex action fails:** isolate it in its own shot, number the beats, use a tight framing on the action, or generate that shot alone with an image-model key frame as start or end frame.
 - **Text appears on signs, screens or packaging:** ban lettering per object by name in the location entry and the locks.
 - **Too many references (8+) causing bleed:** split the generation at a natural break so each half carries only the references it needs.
 - **Plate shows something a shot must not show:** use an edited plate as that shot's start frame.
