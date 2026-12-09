@@ -375,25 +375,22 @@ The two-paragraph prompt below is engine-neutral: plain narrative content, then 
 
 **Rankings move every few months.** The table below reflects the Artificial Analysis text-to-image leaderboard as of December 2026. When today's date is more than three months later, or the user asks for "the best", check the current leaderboard (artificialanalysis.ai image leaderboard or arena.ai text-to-image) before recommending, and swap in the new leader's family adapter.
 
-**House rule: GPT Image 2.6 Sunburst (ChatGPT Images 2.6) is used ONLY when the work runs in Codex,** where the user's paid ChatGPT subscription covers it. Everywhere else, never default to it or recommend it.
-
 | Job | Default engine (Dec 2026) | Why |
 |---|---|---|
 | Final stills, key art, reference-sheet edits, multi-reference consistency | **Nano Banana 3**, or **Nano Banana 2.1** where 3 isn't offered yet (2.1 is the Gemini app flagship) | Nano Banana 3 ranks #4 overall and is the top non-OpenAI model (Dec 2026); 2.1 ranks #11 |
-| Same jobs, when running in Codex | **GPT Image 2.6 Sunburst** (Flare for faster drafts) | #1 in blind voting; covered by the ChatGPT subscription |
 | Cheapest batch generation through an API | **FLUX 3.1 Image** (Fast or Quality) | Top-10 quality at the lowest price |
 | Art-direction exploration, a signature stylised look | **Midjourney V8.2** | Strong stylistic range; not on API leaderboards |
-| Alternates worth testing | MAI-Image-2.7, Kling Image 4.0 (pairs naturally with Kling video), Seedream 5.5 / 5.0 Pro (ByteDance's image model, pairs with Seedance video) | Near the top on price and quality |
+| Alternates worth testing | GPT Image 2.6 Sunburst (ChatGPT Images; #1 in blind voting, use when the user names it), MAI-Image-2.7, Kling Image 4.0 (pairs naturally with Kling video), Seedream 5.5 / 5.0 Pro (ByteDance's image model, pairs with Seedance video) | Near the top on price and quality |
 
 **Family adapters**
 
-- **GPT Image (2.x), Codex only:** structured natural language. Put the identity and layout first. For edits, use explicit preserve language: "Keep everything unchanged except…" (the Step 5 template already does this). Write wanted lettering verbatim in quotes with its font weight, size and placement. It handles negations well, so the per-object lettering bans stay as written.
+- **GPT Image (2.x):** structured natural language. Put the identity and layout first. For edits, use explicit preserve language: "Keep everything unchanged except…" (the Step 5 template already does this). Write wanted lettering verbatim in quotes with its font weight, size and placement. It handles negations well, so the per-object lettering bans stay as written.
 - **Nano Banana (Gemini image, 2.x and 3):** narrative sentences, never keyword lists. Identity and scene first; camera, light, material and colour second. Multi-reference prompts open with "Using the attached reference(s)." and give each reference's role.
 - **FLUX (3.x):** positive phrasing only, with no negative clauses. Convert every ban into the positive state it implies: "the signs are blank, plain painted panels" instead of "no lettering"; "a hollow empty collar opening onto grey backdrop" instead of "no head". The headless view and the lettering bans need this rewrite.
 - **Midjourney (V8.x):** shorter. Keep the content paragraph's layout and lock features, compress the look paragraph to its anchor traits, and set the aspect ratio and `--style raw` in parameters. Bans go in `--no` (for example, `--no text, logos, watermark`). Character and style references are attached as the tool's own reference parameters.
 - **Seedream / Kling Image / MAI / Grok Imagine:** use the GPT Image structure (natural language, preserve language for edits) and keep negations. Test one still before a batch.
 
-**Sheets and edits:** every Step 4 sheet and Step 5 edit template works on any engine that accepts reference images. On FLUX, apply the positive-phrasing rewrite. On Midjourney, generate the sheet whole rather than as a minimal edit. If an engine keeps adding a head to view 1, move the sheet to Nano Banana (or GPT Image when in Codex).
+**Sheets and edits:** every Step 4 sheet and Step 5 edit template works on any engine that accepts reference images. On FLUX, apply the positive-phrasing rewrite. On Midjourney, generate the sheet whole rather than as a minimal edit. If an engine keeps adding a head to view 1, move the sheet to Nano Banana or GPT Image.
 
 **Key frames for video:** generate start and end frames with the same engine across a project so the look holds. When pairing with Seedance, Seedream is a reasonable same-ecosystem option, but quality wins: use the leader if it renders the look better.
 
