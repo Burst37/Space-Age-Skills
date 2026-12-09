@@ -165,7 +165,7 @@ Prompts never name people, films or studios. When a user asks for "X's look", wr
 
 | Platform | Write it as |
 |---|---|
-| GPT Image 2.x | structured natural language, explicit preserve language for edits, lettering verbatim in quotes |
+| GPT Image 2.x (Codex only) | structured natural language, explicit preserve language for edits, lettering verbatim in quotes |
 | Nano Banana (Gemini image) | narrative sentences, identity and scene first, camera and light second, no keyword lists |
 | Seedance 2.0 / 2.5 | this skill's fixed structure; one dominant action per shot |
 | Kling | labelled shots, explicit start and end camera positions |
