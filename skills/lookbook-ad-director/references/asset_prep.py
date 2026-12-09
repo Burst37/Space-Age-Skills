@@ -37,11 +37,16 @@ def blank_tab(src, out):
         xs = xs + x0
         y0, y1 = np.percentile(ys, [1, 99]).astype(int)
         xa, xb = np.percentile(xs, [1, 99]).astype(int)
-        col = np.median(orig[ys, xs], axis=0)
-        for y in range(max(y0 - 2, 0), min(y1 + 3, H)):
-            if orig[y, max(xa - 5, 0)].mean() > 200 and orig[y, min(xb + 5, W - 1)].mean() > 200:
-                continue  # a lace crosses the tab here; keep it
-            a[y, xa - 1:xb + 2] = col
+        ya, yb = max(y0 - 2, 0), min(y1 + 3, H)
+        xl, xr = max(xa - 1, 0), min(xb + 2, W)
+        # Fill colour = surrounding material: median of non-red pixels in a 4 px ring.
+        ring = np.zeros_like(red)
+        ring[max(ya - 4, 0):yb + 4, max(xl - 4, 0):xr + 4] = True
+        ring[ya:yb, xl:xr] = False
+        col = np.median(orig[ring & ~red], axis=0)
+        # Laces are judged from pixels inside the tab: bright non-red pixels stay.
+        lace = (orig[ya:yb, xl:xr].mean(axis=2) > 200) & ~red[ya:yb, xl:xr]
+        a[ya:yb, xl:xr][~lace] = col
     Image.fromarray(a.astype("uint8")).save(out, quality=95)
 
 
