@@ -377,11 +377,11 @@ The two-paragraph prompt below is engine-neutral: plain narrative content, then 
 
 | Job | Default engine (Dec 2026) | Why |
 |---|---|---|
-| Final stills, key art, anything with lettering, reference-sheet edits | **GPT Image 2.6 Sunburst** (Flare for faster drafts) | #1 in blind voting; strongest text rendering and instruction-following edits |
-| High quality at volume, multi-reference consistency, iteration | **Nano Banana 3** | #4, at about a sixth of GPT Image's price per image |
+| Final stills, key art, anything with lettering, reference-sheet edits | **GPT Image 2.6 Sunburst** (ChatGPT Images 2.6; Flare for faster drafts) | #1 in blind voting; strongest text rendering and instruction-following edits |
+| High quality at volume, multi-reference consistency, iteration | **Nano Banana 3**, or **Nano Banana 2.1** where 3 isn't offered yet (2.1 is the Gemini app flagship) | Nano Banana 3 ranks #4 (Dec 2026), at about a sixth of GPT Image's price; 2.1 ranks #11 |
 | Cheapest batch generation through an API | **FLUX 3.1 Image** (Fast or Quality) | Top-10 quality at the lowest price |
 | Art-direction exploration, a signature stylised look | **Midjourney V8.2** | Strong stylistic range; not on API leaderboards |
-| Alternates worth testing | MAI-Image-2.7, Kling Image 4.0 (pairs naturally with Kling video), Seedream 5.5 (pairs with Seedance) | Near the top on price and quality |
+| Alternates worth testing | MAI-Image-2.7, Kling Image 4.0 (pairs naturally with Kling video), Seedream 5.5 / 5.0 Pro (ByteDance's image model, pairs with Seedance video) | Near the top on price and quality |
 
 **Family adapters**
 
