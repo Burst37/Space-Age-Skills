@@ -186,3 +186,7 @@ Synthesizes the supplied Master Cinematography Director skill, the March 2026 ci
 ## Single-file edition and web builds
 - `references/consolidated-v4.1.md` is the full consolidated edition (Melies technique engine, camera and lens character profiles, image-to-video master protocol, website-loop mode, model compiler, failure matrix, 12-point gauntlet). Load it when a shot needs more than the summary above.
 - Website clips (`cinematic-website-builder` G6) are written as JSON shot specs: schema in `cinematic-website-builder/references/video-json-prompting.md`, checked by its `scripts/shot-lint.mjs`. This skill supplies every cinematography value in that JSON.
+
+## Lexicon and character continuity
+- `references/cinema-lexicon.md` holds the deep tables shared with `happywan-prompt-engine`: camera bodies, glass families, shot sizes and angle psychology, colour-temperature map, portrait lighting patterns, fixture recipes, film-look grades and grain, director/DP reference → traits (never name people in prompts), short-form viral looks, source-bound atmosphere and per-platform syntax. Load the section a shot needs.
+- `references/consistent-characters-360.md` is the identity-continuity method for any multi-shot sequence or commercial with recurring characters: face sheet + headless outfit sheet → MAGI-2 360 turnaround videos → Seedance 2.5 video references (≤30 s total, 2× speed for casts). Apply it at the identity/continuity step of the priority order before choosing camera or lens.

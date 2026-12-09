@@ -19,7 +19,7 @@ One skill, five outputs that share one look:
 
 Deliver only what the user asks for. If the request is ambiguous about which output they want, ask one short question. For "the full package", the order is: sheets → plates → stills → video.
 
-**v2 structure.** Step 0 (pre-flight) runs first every time. Step 1 sets the look and capture package, Step 1C the optics, camera, light and colour grammar. Steps 2–7 build the outputs. The pre-delivery gauntlet runs last. Deep tables (cameras, glass, shot grammar, lighting recipes, colour looks, director-to-trait translation, platform syntax) live in `references/cinema-lexicon.md`.
+**v2 structure.** Step 0 (pre-flight) runs first every time. Step 1 sets the look and capture package, Step 1C the optics, camera, light and colour grammar. Steps 2–7 build the outputs. The pre-delivery gauntlet runs last. Deep tables (cameras, glass, shot grammar, lighting recipes, colour looks, director-to-trait translation, platform syntax) live in `references/cinema-lexicon.md`. Step 4B and `references/consistent-characters-360.md` turn sheets into 360 turnaround references for recurring characters.
 
 ---
 
@@ -500,6 +500,14 @@ Constraints: No text, no watermarks, no logos, no decals, no hands, no figures, 
 "Front / rear / profile" on a long horizontal prop produces four identical side views; always use camera directions. If end-on fails, swap for bottom-up.
 
 ---
+
+## Step 4B — 360 turnarounds (recurring characters)
+
+For any character who appears in more than one shot, turn the sheets into motion references before writing video. Full method and templates: `references/consistent-characters-360.md`.
+
+1. **Split identity from wardrobe.** A face sheet (front / 90° LEFT profile / back, collarbone up, no clothing) and a separate headless outfit sheet (Step 4 view-1 rules, face sheet attached for skin tone and colour harmony). Wardrobe changes never touch the face sheet.
+2. **Turn each sheet into a 360 video** with MAGI-2 (cheap, keeps detail): one figure, one full-frame shot, never three panels; left panel = front, centre = left side, right = back. Live action: camera locked off, the person turns with real weight-shift steps, planted feet never slide. Stylised: only the camera orbits. Ends where it started, no cuts, no zoom, no audio.
+3. **Use the turnarounds as Seedance video references** in Step 7: face video for face, hair and marks; outfit video for body and wardrobe. Tag both every time the character appears. References sum to ≤30 s on 2.5, so speed turnarounds up 2× when there are several characters. Face-only reference when wardrobe changes every shot.
 
 ## Step 5 — Minimal edit prompts
 
