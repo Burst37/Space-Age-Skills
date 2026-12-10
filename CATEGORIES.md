@@ -4,12 +4,12 @@ This is an index only. Skill folders stay at `skills/<slug>/` so loaders and oth
 
 Same taxonomy as the Google Drive *Space Age Skills* category folders. Skills are listed A–Z inside each category.
 
-Total skills on this branch: **228**.
+Total skills on this branch: **229**.
 
 ## Categories
 
 - [AI Image & Content Generation](#ai-image-content-generation) (14)
-- [AI Video & Film](#ai-video-film) (39)
+- [AI Video & Film](#ai-video-film) (40)
 - [Agents & Automation](#agents-automation) (35)
 - [Audio & Voice](#audio-voice) (4)
 - [Credit Repair](#credit-repair) (4)
@@ -50,9 +50,10 @@ Total skills on this branch: **228**.
 - [cinematography-meta-tokens-2](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/cinematography-meta-tokens-2)
 - [davinci-resolve-director](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/davinci-resolve-director)
 - [faceless-shorts-factory](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/faceless-shorts-factory)
-- [higgsfield-video-studio](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/higgsfield-video-studio)
 - [higgsfield-video-studio-2](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/higgsfield-video-studio-2)
+- [higgsfield-video-studio](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/higgsfield-video-studio)
 - [hyperframes](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/hyperframes)
+- [lookbook-ad-director](https://github.com/Burst37/Space-Age-Skills/tree/main/skills/lookbook-ad-director)
 - [multi-platform-cinematography-prompt-director](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/multi-platform-cinematography-prompt-director)
 - [opencut](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/opencut)
 - [post-production-orchestrator](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/post-production-orchestrator)
@@ -66,8 +67,8 @@ Total skills on this branch: **228**.
 - [sa-remotion-router](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/sa-remotion-router)
 - [seedance-2-5-prompting](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/seedance-2-5-prompting)
 - [seedance-director-engine](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/seedance-director-engine)
-- [site-to-video](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/site-to-video)
 - [site-to-video-2](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/site-to-video-2)
+- [site-to-video](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/site-to-video)
 - [space-age-cinematic-director-v3](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/space-age-cinematic-director-v3)
 - [space-age-openmontage-director](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/space-age-openmontage-director)
 - [story-bible-builder](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/story-bible-builder)
