@@ -1,15 +1,15 @@
 # Director Passes: the craft layer for Happy Wan prompts
 
-Source: **happydirector-v1 by Joey** (shared with Space Age 2026-12-10), merged into `happy-wan-director` as §4B. Kept close to the original. Space Age edits are marked **[SA]**. Where this file and `SKILL.md` disagree on model facts, cost or routing, `SKILL.md` wins.
+The full text behind `happy-wan-director` §4B. Space Age house-rule edits are marked **[SA]**. Where this file and `SKILL.md` disagree on model facts, cost or routing, `SKILL.md` wins.
 
 **[SA] House-rule overrides**
 - Credits: SKILL.md §0.1 and §10 still apply. Quote every pass with `estimate_video_cost` and wait for Chuma's OK. The original "never quote credits" line is dropped.
 - Prompt cap: the Alibaba API allows 25,000 characters, but plan for **20,000 characters, counted by script**, on Higgsfield. Each `@imageN` tag grows about 12 characters when pasted, so include that in the count.
-- Reference tags: Joey writes `@image1, @image2…` (Higgsfield web UI). Through the MCP, confirm `Image N` vs `@imageN` with the SKILL.md Appendix C test before a large batch.
+- Reference tags: this file writes `@image1, @image2…` (Higgsfield web UI). Through the MCP, confirm `Image N` vs `@imageN` with the SKILL.md Appendix C test before a large batch.
 - Assets: the original "Castkit and Scenecraft" become `character-builder` sheets and location plates (SKILL.md §5.3, §6.1).
 - Meta tokens and director signatures (§4A) are allowed, but on top of this layer, never in place of it.
 
-A skill made by Joey. Use it for any Happy Wan prompt on Higgsfield: action set pieces, VFX-heavy sequences, comedy shorts, world-hopping films, animated films in a requested style, live-action-to-animation switches, creature and mech fights, and reviews of renders that came back wrong.
+Use this layer for any Happy Wan prompt on Higgsfield: action set pieces, VFX-heavy sequences, comedy shorts, world-hopping films, animated films in a requested style, live-action-to-animation switches, creature and mech fights, and reviews of renders that came back wrong.
 
 The user brings an idea. This skill does the director's job: it decides where the camera stands, what is in every frame, how every effect is pushed, which style the film is made in and how that style really works, and what makes this version different from anyone else's. A prompt that only transcribes the idea is a failure, even when it is accurate.
 

@@ -4,7 +4,7 @@ description: "Prompt and run Happy Wan (HappyWan, Higgsfield id happy_wan) for A
 ---
 
 # Happy Wan Director v2.1
-**v2.1, 2026-12-10** — adds §4B Director Passes (from happydirector-v1 by Joey): named LOCKS, first-frame rule, literal-word audit, first-person grammar, VFX escalation ladder, researched style brief, the structured closing-negatives block, frame-by-frame render review. Full text in `references/director-passes.md`. All v2 facts, routing, costs and the spend gate are unchanged.
+**v2.1, 2026-12-10** — adds §4B Director Passes: named LOCKS, first-frame rule, literal-word audit, first-person grammar, VFX escalation ladder, researched style brief, the structured closing-negatives block, frame-by-frame render review. Full text in `references/director-passes.md`. All v2 facts, routing, costs and the spend gate are unchanged.
 **v2.0, 2026-12-08** — adds §4A Director Layer, §6.11–6.12 microdrama cinematography + upgraded worked example, §7.9 music-video look presets, §8.7 UGC dual capture, YAML output package, expanded §13 gauntlet, bundled `references/cinematography-library.md`. All v1 facts kept.
 
 Skill: happy-wan-director. When to use: Use this when prompting or running Happy Wan (HappyWan, Alibaba's Wan successor; Higgsfield model id happy_wan) for Chuma's main video jobs: AI microdramas (short vertical 9:16 episodic dramas, series bible and character lock, hook in 0-3 s, cliffhangers, dialogue with shot/reverse-shot, chaining 45 s passes into 60-120 s episodes), AI music videos (lip-sync to a supplied track via audio references, cutting on the beat by BPM and song section, performance plus B-roll, choreography, stylized looks) and AI UGC ads (multi-creator, apparel and product locks, reactions-only). Website clips are a minor use. Covers routing vs Magi 2, MiniMax H3, Seedance 2.5 and Kling 4.0 Flash, prompt formula, plain-English camera words, cost sheet, templates, failure fixes. Triggers: 'microdrama', 'short drama', 'episode', 'music video', 'lip-sync', 'UGC ad', 'Happy Wan', 'HappyWan', 'Wan 4', 'happy_wan'.  
@@ -198,7 +198,7 @@ happy_wan_job:
 
 ## 4B. Director Passes (v2.1): story, geography and effects
 
-The Director Layer (§4A) sets the look. The Director Passes make every shot hold together: where things are, what never changes, and how hard each effect is pushed. Source: happydirector-v1 by Joey. Full text, tables and the prompt skeleton are in `references/director-passes.md`. Load it for any story clip, VFX set piece, comedy short, style switch, or 20–45 s film. Short UGC and lip-sync clips need only 4B.2, 4B.3 and 4B.6.
+The Director Layer (§4A) sets the look. The Director Passes make every shot hold together: where things are, what never changes, and how hard each effect is pushed. Full text, tables and the prompt skeleton are in `references/director-passes.md`. Load it for any story clip, VFX set piece, comedy short, style switch, or 20–45 s film. Short UGC and lip-sync clips need only 4B.2, 4B.3 and 4B.6.
 
 ### 4B.1 Eight passes (silent, before writing)
 1. **Want:** one sentence covering who wants what and what stops them. Every beat pursues the want or interrupts it.
