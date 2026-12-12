@@ -31,6 +31,7 @@ Total skills on this branch: **229**.
 - [character-builder](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/character-builder)
 - [higgsfield-operator](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/higgsfield-operator)
 - [media-gen-pipeline](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/media-gen-pipeline)
+- [nano-banana-3-director](https://github.com/Burst37/Space-Age-Skills/tree/main/skills/nano-banana-3-director)
 - [prompt-library-index](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/prompt-library-index)
 - [sa-anatomy-isometric-explainers](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/sa-anatomy-isometric-explainers)
 - [sa-sprite-gen-pipeline](https://github.com/Burst37/Space-Age-Skills/tree/sync-local-skills-2026-12-06/skills/sa-sprite-gen-pipeline)
