@@ -114,3 +114,6 @@ For a batch (e.g. one start frame per music-video shot): one pre-prompt check fo
 
 ## 8. When the brief is empty
 Ask one numbered question in the chat: 1. I have an idea · 2. I have reference images · 3. Pitch me 10 ideas · 4. Show me categories (`references/categories.md`). Otherwise pick sensible defaults and state them in one line.
+
+## Install as a plugin
+`plugins/nano-banana-3-director-plugin.zip` in this repo is the Claude plugin build: `.claude-plugin/plugin.json` plus this skill and its two companions (`banana-pro-director-30`, `space-age-cinematic-director-v3`) so the relative reference paths resolve. Rebuild the zip after editing any of the three skills.
