@@ -1,0 +1,31 @@
+[submodule "agentsmd--agents.md"]
+	path = reference/upstream/agentsmd--agents.md
+	url = https://github.com/agentsmd/agents.md.git
+
+[submodule "donvito--codex-astra-luna-orchestrator"]
+	path = reference/upstream/donvito--codex-astra-luna-orchestrator
+	url = https://github.com/donvito/codex-astra-luna-orchestrator.git
+
+[submodule "openai--openai-agents-python"]
+	path = reference/upstream/openai--openai-agents-python
+	url = https://github.com/openai/openai-agents-python.git
+
+[submodule "ethanplusai--codex-on-crack"]
+	path = reference/upstream/ethanplusai--codex-on-crack
+	url = https://github.com/ethanplusai/codex-on-crack.git
+
+[submodule "modelcontextprotocol--servers"]
+	path = reference/upstream/modelcontextprotocol--servers
+	url = https://github.com/modelcontextprotocol/servers.git
+
+[submodule "openai--whisper"]
+	path = reference/upstream/openai--whisper
+	url = https://github.com/openai/whisper.git
+
+[submodule "openai--gpt-oss"]
+	path = reference/upstream/openai--gpt-oss
+	url = https://github.com/openai/gpt-oss.git
+
+[submodule "openai--openai-cookbook"]
+	path = reference/upstream/openai--openai-cookbook
+	url = https://github.com/openai/openai-cookbook.git
