@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lab calculator</title>
+<style>
+:root{--ink:#1D1D1F;--sub:#6E6E73;--mute:#8E8E93;--line:rgba(0,0,0,.08);--bg:#F6F5F3;--card:#fff;--green:#1E8E3E;--greenbg:#E9F9EE;--red:#D70015;--redbg:#FFEDEF;--amb:#B25E00;--ambbg:#FFF4E5}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;padding:14px 16px;font-size:13px}
+.top{display:flex;align-items:baseline;gap:8px}
+h1{font-size:17px;font-weight:800;letter-spacing:-.3px}
+.top span{color:var(--sub);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+label{display:block;background:var(--card);border-radius:10px;box-shadow:0 0 0 1px var(--line);padding:6px 9px}
+label b{display:block;font-size:11.5px;font-weight:600;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+input{width:100%;border:0;outline:0;font:inherit;font-size:16px;font-weight:700;color:var(--ink);background:transparent;padding:2px 0 0}
+label:focus-within{box-shadow:0 0 0 2px #0A84FF}
+.sec{font-size:11.5px;font-weight:700;letter-spacing:1.1px;text-transform:uppercase;color:var(--sub);margin-top:11px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.r{background:var(--card);border-radius:12px;box-shadow:0 0 0 1px var(--line);padding:9px 11px}
+.r .k{font-size:12px;color:var(--sub);font-weight:600}
+.r .v{font-size:24px;font-weight:800;letter-spacing:-.6px;margin-top:2px}
+.pill{display:inline-block;margin-top:3px;padding:2px 7px;border-radius:6px;font-size:11.5px;font-weight:700}
+.ok{background:var(--greenbg);color:var(--green)}.no{background:var(--redbg);color:var(--red)}.wait{background:var(--ambbg);color:var(--amb)}
+.verdict{margin-top:10px;background:var(--ink);color:#fff;border-radius:12px;padding:11px 13px}
+.verdict .t{font-size:14.5px;font-weight:700}
+.verdict .d{font-size:12px;color:#D1D1D6;margin-top:3px;line-height:1.4}
+@media (max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.r .v{font-size:20px}.top{flex-wrap:wrap}}
+.foot{margin-top:7px;font-size:11.5px;color:var(--sub);line-height:1.35}
+</style></head>
+<body>
+<div class="top"><h1>The Lab calculator</h1><span>The AI UGC Studio · one ad at a time · example numbers prefilled</span></div>
+<div class="sec">This ad</div>
+<div class="grid">
+<label><b>Impressions</b><input id="imp" inputmode="numeric" value="15200"></label>
+<label><b>3-second plays</b><input id="p3" inputmode="numeric" value="5168"></label>
+<label><b>ThruPlays</b><input id="tp" inputmode="numeric" value="1809"></label>
+<label><b>Purchases</b><input id="pur" inputmode="numeric" value="17"></label>
+<label><b>Spend ($)</b><input id="sp" inputmode="decimal" value="410"></label>
+<label><b>Hook rate median (%)</b><input id="hm" inputmode="decimal" value="27"></label>
+<label><b>Hold rate median (%)</b><input id="lm" inputmode="decimal" value="31"></label>
+<label><b>Target CPA ($)</b><input id="tg" inputmode="decimal" value="28"></label>
+</div>
+<div class="sec">Results</div>
+<div class="res">
+<div class="r"><div class="k">Hook rate</div><div class="v" id="hr">-</div><span class="pill" id="hrp"></span></div>
+<div class="r"><div class="k">Hold rate</div><div class="v" id="hd">-</div><span class="pill" id="hdp"></span></div>
+<div class="r"><div class="k">Cost per purchase</div><div class="v" id="cp">-</div><span class="pill" id="cpp"></span></div>
+</div>
+<div class="verdict"><div class="t" id="vt">-</div><div class="d" id="vd"></div></div>
+<div class="foot">Hook rate = 3-second plays ÷ impressions. Hold rate = ThruPlays ÷ 3-second plays. Minimum before judging: 2,000 impressions. Nothing is saved or sent.</div>
+<script>
+const $=id=>document.getElementById(id);
+const n=id=>{const v=parseFloat(String($(id).value).replace(/[^0-9.]/g,''));return isFinite(v)?v:0};
+function pill(el,ok,txt){el.className='pill '+(ok===null?'wait':ok?'ok':'no');el.textContent=txt}
+function run(){
+ const imp=n('imp'),p3=n('p3'),tp=n('tp'),pur=n('pur'),sp=n('sp'),hm=n('hm'),lm=n('lm'),tg=n('tg');
+ const hook=imp?p3/imp*100:0, hold=p3?tp/p3*100:0, cpp=pur?sp/pur:null;
+ $('hr').textContent=imp?hook.toFixed(1)+'%':'-';
+ $('hd').textContent=p3?hold.toFixed(1)+'%':'-';
+ $('cp').textContent=cpp===null?'no sales':'$'+cpp.toFixed(2);
+ const early=imp<2000;
+ pill($('hrp'),early?null:hook>=hm,early?'too early':(hook>=hm?'above your median':'below your median'));
+ pill($('hdp'),early?null:hold>=lm,early?'too early':(hold>=lm?'above your median':'below your median'));
+ pill($('cpp'),cpp===null?false:cpp<=tg,cpp===null?'no purchases yet':(cpp<=tg?'on target':'over target'));
+ let t,d;
+ if(early){t='Too early to judge.';d='Wait until it has at least 2,000 impressions (or your own minimum). Check again tomorrow.'}
+ else if(cpp!==null&&cpp<=tg){t='Winner. Lab: Winner Log, then Remix Winner.';d='It beats your target cost per purchase. Log it with the reason it won, then make 5 to 10 versions, one change each.'}
+ else if(hook>=hm&&hold>=lm){t='Strong video, weak sales. Launch: check the page and offer.';d='People stop and stay, but they don\'t buy. Check the landing page matches the ad, and the offer is clear. Don\'t scale yet.'}
+ else if(hook>=hm){t='The hook works, the body doesn\'t. Edit Bay or Writers Room.';d='Use Hold Rate to find the drop, then fix it with Rough Cut or a tighter Demo Script.'}
+ else if(hold>=lm){t='Weak opening. Writers Room: Hook Swap.';d='The people who stop like it. Keep the body and test 5 new first 3 seconds.'}
+ else{t='Wrong angle or creator for this buyer. Back to Casting.';d='Run Buyer Match again, then try a new angle or a different creator from the Cast Sheet.'}
+ $('vt').textContent=t;$('vd').textContent=d;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',run));run();
+</script>
+</body></html>
