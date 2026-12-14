@@ -26,6 +26,9 @@ and which are the original author's work.
 | [`motionsites-web-builder`](./motionsites-web-builder/SKILL.md) | v2.0.0 (vendored from Motionsites-AI/claude-skill, MIT parts; `scripts/fetch-library.sh` pulls the © examples/media locally): build from one proven MotionSites design + 58 technique recipes + media shelf, screenshot-and-fix. Plugged into `cinematic-website-builder` v3.6 via `references/motionsites-bridge.md`. |
 | [`seo-aeo-optimizer`](./seo-aeo-optimizer/SKILL.md) | SEO + AEO/GEO as equal pillars: top-3 competitor teardown (`scripts/teardown.py --aeo`), blueprint, schema, AI-crawler access, `scripts/aeo-check.py` 60-pt audit. Owner of `cinematic-website-builder` G1; its `verify.mjs` runs `aeo-check.py`. |
 | [`hallmark`](./hallmark/SKILL.md) | v2.0.0 (vendored from Nutlope/hallmark, MIT): pages that look designed, not generated — the 16-rule Floor and `scripts/sloplint.mjs`. Used by `cinematic-website-builder` v3.7 as a gate (`references/one-take.md`). |
+| [`unslop`](./unslop/SKILL.md) | Vendored from heydamir/unslop (CC BY 4.0): turns AI-looking UI into a designed screen in nine passes. `cinematic-website-builder` v3.8 runs it at G8 in polish mode. |
+| [`hairline-create`](./hairline-create/SKILL.md) / [`hairline-adopt`](./hairline-adopt/SKILL.md) | Vendored from lucasmarkes/hairline (MIT): isometric line figures that answer the pointer, from an idea or an SVG. Builder effect mode / G7. |
+| [`astryx`](./astryx/SKILL.md) | Agent skill from meta/astryx (MIT): Meta's React 19 + StyleX design system via the `astryx` CLI. Builder G7, multi-page app UI only. |
 
 ## Pipeline skills
 

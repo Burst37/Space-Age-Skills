@@ -1,6 +1,6 @@
 ---
 name: cinematic-website-builder
-version: 3.7.0
+version: 3.8.0
 description: >-
   Use this to build cinematic, production-grade websites (one self-contained HTML file, or multi-page
   Astro/Next.js) and to run the Google Maps lead → spec site → pitch pipeline across several agent harnesses at
@@ -13,10 +13,11 @@ description: >-
   'build sites for these leads', 'businesses without websites', 'like Astonishing Touch'. v3.6: MotionSites
   references, technique recipes and media shelf plug into G2/G3/G6/G7 (references/motionsites-bridge.md). v3.7: one
   take — seo-aeo-optimizer, Hallmark Floor + sloplint, stop-slop-pro and GSAP/Lenis rules run and self-fix before
-  hand-off (references/one-take.md).
+  hand-off (references/one-take.md). v3.8: unslop polish pass at G8, Hairline figures for effects, Astryx for
+  multi-page app UI (references/ui-kits.md).
 source: "Burst37/Space-Age-Skills:skills/cinematic-website-builder"
 ---
-# Cinematic Website Builder v3.7.0
+# Cinematic Website Builder v3.8.0
 
 Always on: `ponytail` (smallest complete change) and `caveman` (terse chat; never compress deliverables, copy or warnings).
 
@@ -27,7 +28,7 @@ Always on: `ponytail` (smallest complete change) and `caveman` (terse chat; neve
 | A list of Google Maps leads, or "build sites for businesses with no/weak website" | **lead** | `references/lead-pipeline.md`, then `references/multi-harness.md` if more than one site | 1: batch review before outreach |
 | A `JOB.md` path | **lead worker** | that `JOB.md` only | 0 |
 | A real client, a brief, or a redesign | **client** | `CINEMATIC_WEBSITE_BUILDER.md` §1–§2 | 2: moodboard, wireframe |
-| One section or effect on an existing site | **effect** | `references/motion-picker.md`, `references/modules.md` | 0 |
+| One section or effect on an existing site | **effect** | `references/motion-picker.md`, `references/modules.md`; quiet pointer-reactive illustration: `hairline-create` (`references/ui-kits.md`) | 0 |
 
 ## 2. The gates (all modes; lead mode decides G2–G4 automatically)
 
@@ -44,8 +45,8 @@ Load a reference when its gate starts, not before:
 | G4 | `references/handoff-folder.md`, `references/spacing-system.md` | `greybox.mjs` |
 | G5 | `templates/handoff/design-spec.md`, `references/one-take.md` §G5; regulated sector: `references/subtle-cinematic.md` | `goldfish.mjs` (GR2) |
 | G6 | `references/model-roster.md` → `space-age-cinematic-director` → `references/video-json-prompting.md` → `references/asset-pipeline.md` | `shot-lint.mjs`, `letter-check.mjs` |
-| G7 | `references/build-chain.md`, `references/modules.md`, `references/one-take.md` §G7 | `assemble.mjs`, `hallmark/scripts/theme.mjs scaffold --custom` |
-| G8 | `references/qa-gate.md`, `references/one-take.md` §G8 (self-fix loop, ≤ 2 rounds) | `verify.mjs` (runs `aeo-check.py`), `hallmark/scripts/sloplint.mjs --render` (0 FAIL) |
+| G7 | `references/build-chain.md`, `references/modules.md`, `references/one-take.md` §G7, `references/ui-kits.md` (Hairline, Astryx for multi-page app UI, 21st-ui) | `assemble.mjs`, `hallmark/scripts/theme.mjs scaffold --custom` |
+| G8 | `references/qa-gate.md`, `references/one-take.md` §G8 (self-fix loop, ≤ 2 rounds) | `verify.mjs` (runs `aeo-check.py`), `hallmark/scripts/sloplint.mjs --render` (0 FAIL), then `unslop` polish pass (`references/ui-kits.md`) |
 | G9 | `references/launch-gate.md` | `launch-check.mjs` |
 
 ## 3. Five rules that are easy to break
@@ -53,7 +54,7 @@ Load a reference when its gate starts, not before:
 1. **Models are read live, never remembered.** At G6 read the roster, pick per role, record it; client mode asks when the pick changed.
 2. **Video is a JSON shot spec first**, with camera, lens, light and movement from `space-age-cinematic-director`; one primary move per shot; hero video is image-to-video from an approved still.
 3. **No invented facts.** Unknown stays off the page. Lead-mode demos are `noindex` with a visible preview notice.
-4. **One take.** Chuma sees a site only after `verify.mjs` exit 0, `sloplint` 0 FAIL and a `stop-slop-pro` pass, fixed by you in ≤ 2 rounds (`references/one-take.md`).
+4. **One take.** Chuma sees a site only after `verify.mjs` exit 0, `sloplint` 0 FAIL, an `unslop` polish pass and a `stop-slop-pro` pass, fixed by you in ≤ 2 rounds (`references/one-take.md`).
 5. **Done means `verify.mjs` exit 0** with the report next to the site. If an owner skill is missing, use the stand-in in `references/pipeline-coverage.md` and say so.
 
 Laws, routing, precedence, tiers and budgets: `CINEMATIC_WEBSITE_BUILDER.md`. Regression before any release: `tests/run-all.sh`. History: `CHANGELOG.md`.
